@@ -318,6 +318,22 @@ const Chatbot = () => {
     // Promise to get the bot's response
     const responsePromise = (async () => {
       if (!userName) {
+        const lowerCaseInput = text.toLowerCase();
+        const isUnwilling =
+          /(no|nope|nah|why|don't want|not telling|anonymous|skip|private|personal|i'd rather not|no thanks|just continue)/i.test(
+            lowerCaseInput
+          );
+
+        if (isUnwilling) {
+          setUserName("Friend"); // Set a generic name to proceed
+          return (
+            <span>
+              Okay, no problem. Please let me know how I can assist you. (Try
+              "learn", "travel", or "connect"!)
+            </span>
+          );
+        }
+
         const nameMatch = text.match(/(?:my name is|i am|i'm|call me)\s*(.+)/i);
         let name = nameMatch && nameMatch[1] ? nameMatch[1].trim() : text;
 
@@ -419,6 +435,25 @@ const Chatbot = () => {
       );
     }
     if (
+      /^(okay|ok|okayy|oki|oky|k|good|no problem|yes|yeah|yup|so|alright|fine|cool|got it|i see|sure)$/i.test(
+        lowerInput
+      )
+    ) {
+      return "Got it. Please let me know if you have anything more to ask! 😊";
+    }
+    if (
+      /(nice to meet you|pleasure to meet you|you too|likewise|same here)/i.test(
+        lowerInput
+      )
+    ) {
+      return (
+        <span>
+          The pleasure is all mine! How can I help you today? (Try "learn",
+          "travel", or "places")
+        </span>
+      );
+    }
+    if (
       /(who are you|what are you|your name|who is this|what is this|are you a bot|who am i talking to|what's your name|tell me about yourself|what can you do|your purpose)/i.test(
         lowerInput
       )
@@ -434,6 +469,75 @@ const Chatbot = () => {
     }
 
     // --- Specific Q&A ---
+
+    // General Website Questions
+    if (
+      /is it free|free to use|cost anything|is there a price|pricing|is this website free/i.test(
+        lowerInput
+      )
+    ) {
+      return (
+        <span>
+          Yes, all the resources on Nihongo Journey are completely free to use!
+          We are passionate about making Japanese learning and travel
+          information accessible to everyone. 😊
+        </span>
+      );
+    }
+    if (
+      /how to support|support you|donate|contribute|help the site/i.test(
+        lowerInput
+      )
+    ) {
+      return (
+        <span>
+          Thank you for asking! The best way to support us is by sharing our
+          website with your friends. You can also check out our partnership
+          opportunities on the{" "}
+          <Link to="/contact" className="text-blue-500 hover:underline">
+            Contact Us
+          </Link>{" "}
+          page.
+        </span>
+      );
+    }
+    if (
+      /download|can i download|download resources|save offline/i.test(
+        lowerInput
+      )
+    ) {
+      return (
+        <span>
+          Many of our resources, like the JLPT guides, are linked to Google
+          Drive where you can download them for offline use. Just follow the
+          links on the{" "}
+          <Link to="/learn" className="text-blue-500 hover:underline">
+            Learn
+          </Link>{" "}
+          page!
+        </span>
+      );
+    }
+    if (/mobile app|android app|ios app|is there an app/i.test(lowerInput)) {
+      return "We don't have a dedicated mobile app at the moment, but our website is fully responsive and works great on mobile browsers. You can add it to your home screen for easy access!";
+    }
+    if (
+      /how often|update frequency|when is new content|content updated/i.test(
+        lowerInput
+      )
+    ) {
+      return (
+        <span>
+          We are constantly working on adding new lessons, travel guides, and
+          resources. Follow us on our social media channels to stay updated on
+          the latest content! You can find the links on our{" "}
+          <Link to="/contact" className="text-blue-500 hover:underline">
+            Contact
+          </Link>{" "}
+          page.
+        </span>
+      );
+    }
 
     // Language Learning
     if (
@@ -853,6 +957,21 @@ const Chatbot = () => {
             Indians in Japan
           </Link>
           .
+        </span>
+      );
+    }
+
+    // Handle clearly off-topic questions
+    if (
+      /(weather|joke|movie|song|music|lyrics|poem|story|sports?|cricket|football|soccer|basketball|tennis|hockey|volleyball|rugby|golf|chess|game|games|play|ps5|xbox|nintendo|politics?|election|minister|prime minister|president|government|news|breaking news|headline|stocks?|shares?|sensex|nifty|bitcoin|crypto|ethereum|dogecoin|nft|trading|forex|money|dollar|euro|bank|loan|insurance|finance|investment|mutual fund|stock market|astrology|horoscope|zodiac|star sign|capricorn|aries|virgo|leo|pisces|aquarius|scorpio|taurus|sagittarius|cancer|gemini|love|relationship|dating|girlfriend|boyfriend|marriage|divorce|family|kids|baby|parenting|fashion|style|clothes|shoes|dress|makeup|beauty|skincare|hair|nails|shopping|amazon|flipkart|ebay|walmart|food delivery|zomato|swiggy|ubereats|dominos|pizza hut|mcdonald|kfc|burger king|starbucks|coffee|tea|cola|pepsi|coke|wine|beer|alcohol|party|holiday (?!in japan)|travel (?!japan)|trip (?!japan)|flights (?!japan)|hotel (?!japan)|car rental|uber|ola|taxi|train (?!japan)|bus (?!japan)|maps?|directions?|gps|location|where am i|capital of (?!japan)|country|continent|world map|earth|universe|space|nasa|isro|elon musk|tesla|spacex|apple|google|microsoft|meta|facebook|instagram|whatsapp|twitter|tiktok|youtube|linkedin|snapchat|reddit|netflix|prime video|hotstar|disney|hbo|max|cartoon|anime (?!japan)|kdrama|hollywood|bollywood|actor|actress|celebrity|singer|rapper|band|concert|festival (?!japan)|holiday (?!japan)|school|college|university (?!japan)|exam|test|result|marks|gpa|iq|mathematics|algebra|geometry|physics|chemistry|biology|science (?!japan)|history (?!japan)|geography (?!japan)|computer|coding help|python|java|javascript|react|node|html|css|project|assignment|interview|job (?!japan)|career (?!japan)|resume|cv|cover letter|salary|package|hike|promotion|boss|office|meeting|company|startup|business|startup funding|venture capital|startup idea|startup plan|meaning of life|who are you bot|who created you|openai|chatgpt|ai|artificial intelligence|machine learning|deep learning)/i.test(
+        lowerInput
+      )
+    ) {
+      return (
+        <span>
+          I'm designed to help with questions about Japan and the Nihongo
+          Journey website. Please ask me something related to Japanese language,
+          travel, or culture! 😊
         </span>
       );
     }

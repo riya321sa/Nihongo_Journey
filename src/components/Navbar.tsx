@@ -74,158 +74,139 @@ const regions = [
   },
 ];
 
-// Searchable data moved outside the component for performance
-const searchData = {
-  courses: {
-    n1: {
-      keyword: "n1",
-      url: "https://drive.google.com/file/d/1Xhu7BJV7Iur5MFTCR7icvQnQRzaY2NQ_/view?usp=sharing",
-      internalPath: "/learn",
-    },
-    n2: {
-      keyword: "n2",
-      url: "https://drive.google.com/file/d/1Xq3abGiV4yR0ZMk6pII1UN_46xxQbPAJ/view?usp=drive_link",
-      internalPath: "/learn",
-    },
-    n3: {
-      keyword: "n3",
-      url: "https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/view?usp=sharing",
-      internalPath: "/learn",
-    },
-    n4: {
-      keyword: "n4",
-      url: "https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/view?usp=drivesdk",
-      internalPath: "/learn",
-    },
-    n5: {
-      keyword: "n5",
-      url: "https://drive.google.com/file/d/1VKWTSLRO441fbNuicU8OkVYoU_htGBYZ/view?usp=drivesdk",
-      internalPath: "/learn",
-    },
-    jlptn1: {
-      keyword: "jlpt n1",
-      url: "https://drive.google.com/file/d/1Xhu7BJV7Iur5MFTCR7icvQnQRzaY2NQ_/view?usp=sharing",
-      internalPath: "/learn",
-    },
-    jlptn2: {
-      keyword: "jlpt n2",
-      url: "https://drive.google.com/file/d/1Xq3abGiV4yR0ZMk6pII1UN_46xxQbPAJ/view?usp=drive_link",
-      internalPath: "/learn",
-    },
-    jlptn3: {
-      keyword: "jlpt n3",
-      url: "https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/view?usp=sharing",
-      internalPath: "/learn",
-    },
-    jlptn4: {
-      keyword: "jlpt n4",
-      url: "https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/view?usp=drivesdk",
-      internalPath: "/learn",
-    },
-    jlptn5: {
-      keyword: "jlpt n5",
-      url: "https://drive.google.com/file/d/1VKWTSLRO441fbNuicU8OkVYoU_htGBYZ/view?usp=drivesdk",
-      internalPath: "/learn",
-    },
-    beginner: {
-      keyword: "beginner",
-      url: "https://drive.google.com/file/d/1VNqheM7AI1TYL-Mow3mCHcCXPL_mk-nw/view?usp=sharing",
-      internalPath: "/learn",
-    },
-    absoluteBeginner: {
-      keyword: "absolute beginner",
-      url: "https://drive.google.com/file/d/1V5VB6F2aSNmrpXw2_9P-9xnoFyLswH-e/view?usp=drivesdk",
-      internalPath: "/learn",
-    },
-    alphabets: {
-      keyword: "alphabets",
-      url: "https://drive.google.com/file/d/1_FgeXtrY8S-JRY7rhC3uIxyKxQGHYeVK/view?usp=sharing",
-      internalPath: "/learn",
-    },
-    jlpt: { keyword: "jlpt", internalPath: "/learn" },
-    courses: { keyword: "courses", internalPath: "/learn" },
-    learn: { keyword: "learn", internalPath: "/learn" },
-    home: { keyword: "home", internalPath: "/" },
-    travel: { keyword: "travel", internalPath: "/travel" },
-    places: { keyword: "places", internalPath: "/places" },
-    areas: { keyword: "areas", internalPath: "/areas" },
-    contact: { keyword: "contact", internalPath: "/contact" },
+const searchableItems = [
+  // Most specific first
+  // Courses
+  {
+    regex: /n1|jlpt 1|jlpt n1/i,
+    url: "https://drive.google.com/file/d/1Xhu7BJV7Iur5MFTCR7icvQnQRzaY2NQ_/view?usp=sharing",
+    internalPath: "/learn",
   },
-  destinations: {
-    tokyo: {
-      keyword: "tokyo",
-      url: "https://www.japan-guide.com/e/e2164.html",
-      internalPath: "/travel",
-    },
-    osaka: {
-      keyword: "osaka",
-      url: "https://www.japan-guide.com/e/e2157.html",
-      internalPath: "/travel",
-    },
-    yokohama: {
-      keyword: "yokohama",
-      url: "https://www.japan-guide.com/e/e2156.html",
-      internalPath: "/travel",
-    },
-    kyoto: {
-      keyword: "kyoto",
-      url: "https://www.japan-guide.com/e/e2158.html",
-      internalPath: "/travel",
-    },
-    saitama: {
-      keyword: "saitama",
-      url: "https://en.japantravel.com/saitama",
-      internalPath: "/travel",
-    },
-    hiroshima: {
-      keyword: "hiroshima",
-      url: "https://www.japan-guide.com/e/e2160.html",
-      internalPath: "/travel",
-    },
-    sendai: {
-      keyword: "sendai",
-      url: "https://www.japan-guide.com/e/e5150.html",
-      internalPath: "/travel",
-    },
-    sapporo: {
-      keyword: "sapporo",
-      url: "https://www.japan-guide.com/e/e2163.html",
-      internalPath: "/travel",
-    },
-    nagasaki: {
-      keyword: "nagasaki",
-      url: "https://www.japan-guide.com/e/e2162.html",
-      internalPath: "/travel",
-    },
-    nara: {
-      keyword: "nara",
-      url: "https://www.japan-guide.com/e/e2165.html",
-      internalPath: "/travel",
-    },
+  {
+    regex: /n2|jlpt 2|jlpt n2/i,
+    url: "https://drive.google.com/file/d/1Xq3abGiV4yR0ZMk6pII1UN_46xxQbPAJ/view?usp=drive_link",
+    internalPath: "/learn",
   },
-  interests: {
-    accommodation: {
-      keyword: "accommodation",
-      url: "https://www.japan-guide.com/e/e2025.html",
-      internalPath: "/travel",
-    },
-    food: {
-      keyword: "food",
-      url: "https://www.worldtravelguide.net/guides/asia/japan/food-and-drink/",
-      internalPath: "/travel",
-    },
-    thingsToDo: {
-      keyword: "things to do",
-      url: "https://traveltriangle.com/blog/things-to-do-in-japan/",
-      internalPath: "/travel",
-    },
-    culture: {
-      keyword: "culture",
-      url: "https://www.insidejapantours.com/japanese-culture/",
-      internalPath: "/travel",
-    },
+  {
+    regex: /n3|jlpt 3|jlpt n3/i,
+    url: "https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/view?usp=sharing",
+    internalPath: "/learn",
   },
-};
+  {
+    regex: /n4|jlpt 4|jlpt n4/i,
+    url: "https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/view?usp=drivesdk",
+    internalPath: "/learn",
+  },
+  {
+    regex: /n5|jlpt 5|jlpt n5/i,
+    url: "https://drive.google.com/file/d/1VKWTSLRO441fbNuicU8OkVYoU_htGBYZ/view?usp=drivesdk",
+    internalPath: "/learn",
+  },
+  {
+    regex: /beginner|newbie|from scratch/i,
+    url: "https://drive.google.com/file/d/1VNqheM7AI1TYL-Mow3mCHcCXPL_mk-nw/view?usp=sharing",
+    internalPath: "/learn",
+  },
+  {
+    regex: /alphabet|hiragana|katakana|kanji|writing/i,
+    url: "https://drive.google.com/file/d/1_FgeXtrY8S-JRY7rhC3uIxyKxQGHYeVK/view?usp=sharing",
+    internalPath: "/learn",
+  },
+
+  // Destinations
+  {
+    regex: /tokyo/i,
+    url: "https://www.japan-guide.com/e/e2164.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /osaka/i,
+    url: "https://www.japan-guide.com/e/e2157.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /yokohama/i,
+    url: "https://www.japan-guide.com/e/e2156.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /kyoto/i,
+    url: "https://www.japan-guide.com/e/e2158.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /saitama/i,
+    url: "https://en.japantravel.com/saitama",
+    internalPath: "/travel",
+  },
+  {
+    regex: /hiroshima/i,
+    url: "https://www.japan-guide.com/e/e2160.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /sendai/i,
+    url: "https://www.japan-guide.com/e/e5150.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /sapporo/i,
+    url: "https://www.japan-guide.com/e/e2163.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /nagasaki/i,
+    url: "https://www.japan-guide.com/e/e2162.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /nara/i,
+    url: "https://www.japan-guide.com/e/e2165.html",
+    internalPath: "/travel",
+  },
+
+  // Interests
+  {
+    regex: /accommodation|hotel|stay|ryokan/i,
+    url: "https://www.japan-guide.com/e/e2025.html",
+    internalPath: "/travel",
+  },
+  {
+    regex: /food|eat|restaurant|cuisine|ramen|sushi/i,
+    url: "https://www.worldtravelguide.net/guides/asia/japan/food-and-drink/",
+    internalPath: "/travel",
+  },
+  {
+    regex: /things to do|activities|attractions|what to do/i,
+    url: "https://traveltriangle.com/blog/things-to-do-in-japan/",
+    internalPath: "/travel",
+  },
+  {
+    regex: /culture|tradition|etiquette|festival|matsuri/i,
+    url: "https://www.insidejapantours.com/japanese-culture/",
+    internalPath: "/travel",
+  },
+
+  // General Pages (less specific, so they go last)
+  { regex: /learn|study|course|lesson|jlpt|language/i, internalPath: "/learn" },
+  {
+    regex: /travel|trip|destination|city|cities|guide|tour/i,
+    internalPath: "/travel",
+  },
+  {
+    regex: /place|places|iconic|landmark|spot|location/i,
+    internalPath: "/places",
+  },
+  {
+    regex: /area|areas|region|hokkaido|kanto|kansai|prefecture/i,
+    internalPath: "/areas",
+  },
+  {
+    regex: /contact|connect|community|whatsapp|social|help/i,
+    internalPath: "/contact",
+  },
+  { regex: /home|main|index/i, internalPath: "/" },
+];
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
@@ -288,46 +269,19 @@ const Navbar = () => {
 
     const query = searchQuery.toLowerCase();
 
-    // Check courses
-    for (const course in searchData.courses) {
-      if (query.includes(searchData.courses[course].keyword)) {
-        if (searchData.courses[course].url) {
-          window.open(searchData.courses[course].url, "_blank");
+    for (const item of searchableItems) {
+      if (item.regex.test(query)) {
+        if (item.url) {
+          window.open(item.url, "_blank");
         }
-        navigate(searchData.courses[course].internalPath);
-        setSearchQuery("");
-        return;
-      }
-    }
-
-    // Check destinations
-    for (const destination in searchData.destinations) {
-      if (query.includes(searchData.destinations[destination].keyword)) {
-        if (searchData.destinations[destination].url) {
-          window.open(searchData.destinations[destination].url, "_blank");
-        }
-        navigate(searchData.destinations[destination].internalPath);
-        setSearchQuery("");
-        return;
-      }
-    }
-
-    // Check interests
-    for (const interest in searchData.interests) {
-      if (query.includes(searchData.interests[interest].keyword)) {
-        if (searchData.interests[interest].url) {
-          window.open(searchData.interests[interest].url, "_blank");
-        }
-        navigate(searchData.interests[interest].internalPath);
+        navigate(item.internalPath);
         setSearchQuery("");
         return;
       }
     }
 
     // Fallback if no match
-    alert(
-      `No results found for "${searchQuery}". Try "JLPT," "Tokyo," or "culture."`
-    );
+    alert(`Please try to take help from the Assistant`);
     setSearchQuery("");
   };
 
@@ -422,22 +376,23 @@ const Navbar = () => {
               <br />
               <form
                 onSubmit={handleSearch}
-                className="relative w-full max-w-xs sm:max-w-sm"
+                className="relative flex w-full max-w-xs items-center sm:max-w-sm"
               >
                 <Input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-12 pr-4 py-2 rounded-full bg-slate-100 text-gray-800 placeholder-gray-400 shadow-sm border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-400 focus:outline-none transition-all duration-200"
+                  className="w-full rounded-full border border-gray-300 bg-slate-100 py-2 pl-10 pr-16 text-gray-800 shadow-sm placeholder:text-gray-400 transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 />
+                <div className="absolute left-3 text-gray-500">
+                  <Search size={18} />
+                </div>
                 <Button
                   type="submit"
-                  variant="ghost"
-                  size="icon"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full text-gray-500 hover:text-blue-600 transition-colors"
+                  className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:scale-105 hover:shadow-lg active:scale-95"
                 >
-                  <Search size={18} />
+                  Go
                 </Button>
               </form>
             </div>
@@ -477,7 +432,7 @@ const Navbar = () => {
                 transition: { ease: "easeIn", duration: 0.25 },
               }}
               transition={{ type: "spring", stiffness: 260, damping: 30 }}
-              className="fixed top-0 right-0 h-full w-full max-w-xs bg-white dark:bg-gray-900 shadow-2xl"
+              className="fixed top-0 right-0 h-full w-full max-w-[260px] bg-white dark:bg-gray-900 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex justify-between items-center px-3 py-4 border-b dark:border-gray-700">

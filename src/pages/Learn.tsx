@@ -78,12 +78,12 @@ const LearnPage = () => {
       <section className="py-3 px-2 bg-white/85 border-b sticky top-16 z-30 backdrop-blur-md w-full">
         <div className="max-w-7xl mx-auto">
           {/* Make it horizontal scrollable on mobile */}
-          <div className="flex justify-start sm:justify-center gap-1 overflow-x-auto no-scrollbar p-1">
+          <div className="flex justify-center gap-0.5 p-1">
             {["jlpt", "beginners", "resources", "language"].map((tab) => (
               <div key={tab} className="relative">
                 <Button
                   onClick={() => setActiveTab(tab)}
-                  className={`relative z-10 px-1.5 py-1 text-[10px] sm:px-3 sm:py-1.5 sm:text-xs rounded-full transition-colors duration-300 border whitespace-nowrap
+                  className={`relative z-10 px-2 py-1 text-[9px] sm:px-3 sm:py-1.5 sm:text-xs rounded-full transition-colors duration-300 border whitespace-nowrap
                   ${
                     activeTab === tab
                       ? "text-white border-transparent"
@@ -101,7 +101,7 @@ const LearnPage = () => {
                 {activeTab === tab && (
                   <motion.div
                     layoutId="active-tab-indicator"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-red-300 to-red-400 shadow-lg"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-red-500 to-red-600 shadow-lg"
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 )}
