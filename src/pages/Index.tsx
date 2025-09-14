@@ -1,11 +1,12 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen } from 'lucide-react';
-import ImageSlider from '../components/ImageSlider';
-import SectionHeading from '../components/SectionHeading';
-import CardComponent from '../components/CardComponent';
-import ScrollDownIndicator from '../components/ScrollDownIndicator';
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import ImageSlider from "../components/ImageSlider";
+import SectionHeading from "../components/SectionHeading";
+import CardComponent from "../components/CardComponent";
+import ScrollDownIndicator from "../components/ScrollDownIndicator";
+import BackToTopButton from "../components/BackToTopButton";
 
 const HomePage = () => {
   const [mounted, setMounted] = useState(false);
@@ -21,49 +22,45 @@ const HomePage = () => {
       src: "Mount_Fuji.jpg",
       alt: "Mount Fuji and Chureito Pagoda",
       title: "Mount Fuji & Chureito Pagoda",
-      style: { filter: 'brightness(1.3) saturate(1.4)' },
+    },
+    {
+      src: "Arashiyama_bamboo_forest.jpg",
+      alt: "Arashiyama Bamboo Grove, Kyoto",
+      title: "Arashiyama Bamboo Grove",
+      style: { filter: "brightness(1.3) saturate(1.4)" },
     },
     {
       src: "Seigantoji_Pagoda.jpg",
       alt: "Seigantoji Pagoda, Japan",
       title: "Seigantoji Pagoda",
-      style: { filter: "brightness(1.3) saturate(1.4)" }
     },
     {
       src: "Motonosumi_Inari_Shrine.jpg",
       alt: "Motonosumi Inari Shrine, Japan",
       title: "Motonosumi Inari Shrine",
-      style: { filter: "brightness(1.3) saturate(1.4)" }
-    },    
+    },
     {
       src: "Asakusa.jpeg",
       alt: "Asakusa, Tokyo",
       title: "Asakusa Temple, Tokyo",
-      style: { filter: "brightness(1.3) saturate(1.4)" }
     },
     {
       src: "Fukuoka_Castle.jpeg",
       alt: "Fukuoka Castle, Japan",
       title: "Fukuoka Castle Ruins",
-      style: { filter: "brightness(1.3) saturate(1.4)" }
-    },    
-    {
-      src: "Arashiyama_bamboo_forest.jpg",
-      alt: "Arashiyama Bamboo Grove, Kyoto",
-      title: "Arashiyama Bamboo Grove",
-      style: { filter: 'brightness(1.3) saturate(1.4)' },
+      style: { filter: "brightness(1.1) saturate(1.2)" },
     },
     {
       src: "meguro_river.jpg",
       alt: "Meguro River, Tokyo",
       title: "Meguro River",
-      style: { filter: 'brightness(1.3) saturate(1.4)' },
+      style: { filter: "brightness(1.1) saturate(1.2)" },
     },
     {
       src: "Osaka_castle.jpg",
       alt: "Shibuya Crossing, Tokyo",
       title: "Shibuya Crossing",
-      style: { filter: 'brightness(1.3) saturate(1.4)' },
+      style: { filter: "brightness(1.1) saturate(1.2)" },
     },
   ];
 
@@ -72,14 +69,14 @@ const HomePage = () => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [heroImages.length]);
 
   // Images for the Discover Breathtaking Japan Slider
   const sliderImages = [
     {
       src: "https://e1.pxfuel.com/desktop-wallpaper/48/847/desktop-wallpaper-1680x1050-sensoji-temple-tokyo-tokyo.jpg",
       alt: "Sensoji Temple",
-      caption: "Sensoji Temple - Tokyo's oldest temple, founded in 628 AD.",
+      caption: "Sensoji Temple - Tokyo's oldest temple",
     },
     {
       src: "https://c4.wallpaperflare.com/wallpaper/324/923/643/buddhist-temple-landmark-japanese-architecture-temple-wallpaper-preview.jpg",
@@ -123,50 +120,65 @@ const HomePage = () => {
   return (
     <div className="min-h-screen overflow-x-hidden">
       {/* Hero Section - Shorter height */}
-      <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center px-4 overflow-hidden">
+      <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div className="absolute inset-0 -z-10 h-full">
-          <motion.img
-            key={currentImageIndex}
-            src={heroImages[currentImageIndex].src}
-            alt={heroImages[currentImageIndex].alt}
-            className="w-full h-full object-cover"
-            style={heroImages[currentImageIndex].style}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-          />
-          <div className="absolute inset-0 bg-black/30"></div>
-          <div className="absolute bottom-2 left-2 text-white text-xs sm:text-sm md:text-base font-semibold bg-black/50 p-1 sm:p-2 rounded-md">
-            {heroImages[currentImageIndex].title}
-          </div>
+          {heroImages.map((image, index) => (
+            <motion.img
+              key={index}
+              src={image.src}
+              alt={image.alt}
+              className="absolute inset-0 w-full h-full object-cover"
+              style={image.style}
+              animate={{ opacity: index === currentImageIndex ? 1 : 0 }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+            />
+          ))}
+          <div className="absolute inset-0 bg-black/0"></div>
+          <motion.div
+            key={heroImages[currentImageIndex].title}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, ease: "circOut" }}
+            className="absolute bottom-4 left-4 rounded-full bg-white/10 backdrop-blur-lg px-2 py-1 shadow-lg"
+          >
+            <p className="text-white font-medium text-[11px] sm:text-xs tracking-wide">
+              {heroImages[currentImageIndex].title}
+            </p>
+          </motion.div>
         </div>
 
-        <div className="max-w-5xl mx-auto w-full">
-          <div className="glass p-2 sm:p-4 md:p-6 rounded-2xl shadow-glass text-white backdrop-blur-md mx-2 sm:mx-4">
+        <div className="max-w-2xl mx-auto w-full">
+          <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl shadow-2xl text-white p-6 sm:p-8 mx-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
               className="text-center"
             >
-              {/* Enhanced Explore Japan Text */}
               <motion.h1
-                className="text-2xl sm:text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 via-red-500 to-pink-600 drop-shadow-lg"
-                initial={{ rotateX: -90 }}
-                animate={{ rotateX: 0 }}
-                transition={{ duration: 1 }}
+                className="text-2xl sm:text-3xl lg:text-4xl font-black mb-2 text-rose-100 drop-shadow-xl py-2"
+                initial={{ rotateX: -90, opacity: 0 }}
+                animate={{ rotateX: 0, opacity: 1 }}
+                transition={{ duration: 1, delay: 0.5 }}
               >
-                EXPLORE JAPAN
+                Explore Japan
               </motion.h1>
-              <p className="text-base sm:text-lg md:text-xl mb-6">AND LEARN JAPANESE</p>
+              <p className="text-xs sm:text-sm md:text-base mb-6 tracking-widest uppercase text-white/80">
+                And Learn Japanese
+              </p>
 
-              <Link
-                to="/learn"
-                className="button-primary text-sm sm:text-base inline-flex items-center group transition-all duration-300 hover:bg-gradient-to-r from-blue-500 to-purple-600 hover:scale-105"
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                START NOW
-                <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+                <Link
+                  to="/learn"
+                  className="inline-flex items-center group rounded-full bg-white/20 hover:bg-white/30 border border-white/30 backdrop-blur-sm px-4 py-2 text-white font-bold text-sm sm:text-base shadow-lg transition-all duration-300"
+                >
+                  Start Now
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </motion.div>
             </motion.div>
           </div>
         </div>
@@ -175,76 +187,112 @@ const HomePage = () => {
       </section>
 
       {/* Site Introduction */}
-      <section className="py-12 px-4 bg-gradient-to-b from-white to-gray-100">
-        <div className="max-w-4xl mx-auto text-center">
-          <SectionHeading title="A site for everything about Japan" center />
-          <p className="text-base sm:text-lg text-gray-700 mt-6">
-            Whether you're planning a trip, learning the language, or just fascinated by Japanese culture,
-            Nihongo Journey provides comprehensive resources to guide your exploration.
+      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="max-w-4xl mx-auto text-center"
+        >
+          <h2 className="text-xl sm:text-3xl md:text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-purple-600">
+            A Site for Everything About Japan
+          </h2>
+          <p className="text-sm sm:text-lg text-gray-600 mt-6 max-w-3xl mx-auto">
+            Whether you're planning a trip, learning the language, or just
+            fascinated by Japanese culture,{" "}
+            <span className="font-semibold text-gray-800">Nihongo Journey</span>{" "}
+            provides comprehensive resources to guide your exploration.
           </p>
-        </div>
+        </motion.div>
       </section>
 
       {/* Image Slider Section */}
-      <section className="py-16 px-4 bg-gradient-to-b from-gray-100 to-white">
+      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-gray-900 text-white">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="text-center"
+          >
+            <h2 className="text-2xl sm:text-4xl lg:text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500 leading-tight">
               Discover Breathtaking Japan
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600">
+            <p className="text-sm sm:text-lg text-gray-300">
               Explore iconic landmarks and hidden gems across Japan.
             </p>
-          </div>
-          <div className="mt-8">
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+            className="mt-12"
+          >
             <ImageSlider images={sliderImages} />
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* JLPT Section Preview */}
-      <section id="learn-preview" className="py-16 px-4 bg-gradient-to-b from-white to-gray-100">
+      <section
+        id="learn-preview"
+        className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white"
+      >
         <div className="max-w-7xl mx-auto">
           <SectionHeading
-            title="JLPT Study Resources"
-            subtitle="Comprehensive materials for all JLPT levels."
+            title="Your Gateway to Japanese Fluency"
+            subtitle="From basic conversation to advanced proficiency, find the perfect JLPT resources and expertly curated study materials to help you successfully achieve your language goals."
+            center
+            className="mb-12"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             <motion.div
-              whileHover={{ scale: 1.05, y: -5, boxShadow: '0px 10px 20px rgba(0,0,0,0.2)' }}
-              transition={{ type: 'spring', stiffness: 300 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
             >
               <CardComponent
                 image="https://65.media.tumblr.com/8c81e80f7abc90f59a61913284dda0a8/tumblr_inline_o7ckapQes21tqv1ik_500.gif"
                 title="JLPT - N3"
                 description="Intermediate level to understand everyday Japanese."
                 externalLink="https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/view?usp=sharing"
+                className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
             <motion.div
-              whileHover={{ scale: 1.05, y: -5, boxShadow: '0px 10px 20px rgba(0,0,0,0.2)' }}
-              transition={{ type: 'spring', stiffness: 300 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
             >
               <CardComponent
                 image="https://i.ytimg.com/vi/uHdJn_ENpIo/hq720.jpg"
                 title="JLPT - N4"
                 description="Requires reading 300 kanji and 1,500 vocabulary words."
                 externalLink="https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/view?usp=drivesdk"
+                className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
             <motion.div
-              whileHover={{ scale: 1.05, y: -5, boxShadow: '0px 10px 20px rgba(0,0,0,0.2)' }}
-              transition={{ type: 'spring', stiffness: 300 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: "easeOut", delay: 0.6 }}
             >
               <CardComponent
                 image="https://www.attainj.co.jp/attain-online-japanese/material/images/jlpt-N5-en-1.jpg"
                 title="JLPT - N5"
                 description="Basic level with hiragana, katakana, and simple kanji."
                 externalLink="https://drive.google.com/file/d/1V5VB6F2aSNmrpXw2_9P-9xnoFyLswH-e/view?usp=drivesdk"
+                className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
           </div>
-          <div className="mt-10 text-center">
+          <div className="mt-12 text-center">
             <Link to="/learn" className="button-primary">
               Explore All JLPT Levels
             </Link>
@@ -253,137 +301,188 @@ const HomePage = () => {
       </section>
 
       {/* Featured Places Preview */}
-      <section className="py-16 px-4 bg-gradient-to-b from-gray-100 to-white">
+      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">
-              Featured Destinations
-            </h2>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600">
-              Experience Japan's iconic locations and hidden treasures.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-8">
+          <SectionHeading
+            title="Featured Destinations"
+            subtitle="Experience Japan's iconic locations and hidden treasures."
+            center
+            className="mb-12"
+            underline={true}
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
             <motion.div
-              whileHover={{ scale: 1.05, y: -5, boxShadow: '0px 10px 20px rgba(0,0,0,0.2)' }}
-              transition={{ type: 'spring', stiffness: 300 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
             >
               <CardComponent
                 image="https://ohh.okinawa/wpdir/wp-content/uploads/2019/07/2c3f1dcc6ff94338cc8d4cb470b96d97.gif"
                 title="OKINAWA (沖縄)"
                 description="Subtropical climate with stunning coral reefs."
                 externalLink="https://www.japan-guide.com/e/e7101.html"
+                className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
             <motion.div
-              whileHover={{ scale: 1.05, y: -5, boxShadow: '0px 10px 20px rgba(0,0,0,0.2)' }}
-              transition={{ type: 'spring', stiffness: 300 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
             >
               <CardComponent
                 image="https://66.media.tumblr.com/4f7be749b7cd3ca69becbecb39a5124b/tumblr_py403w6jU71tjxoi0o2_500.gifv"
                 title="KYOTO (京都)"
                 description="Japan's historic capital with a modern face."
                 externalLink="https://www.japan-guide.com/e/e2158.html"
+                className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
             <motion.div
-              whileHover={{ scale: 1.05, y: -5, boxShadow: '0px 10px 20px rgba(0,0,0,0.2)' }}
-              transition={{ type: 'spring', stiffness: 300 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: "easeOut", delay: 0.6 }}
             >
               <CardComponent
                 image="Bullet_Train.jpg"
                 title="BULLET TRAIN (新幹線)"
                 description="High-speed rail known as the bullet train."
                 externalLink="https://www.japan-guide.com/e/e2018.html"
+                className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
           </div>
-          <div className="mt-10 text-center">
-            <Link to="/places" className="button-primary">
+          <div className="mt-12 text-center">
+            <Link
+              to="/places"
+              className="button-primary relative px-6 py-3 rounded-xl 
+               bg-white/10 backdrop-blur-md 
+               border border-white/20 shadow-lg
+               transition-all duration-300 
+               hover:scale-105 hover:border-white/40"
+            >
               Discover More Places
             </Link>
           </div>
         </div>
       </section>
-
       {/* Call to Action */}
-      <section className="py-20 px-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6">
+      <section className="relative py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-indigo-600 to-purple-600 text-white overflow-hidden">
+        {/* Decorative gradient circles for depth */}
+        <div className="absolute inset-0">
+          <div className="absolute -top-24 -left-24 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-72 h-72 bg-purple-400/10 rounded-full blur-3xl" />
+        </div>
+
+        <div className="relative max-w-3xl mx-auto text-center">
+          <h2 className="text-1xl sm:text-3xl md:text-4xl font-extrabold mb-6 leading-tight drop-shadow-lg">
             Ready to Begin Your Japan Journey?
           </h2>
-          <p className="text-base sm:text-lg mb-8">
-            Dive into resources for language learning, travel planning, and cultural insights.
+          <p className="text-sm sm:text-lg mb-10 text-white/90">
+            Dive into resources for language learning, travel planning, and
+            cultural insights.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/learn" className="button-primary">
-              Start Learning Japanese
+
+          {/* Buttons */}
+          <div className="flex flex-wrap justify-center gap-3">
+            {/* First two buttons in same row for mobile */}
+            <div className="flex w-full sm:w-auto justify-center gap-2">
+              <Link
+                to="/learn"
+                className="flex-1 sm:flex-none px-3 py-2 rounded-lg backdrop-blur-md bg-white/10 border border-white/20 
+           text-white text-xs sm:text-sm font-medium shadow-md 
+           hover:bg-white/20 hover:scale-105 active:scale-95 transition-all text-center"
+              >
+                Start Learning
+              </Link>
+
+              <Link
+                to="/travel"
+                className="flex-1 sm:flex-none px-3 py-2 rounded-lg backdrop-blur-md bg-white/10 border border-white/20 
+           text-white text-xs sm:text-sm font-medium shadow-md 
+           hover:bg-white/20 hover:scale-105 active:scale-95 transition-all text-center"
+              >
+                Travel Guides
+              </Link>
+            </div>
+
+            {/* Indians in Japan button with glowing glassmorphism */}
+            <Link
+              to="/indians-in-japan"
+              className="glass-button group inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full font-medium text-white relative overflow-hidden text-sm mt-2 sm:mt-0"
+            >
+              <span className="z-10">Indians in Japan</span>
+              <svg
+                className="w-4 h-4 text-white z-10 transition-transform duration-300 ease-in-out animate-bounce-right"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+
+              {/* Animated Background Glow */}
+              <div className="absolute inset-0 bg-gradient-to-r from-pink-600 via-purple-500 to-blue-500 opacity-80 blur-xl animate-fairy-glow z-0 rounded-full" />
+              <div className="absolute inset-0 bg-white/20 backdrop-blur-sm rounded-full z-0" />
             </Link>
-            <Link to="/travel" className="glass-button">
-              Explore Travel Guides
-            </Link>
-            <Link to="/indians-in-japan"
-  className="glass-button inline-flex items-center gap-2 relative group"
->
-  Indians in Japan
-  {/* Animated Arrow */}
-  <svg
-    className="w-5 h-5 text-white transition-transform duration-300 ease-in-out group-hover:translate-x-1 animate-bounce-right"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M17 8l4 4m0 0l-4 4m4-4H3"
-    />
-  </svg>
-</Link>
-
-<style>
-  {`
-    /* Bounce Animation */
-    @keyframes bounce-right {
-      0%, 100% {
-        transform: translateX(0);
-      }
-      50% {
-        transform: translateX(4px);
-      }
-    }
-
-    /* Apply the animation to the arrow */
-    .animate-bounce-right {
-      animation: bounce-right 1.5s infinite;
-    }
-
-    /* Hover Effect for the Link */
-    .glass-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.75rem 1.5rem;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 9999px;
-      backdrop-filter: blur(10px);
-      color: white;
-      font-weight: bold;
-      text-decoration: none;
-      transition: all 0.3s ease-in-out;
-    }
-
-    .glass-button:hover {
-      background: rgba(255, 255, 255, 0.3);
-      transform: scale(1.05);
-    }
-  `}
-</style>
           </div>
+
+          {/* Embedded Styles */}
+          <style>{`
+@keyframes bounce-right {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-bounce-right {
+  animation: bounce-right 1.4s infinite;
+}
+
+@keyframes glow {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.animate-fairy-glow {
+  animation: glow 5s linear infinite;
+}
+
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.25);
+}
+`}</style>
         </div>
       </section>
+
+      <BackToTopButton size="small" />
     </div>
   );
 };

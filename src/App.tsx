@@ -23,6 +23,7 @@ const Chatbot = lazy(() => import("./pages/Chatbot"));
 // Lazy-loaded Components
 const IndiansInJapan = lazy(() => import("./components/IndiansInJapan"));
 const YouTuberDetails = lazy(() => import("./components/YouTuberDetails"));
+const Language = lazy(() => import("./components/Language"));
 
 // Query Client Initialization
 const queryClient = new QueryClient();
@@ -45,6 +46,7 @@ const AnimatedRoutes = () => {
         {/* New Routes */}
         <Route path="/indians-in-japan" element={<IndiansInJapan />} />
         <Route path="/youtubers/:id" element={<YouTuberDetails />} />
+        <Route path="/learn/language-course" element={<Language />} />
 
         {/* Catch-all Route (must remain last) */}
         <Route path="*" element={<NotFound />} />
@@ -63,14 +65,14 @@ const App = () => {
         <Sonner />
 
         {/* Router Setup */}
-        <BrowserRouter>
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <div className="min-h-screen flex flex-col">
             {/* Navbar */}
             <Navbar />
 
             {/* Main Content */}
             <main className="flex-grow">
-              <Suspense fallback={<div>Loading...</div>}>
+              <Suspense fallback={<div />}>
                 <AnimatedRoutes />
               </Suspense>
             </main>

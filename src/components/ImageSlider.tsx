@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 type Image = {
   src: string;
@@ -19,22 +20,14 @@ const ImageSlider = ({
   autoPlayInterval = 4000,
 }: ImageSliderProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [loadedImages, setLoadedImages] = useState<boolean[]>(new Array(images.length).fill(false));
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
   // Preload images
   useEffect(() => {
-    images.forEach((image, index) => {
+    images.forEach((image) => {
       const img = new Image();
       img.src = image.src;
-      img.onload = () => {
-        setLoadedImages((prev) => {
-          const newLoaded = [...prev];
-          newLoaded[index] = true;
-          return newLoaded;
-        });
-      };
     });
   }, [images]);
 
@@ -90,41 +83,40 @@ const ImageSlider = ({
   }, [autoPlay, autoPlayInterval, goToNext]);
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto h-[300px] sm:h-[400px] overflow-hidden rounded-xl shadow-xl">
-      {/* Main slider container */}
-      <div
-        className="h-full w-full relative"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        {images.map((image, index) => (
-          <div
-            key={index}
-            className={`absolute top-0 left-0 w-full h-full transition-opacity duration-700 ease-in-out ${
-              index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
-            }`}
-          >
-            {/* Image only renders if loaded to prevent flickering */}
-            {loadedImages[index] ? (
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="w-full h-full object-cover brightness-110 contrast-105"
-                loading="lazy"
-              />
-            ) : (
-              <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                <span className="text-gray-500 text-sm">Loading...</span>
-              </div>
-            )}
+    <div
+      className="relative w-full max-w-5xl mx-auto h-[300px] sm:h-[400px] overflow-hidden rounded-xl shadow-xl bg-gray-900"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
+      {/* Using AnimatePresence for smooth cross-fade */}
+      <AnimatePresence initial={false}>
+        <motion.img
+          key={currentIndex}
+          src={images[currentIndex].src}
+          alt={images[currentIndex].alt}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1, ease: "easeInOut" }}
+          className="absolute w-full h-full object-cover brightness-110 contrast-105"
+        />
+      </AnimatePresence>
 
-            {/* Caption */}
-            <div className="absolute bottom-0 left-0 w-full bg-black/60 backdrop-blur-sm text-white p-3 transform translate-y-0 transition-transform duration-300">
-              <p className="text-sm md:text-base font-medium">{image.caption}</p>
-            </div>
-          </div>
-        ))}
+      {/* Caption */}
+      <div className="absolute bottom-0 left-0 w-full bg-black/60 backdrop-blur-sm text-white py-4 px-3 overflow-hidden">
+        <AnimatePresence initial={false}>
+          <motion.p
+            key={currentIndex}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.5 }}
+            className="text-xs md:text-sm font-medium absolute inset-0 flex items-center justify-center"
+          >
+            {images[currentIndex].caption}
+          </motion.p>
+        </AnimatePresence>
       </div>
 
       {/* Navigation buttons */}
