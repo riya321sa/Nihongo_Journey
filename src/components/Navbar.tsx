@@ -240,6 +240,10 @@ const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const normalizedPathname = location.pathname.endsWith('/') && location.pathname !== '/'
+    ? location.pathname.slice(0, -1)
+    : location.pathname;
+
   // Disable the browser's default scroll restoration to ensure the page
   // always loads at the top.
   useEffect(() => {
@@ -290,9 +294,9 @@ const Navbar = () => {
 
   return (
     <header className="relative z-50">
-      <nav className="fixed top-0 left-0 z-40 w-full h-16 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+      <nav className="fixed top-0 left-0 z-40 w-full h-14 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
         <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 overflow-x-hidden">
+          <div className="flex items-center justify-between h-14">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center">
               <Link
@@ -303,7 +307,7 @@ const Navbar = () => {
                 <img
                   src="/Home_Icon.png"
                   alt="Nihongo Journey Logo"
-                  className="h-16 w-16 sm:h-14 sm:w-14 md:h-12 md:w-12 lg:h-14 lg:w-14 object-contain"
+                  className="h-14 w-16 sm:h-14 sm:w-14 md:h-12 md:w-12 lg:h-14 lg:w-14 object-contain"
                 />
                 <span className="text-base sm:text-lg md:text-lg lg:text-lg font-semibold text-black font-logo">
                   Nihongo Journey
@@ -312,7 +316,7 @@ const Navbar = () => {
             </div>
 
             {/* Desktop navigation */}
-            <div className="hidden md:flex items-center gap-7">
+            <div className="hidden md:flex items-center gap-4">
               <NavigationMenu>
                 <NavigationMenuList>
                   <NavigationMenuItem>
@@ -320,8 +324,12 @@ const Navbar = () => {
                       to="/"
                       className={cn(
                         navigationMenuTriggerStyle(),
-                        "rounded-full"
+                        "rounded-full",
+                        normalizedPathname === "/"
+                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                          : ""
                       )}
+                      
                     >
                       Home
                     </Link>
@@ -331,8 +339,12 @@ const Navbar = () => {
                       to="/learn"
                       className={cn(
                         navigationMenuTriggerStyle(),
-                        "rounded-full"
+                        "rounded-full",
+                        normalizedPathname === "/learn"
+                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                          : ""
                       )}
+                      
                     >
                       Learn
                     </Link>
@@ -343,8 +355,12 @@ const Navbar = () => {
                       to="/places"
                       className={cn(
                         navigationMenuTriggerStyle(),
-                        "rounded-full"
+                        "rounded-full",
+                        normalizedPathname === "/places"
+                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                          : ""
                       )}
+                      
                     >
                       Places
                     </Link>
@@ -354,8 +370,12 @@ const Navbar = () => {
                       to="/areas"
                       className={cn(
                         navigationMenuTriggerStyle(),
-                        "rounded-full"
+                        "rounded-full",
+                        normalizedPathname === "/areas"
+                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                          : ""
                       )}
+                      
                     >
                       Areas
                     </Link>
@@ -365,8 +385,12 @@ const Navbar = () => {
                       to="/contact"
                       className={cn(
                         navigationMenuTriggerStyle(),
-                        "rounded-full"
+                        "rounded-full",
+                        normalizedPathname === "/contact"
+                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                          : ""
                       )}
+                      
                     >
                       Contact
                     </Link>
@@ -376,7 +400,7 @@ const Navbar = () => {
               <br />
               <form
                 onSubmit={handleSearch}
-                className="relative flex w-full max-w-xs items-center sm:max-w-sm"
+                className="relative flex w-full items-center"
               >
                 <Input
                   type="text"
@@ -390,7 +414,7 @@ const Navbar = () => {
                 </div>
                 <Button
                   type="submit"
-                  className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:scale-105 hover:shadow-lg active:scale-95"
+                  className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:scale-105 hover:shadow-lg"
                 >
                   Go
                 </Button>
@@ -432,7 +456,7 @@ const Navbar = () => {
                 transition: { ease: "easeIn", duration: 0.25 },
               }}
               transition={{ type: "spring", stiffness: 260, damping: 30 }}
-              className="fixed top-0 right-0 h-full w-full max-w-[260px] bg-white dark:bg-gray-900 shadow-2xl"
+              className="fixed top-0 right-0 h-full w-full max-w-[200px] bg-white dark:bg-gray-900 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex justify-between items-center px-3 py-4 border-b dark:border-gray-700">
@@ -445,48 +469,78 @@ const Navbar = () => {
                 <nav className="flex flex-col gap-2">
                   <Link
                     to="/"
-                    onClick={closeMenu}
-                    className={mobileNavLinkStyle}
+                    onClick={() => { closeMenu(); }}
+                    className={cn(
+                      mobileNavLinkStyle,
+                      normalizedPathname === "/"
+                        ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                        : ""
+                    )}
                   >
                     <Home className="mr-3 h-5 w-5 flex-shrink-0" />
                     <span>Home</span>
                   </Link>
                   <Link
                     to="/learn"
-                    onClick={closeMenu}
-                    className={mobileNavLinkStyle}
+                    onClick={() => { closeMenu(); }}
+                    className={cn(
+                      mobileNavLinkStyle,
+                      normalizedPathname === "/learn"
+                        ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                        : ""
+                    )}
                   >
                     <BookOpen className="mr-3 h-5 w-5 flex-shrink-0" />
                     <span>Learn</span>
                   </Link>
                   <Link
                     to="/travel"
-                    onClick={closeMenu}
-                    className={mobileNavLinkStyle}
+                    onClick={() => { closeMenu(); }}
+                    className={cn(
+                      mobileNavLinkStyle,
+                      normalizedPathname === "/travel"
+                        ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                        : ""
+                    )}
                   >
                     <Plane className="mr-3 h-5 w-5 flex-shrink-0" />
                     <span>Travel</span>
                   </Link>
                   <Link
                     to="/places"
-                    onClick={closeMenu}
-                    className={mobileNavLinkStyle}
+                    onClick={() => { closeMenu(); }}
+                    className={cn(
+                      mobileNavLinkStyle,
+                      normalizedPathname === "/places"
+                        ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                        : ""
+                    )}
                   >
                     <MapPin className="mr-3 h-5 w-5 flex-shrink-0" />
                     <span>Places</span>
                   </Link>
                   <Link
                     to="/areas"
-                    onClick={closeMenu}
-                    className={mobileNavLinkStyle}
+                    onClick={() => { closeMenu(); }}
+                    className={cn(
+                      mobileNavLinkStyle,
+                      normalizedPathname === "/areas"
+                        ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                        : ""
+                    )}
                   >
                     <Map className="mr-3 h-5 w-5 flex-shrink-0" />
                     <span>Areas</span>
                   </Link>
                   <Link
                     to="/contact"
-                    onClick={closeMenu}
-                    className={mobileNavLinkStyle}
+                    onClick={() => { closeMenu(); }}
+                    className={cn(
+                      mobileNavLinkStyle,
+                      normalizedPathname === "/contact"
+                        ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                        : ""
+                    )}
                   >
                     <Mail className="mr-3 h-5 w-5 flex-shrink-0" />
                     <span>Contact</span>
@@ -499,7 +553,7 @@ const Navbar = () => {
       </AnimatePresence>
 
       {/* Responsive spacer for fixed navbars */}
-      <div className="h-16"></div>
+      <div className="h-14"></div>
     </header>
   );
 };

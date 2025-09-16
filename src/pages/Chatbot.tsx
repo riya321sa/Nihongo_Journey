@@ -124,6 +124,54 @@ const links = {
   },
 };
 
+interface Suggestion {
+  label: string;
+  query: string;
+}
+
+const suggestions: Suggestion[] = [
+  {
+    label: "🍣 Must-Try Japanese Foods",
+    query: "famous food in japan",
+  },
+  {
+    label: "🥦 Veg & Non-Veg Options",
+    query: "veg and non veg food items",
+  },
+  {
+    label: "🗾 Travel Guide to Japan",
+    query: "how to travel in japan",
+  },
+  {
+    label: "🗣️ Beginner’s Japanese Guide",
+    query: "beginner in japanese language",
+  },
+  {
+    label: "📖 Learn Basic Japanese Phrases",
+    query: "basic japanese phrases",
+  },
+  {
+    label: "🎌 Japanese Culture Insights",
+    query: "japanese traditions and culture",
+  },
+  {
+    label: "🌸 Cherry Blossom Forecast",
+    query: "cherry blossom season",
+  },
+  {
+    label: "🏯 Famous Temples & Shrines",
+    query: "famous temples and shrines in japan",
+  },
+  {
+    label: "🚄 Japan Rail Pass Info",
+    query: "japan rail pass",
+  },
+  {
+    label: "📚 JLPT N3 Study Tips",
+    query: "jlpt n3 study tips",
+  },
+];
+
 interface Message {
   id: number;
   sender: "user" | "bot";
@@ -182,8 +230,25 @@ const Chatbot = () => {
   const [userName, setUserName] = useState<string | null>(null);
   const [needsClarification, setNeedsClarification] = useState(false);
   const [hasWelcomed, setHasWelcomed] = useState(false);
+  const [currentSuggestions, setCurrentSuggestions] = useState<Suggestion[]>(
+    []
+  );
+  const [nextSuggestionIndex, setNextSuggestionIndex] = useState(0);
   const chatbotRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setCurrentSuggestions(suggestions.slice(0, 2));
+    setNextSuggestionIndex(2);
+  }, []);
+
+  const handleSuggestionClick = (suggestion: Suggestion, index: number) => {
+    handleSend(suggestion.query);
+    const newSuggestions = [...currentSuggestions];
+    newSuggestions[index] = suggestions[nextSuggestionIndex];
+    setCurrentSuggestions(newSuggestions);
+    setNextSuggestionIndex((prevIndex) => (prevIndex + 1) % suggestions.length);
+  };
 
   const getDefaultFallbackResponse = () => (
     <span>
@@ -238,7 +303,7 @@ const Chatbot = () => {
   );
 
   // Function to fetch AI response from Netlify function
-  const getAIResponse = async (message) => {
+  const getAIResponse = async (message: string) => {
     try {
       const response = await fetch("/.netlify/functions/chat", {
         method: "POST",
@@ -256,8 +321,10 @@ const Chatbot = () => {
         return null;
       }
       return data.response;
-    } catch (error) {
-      console.error("AI Error:", error.message);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        console.error("AI Error:", error.message);
+      }
       return null;
     }
   };
@@ -270,8 +337,11 @@ const Chatbot = () => {
 
   // Close chatbot when clicking outside
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (chatbotRef.current && !chatbotRef.current.contains(event.target)) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        chatbotRef.current &&
+        !chatbotRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
@@ -296,10 +366,13 @@ const Chatbot = () => {
   };
 
   // Handle sending messages
-  const handleSend = async () => {
-    if (!input.trim()) return;
-    const text = input;
-    setInput("");
+  const handleSend = async (message?: string) => {
+    const text = message || input;
+    if (!text.trim()) return;
+
+    if (!message) {
+      setInput("");
+    }
 
     const userMessage: Message = {
       id: nextId++,
@@ -318,10 +391,17 @@ const Chatbot = () => {
     // Promise to get the bot's response
     const responsePromise = (async () => {
       if (!userName) {
-        const lowerCaseInput = text.toLowerCase();
+        const lowerInput = text.toLowerCase();
+        const botResponse = checkSpecificResponses(lowerInput);
+
+        if (botResponse) {
+          setUserName("Friend"); // Set a generic name to proceed
+          return botResponse;
+        }
+
         const isUnwilling =
           /(no|nope|nah|why|don't want|not telling|anonymous|skip|private|personal|i'd rather not|no thanks|just continue)/i.test(
-            lowerCaseInput
+            lowerInput
           );
 
         if (isUnwilling) {
@@ -411,671 +491,1106 @@ const Chatbot = () => {
   };
 
   // Check for specific predefined responses
-  const checkSpecificResponses = (lowerInput) => {
-    if (
-      /(thank you|thanks|thankyou|thank|arigato|arigatou|sayonara|bye)/i.test(
-        lowerInput
-      )
-    ) {
-      return "You're welcome! Let me know if you need any help. 😊";
-    }
-    if (/(hi|hii|hello|helow|hellow|hey|konnichiwa|ohayo)/i.test(lowerInput)) {
-      return (
-        <span>
-          Hi there! 👋 Welcome to Nihongo Journey. Check out our{" "}
-          <Link
-            to={links.main.home.path}
-            className="text-blue-500 hover:underline"
-          >
-            {links.main.home.name}
-          </Link>{" "}
-          page, or let me assist you with "learn", "travel", or "connect"
-          options!
-        </span>
-      );
-    }
-    if (
-      /^(okay|ok|okayy|oki|oky|k|good|no problem|yes|yeah|yup|so|alright|fine|cool|got it|i see|sure)$/i.test(
-        lowerInput
-      )
-    ) {
-      return "Got it. Please let me know if you have anything more to ask! 😊";
-    }
-    if (
-      /(nice to meet you|pleasure to meet you|you too|likewise|same here)/i.test(
-        lowerInput
-      )
-    ) {
-      return (
-        <span>
-          The pleasure is all mine! How can I help you today? (Try "learn",
-          "travel", or "places")
-        </span>
-      );
-    }
-    if (
-      /(who are you|what are you|your name|who is this|what is this|are you a bot|who am i talking to|what's your name|tell me about yourself|what can you do|your purpose)/i.test(
-        lowerInput
-      )
-    ) {
-      return (
-        <span>
-          I’m a friendly chatbot 🤖 designed by Raj Soni, the founder of Nihongo
-          Journey. My role is to answer your queries about this website,
-          Japanese culture, travel, and language learning — all in one place!
-          🇯🇵✨
-        </span>
-      );
+  const checkSpecificResponses = (lowerInput: string) => {
+    const responseMap = [
+      {
+        regex:
+          /(thank you|thanks|thankyou|thank|arigato|arigatou|sayonara|bye|domo arigato|domo|appreciate it|cheers|ta)/i,
+        response: "You're welcome! Let me know if you need any help. 😊",
+      },
+      {
+        regex:
+          /\b(hi|hii|hello|helow|hellow|hey|konnichiwa|ohayo|good morning|good afternoon|good evening|greetings)\b/i,
+        response: (
+          <span>
+            Hi there! 👋 Welcome to Nihongo Journey. Check out our{" "}
+            <Link
+              to={links.main.home.path}
+              className="text-blue-500 hover:underline"
+            >
+              {links.main.home.name}
+            </Link>{" "}
+            page, or let me assist you with "learn", "travel", or "connect"
+            options!
+          </span>
+        ),
+      },
+      {
+        regex:
+          /^(okay|ok|okayy|oki|oky|k|good|no problem|yes|yeah|yup|so|alright|fine|cool|got it|i see|sure|sounds good|will do)$/i,
+        response:
+          "Got it. Please let me know if you have anything more to ask! 😊",
+      },
+      {
+        regex:
+          /(nice to meet you|pleasure to meet you|you too|likewise|same here|glad to meet you|good to meet you)/i,
+        response: (
+          <span>
+            The pleasure is all mine! How can I help you today? (Try "learn",
+            "travel", or "places")
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(who are you|what are you|your name|who is this|what is this|are you a bot|who am i talking to|what's your name|tell me about yourself|what can you do|your purpose|about you|what is your function)/i,
+        response: (
+          <span>
+            I’m a friendly chatbot 🤖 designed by Raj Soni, the founder of
+            Nihongo Journey. My role is to answer your queries about this
+            website, Japanese culture, travel, and language learning — all in
+            one place! 🇯🇵✨
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(is it free|free to use|cost anything|is there a price|pricing|is this website free|do i have to pay|is it complimentary|no cost|free of charge)/i,
+        response: (
+          <span>
+            Yes, all the resources on Nihongo Journey are completely free to
+            use! We are passionate about making Japanese learning and travel
+            information accessible to everyone. 😊
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(how to support|support you|donate|contribute|help the site|show my support|give back|donation|contribution|funding)/i,
+        response: (
+          <span>
+            Thank you for asking! The best way to support us is by sharing our
+            website with your friends. You can also check out our partnership
+            opportunities on the{" "}
+            <Link to="/contact" className="text-blue-500 hover:underline">
+              Contact Us
+            </Link>{" "}
+            page.
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(download|can i download|download resources|save offline|get offline|offline access|downloadable content|pdf download|save for later)/i,
+        response: (
+          <span>
+            Many of our resources, like the JLPT guides, are linked to Google
+            Drive where you can download them for offline use. Just follow the
+            links on the{" "}
+            <Link to="/learn" className="text-blue-500 hover:underline">
+              Learn
+            </Link>{" "}
+            page!
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(mobile app|android app|ios app|is there an app|phone app|application|download app|get the app|install app)/i,
+        response:
+          "We don't have a dedicated mobile app at the moment, but our website is fully responsive and works great on mobile browsers. You can add it to your home screen for easy access!",
+      },
+      {
+        regex:
+          /(how often|update frequency|when is new content|content updated|new lessons|new articles|latest updates|how frequently|update schedule)/i,
+        response: (
+          <span>
+            We are constantly working on adding new lessons, travel guides, and
+            resources. Follow us on our social media channels to stay updated on
+            the latest content! You can find the links on our{" "}
+            <Link to="/contact" className="text-blue-500 hover:underline">
+              Contact
+            </Link>{" "}
+            page.
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(how (can i|to) start learning|start learning|where to start|begin learning|japanese from scratch|new to japanese|first steps|getting started|beginner's guide)/i,
+        response: (
+          <span>
+            Begin with our Hiragana & Katakana guides in the{" "}
+            <Link to="/learn" className="text-blue-500 hover:underline">
+              Learn Section
+            </Link>
+            , then move to basic grammar, vocabulary, and daily phrases. We also
+            share practice exercises and quizzes to track your progress.
+          </span>
+        ),
+        action: () => setCurrentTopic("learn"),
+      },
+      {
+        regex:
+          /(jlpt (preparation|guides|resources|material|study|help|exam|test|certification|papers))/i,
+        response: (
+          <span>
+            Yes 📘. We cover N5 to N1 levels, including vocabulary lists,
+            grammar points, mock tests, and study tips. Everything is available
+            in our{" "}
+            <Link to="/learn" className="text-blue-500 hover:underline">
+              Learn Section
+            </Link>
+            .
+          </span>
+        ),
+        action: () => setCurrentTopic("learn"),
+      },
+      {
+        regex:
+          /(what is jlpt|what's jlpt|tell me about jlpt|japanese language proficiency test|jlpt levels|jlpt meaning|define jlpt|explain jlpt|about jlpt)/i,
+        response: (
+          <span>
+            The JLPT (Japanese Language Proficiency Test) is a standardized test
+            to evaluate and certify Japanese language proficiency for non-native
+            speakers. It has five levels, from N5 (easiest) to N1 (most
+            difficult). You can find resources for all levels on our{" "}
+            <Link to="/learn" className="text-blue-500 hover:underline">
+              Learn
+            </Link>{" "}
+            page.
+          </span>
+        ),
+        action: () => setCurrentTopic("learn"),
+      },
+      {
+        regex:
+          /(beginner lessons|for beginners|newbie lessons|starter lessons|basic lessons|lessons for new learners|easy lessons|simple lessons|entry-level)/i,
+        response: (
+          <span>
+            Absolutely! Beginners can start with alphabets (Hiragana, Katakana),
+            simple grammar, and interactive lessons in our{" "}
+            <Link to="/learn" className="text-blue-500 hover:underline">
+              Learn Section
+            </Link>
+            .
+          </span>
+        ),
+        action: () => setCurrentTopic("learn"),
+      },
+      {
+        regex:
+          /(practice (tests|questions)|mock tests|quizzes|flashcards|sample papers|practice exams|test preparation|exam practice|self-assessment)/i,
+        response: (
+          <span>
+            Yes, we provide JLPT practice tests, quizzes, and flashcards to
+            strengthen your preparation. You can find them in the{" "}
+            <Link to="/learn" className="text-blue-500 hover:underline">
+              Learn Section
+            </Link>
+            .
+          </span>
+        ),
+        action: () => setCurrentTopic("learn"),
+      },
+      {
+        regex:
+          /(practice (conversation|speaking)|japanese conversation|how to speak|speaking practice|improve speaking|oral practice|pronunciation|spoken japanese|talk in japanese)/i,
+        response: (
+          <span>
+            Absolutely! We provide dialogues, pronunciation audio, and you can
+            practice with me (the chatbot!) to improve your speaking naturally.
+          </span>
+        ),
+        action: () => setCurrentTopic("learn"),
+      },
+      {
+        regex:
+          /(what is hiragana|hiragana|hiragana meaning|explain hiragana|hiragana in japanese|hiragana script)/i,
+        response: (
+          <span>
+            {" "}
+            <strong>Hiragana (ひらがな)</strong> is one of the three Japanese
+            writing systems. ✨ <br />
+            <br /> ✅ It’s a phonetic script with 46 basic characters, each
+            representing a distinct sound (a, i, u, e, o, ka, ki, etc). <br />{" "}
+            ✅ Used for: <br /> – Native Japanese words without kanji <br /> –
+            Grammatical particles (は, が, を, etc.) <br /> – Children’s books &
+            learners <br />
+            <br /> Think of Hiragana as the foundation of Japanese reading and
+            writing.{" "}
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+
+      {
+        regex:
+          /(what is katakana|katakana|katakana meaning|explain katakana|katakana in japanese|katakana script)/i,
+        response: (
+          <span>
+            {" "}
+            <strong>Katakana (カタカナ)</strong> is another phonetic script in
+            Japanese. 📝 <br />
+            <br /> ✅ Also has 46 basic characters, representing the same sounds
+            as Hiragana. <br /> ✅ Used for: <br /> – Foreign words (e.g.,
+            コンピュータ = computer) <br /> – Loanwords, names, brands <br /> –
+            Onomatopoeia (e.g., ドキドキ for heartbeat) <br />
+            <br /> Katakana looks more sharp and angular compared to Hiragana’s
+            round style.{" "}
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+
+      {
+        regex:
+          /(what is kanji|kanji|kanji meaning|explain kanji|kanji in japanese|kanji characters)/i,
+        response: (
+          <span>
+            {" "}
+            <strong>Kanji (漢字)</strong> are Chinese characters used in
+            Japanese writing. 🏯 <br />
+            <br /> ✅ Unlike Hiragana & Katakana, Kanji represent meaning +
+            sound. <br /> ✅ Example: 山 (yama) = mountain, 水 (mizu) = water.{" "}
+            <br /> ✅ Thousands exist, but daily Japanese uses about 2,000
+            (常用漢字, “Jōyō Kanji”). <br /> ✅ Kanji often combine with
+            Hiragana for grammar. Example: 食べる (taberu = to eat) → Kanji +
+            Hiragana. <br />
+            <br /> Kanji makes Japanese more concise and expressive 🌸.{" "}
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+      {
+        regex:
+          /(hiragana|katakana|kanji|alphabet|writing system|japanese letters|japanese characters|writing japanese|learn to write|japanese script)/i,
+        response: (
+          <span>
+            Absolutely! Learning the writing systems is the first step. Here is
+            our guide to{" "}
+            <a
+              href={links.courses.alphabets.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline"
+            >
+              Japanese Alphabets (Hiragana, Katakana, and Kanji)
+            </a>
+            .
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+      {
+        regex:
+          /(places to (explore|see|visit)|what places|explore in japan|landmarks|destinations in japan|famous places|tourist spots|sightseeing|attractions|points of interest)/i,
+        response: (
+          <span>
+            You can explore landmarks like Mount Fuji, Fushimi Inari Shrine,
+            Sensoji Temple, and Kyoto Gardens, along with hidden gems like
+            Okinawa beaches and the Arashiyama Bamboo Forest. Check our{" "}
+            <Link to="/places" className="text-blue-500 hover:underline">
+              Places
+            </Link>{" "}
+            page for more!
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(guides? for cities|city guides?|japanese cities guide|guide for (tokyo|osaka|kyoto)|info on cities|city information|city details|about cities|city travel guide)/i,
+        response: (
+          <span>
+            Yes 🚄. We provide city guides for Tokyo, Osaka, Kyoto, Yokohama,
+            Nagoya, and more. You can find them on our{" "}
+            <Link to="/travel" className="text-blue-500 hover:underline">
+              Travel
+            </Link>{" "}
+            page.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(how to travel|travel in japan|transportation|getting around|japan transport|public transport|how to get around|travel methods|commuting in japan|mobility)/i,
+        response: (
+          <span>
+            Check our{" "}
+            <Link to="/travel" className="text-blue-500 hover:underline">
+              Transportation Guide
+            </Link>{" "}
+            for details on the Japan Rail Pass, Shinkansen (Bullet Trains), IC
+            Cards, and local travel tips.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(cherry blossom season|sakura season|sakura blossom|cherry blossom in japan|cherry|blossom|sakura|when is cherry blossom in japan|sakura forecast|sakura season|best time to see cherry blossom)/i,
+        response: (
+          <span>
+            🌸 <strong>Cherry Blossom (Sakura) Season</strong> is one of Japan’s
+            most beautiful times of the year. <br />
+            <br />✅ The season usually starts in <strong>
+              late March
+            </strong>{" "}
+            and lasts until
+            <strong> early April</strong>, depending on the region. <br />
+            ✅ In Tokyo, Kyoto, and Osaka, peak bloom is usually around the
+            **last week of March to the first week of April**. <br />
+            ✅ In northern Japan (Hokkaido), sakura bloom later, usually in
+            **late April to early May**. <br />
+            <br />
+            Pro tip 🌸: Check the official **Sakura Forecast** each year as
+            dates can shift with weather.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      {
+        regex:
+          /(famous temples and shrines in japan|temples|shrines|famous temples|famous shrines|must visit temples in japan|japanese shrines|famous shrines|best temples in japan|temples and shrines guide)/i,
+        response: (
+          <span>
+            🏯 Japan is home to thousands of breathtaking{" "}
+            <strong>temples and shrines</strong>. Some famous ones are: <br />
+            <br />– <strong>Sensō-ji (Tokyo)</strong>: The oldest Buddhist
+            temple. <br />– <strong>Fushimi Inari Taisha (Kyoto)</strong>:
+            Famous for its 10,000 red torii gates. <br />–{" "}
+            <strong>Kiyomizu-dera (Kyoto)</strong>: Stunning wooden stage
+            overlooking cherry blossoms. <br />–{" "}
+            <strong>Itsukushima Shrine (Miyajima)</strong>: Floating torii gate
+            on the sea. <br />– <strong>Todai-ji (Nara)</strong>: Home to the
+            Great Buddha statue. <br />
+            <br />
+            Each shrine/temple reflects Japan’s deep spiritual culture ✨.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      {
+        regex:
+          /(japan rail pass|rail pass|bullet train|jr pass|rail pass japan|bullet train pass|jr pass info|how to use japan rail pass)/i,
+        response: (
+          <span>
+            🚄 The <strong>Japan Rail Pass (JR Pass)</strong> is the most
+            affordable way to travel across Japan. <br />
+            <br />✅ It allows unlimited rides on most{" "}
+            <strong>JR trains</strong> including Shinkansen (bullet trains),
+            local JR trains, and some buses/ferries. <br />
+            ✅ Options: 7-day, 14-day, and 21-day passes. <br />✅ You must
+            purchase it <strong>before coming to Japan</strong> (online or via
+            authorized agents). <br />
+            ✅ Activate the pass at JR offices in Japan. <br />
+            <br />
+            Perfect for tourists planning to visit multiple cities like Tokyo,
+            Kyoto, Osaka, Hiroshima ✨.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      {
+        regex:
+          /(jlpt n3 study tips|N3|JLPT N3|how to prepare for jlpt n3|jlpt n3 preparation|jlpt n3 exam guide|study plan jlpt n3)/i,
+        response: (
+          <span>
+            📚 <strong>JLPT N3</strong> is the intermediate level of the
+            Japanese Language Proficiency Test. <br />
+            <br />
+            ✅ Focus areas: <br />
+            – Vocabulary (~3,750 words) & Kanji (~650 characters) <br />
+            – Grammar (complex sentences, connectors, particles) <br />
+            – Reading (short articles, ads, essays) <br />
+            – Listening (everyday conversations, announcements) <br />
+            <br />
+            🔑 Study Tips: <br />– Use <em>Try! JLPT N3 Grammar</em> or{" "}
+            <em>Sou Matome N3 series</em>. <br />
+            – Practice with past papers & mock tests. <br />– Daily review of
+            vocab/kanji using flashcards (Anki, Quizlet). <br />
+            – Listen to Japanese podcasts & news. <br />
+            <br />
+            Consistency (1–2 hrs/day) for 4–6 months = a solid pass 💪.
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+      {
+        regex:
+          /(seasonal attractions|best season|best time to (visit|go)|when to (visit|go) japan|when should i go|japan seasons|ideal time to visit|best travel time|peak season)/i,
+        response: (
+          <span>
+            🌸 Cherry Blossoms (March – April):** Famous in Tokyo, Kyoto, Osaka,
+            and Hokkaido.
+            <br />
+            🎆 Summer Festivals (July – August):** Fireworks, Gion Matsuri,
+            Tanabata.
+            <br />
+            🍁 Autumn Leaves (October – November):** Beautiful in Kyoto, Nara,
+            Nikko.
+            <br />
+            ❄️ Winter (December – February):** Sapporo Snow Festival, skiing in
+            Hokkaido, hot springs in Hakone.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(famous food|eat|what to eat|food in japan|japanese dish|japanese food|dishes|dish|sushi|noodles|ramen|tempura|Matcha|Okonomiyaki|must try food|what to eat in japan|cuisine|japanese dishes|local delicacies|traditional food|popular dishes|food recommendations)/i,
+        response: (
+          <span>
+            Japan is a food lover’s paradise 🍱. Some must-try dishes are:
+            <br />
+            <br />
+            <strong>Sushi 🍣</strong> – Fresh fish or vegetables served on
+            vinegared rice.
+            <br />
+            <strong>Ramen 🍜</strong> – Noodle soup with rich broths like miso,
+            shoyu, or tonkotsu.
+            <br />
+            <strong>Tempura 🍤</strong> – Lightly battered and deep-fried
+            seafood or vegetables.
+            <br />
+            <strong>Takoyaki 🐙</strong> – Crispy octopus-filled batter balls
+            topped with sauce.
+            <br />
+            <strong>Okonomiyaki 🥢</strong> – Savory pancake with cabbage, meat,
+            and special sauces.
+            <br />
+            <strong>Matcha Desserts 🍵</strong> – Sweets like matcha ice cream,
+            cakes, and mochi with green tea flavor.
+            <br />
+            <br />
+            Each dish reflects Japan’s unique culture of seasonal ingredients,
+            presentation, and balance of flavors.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(veg food|vegetarian food|foods|food|tofu|sweets|sweet|miso|soup|miso soup|prok|chicken|fish|food in japan|food|veg|veg food|non veg food|non-veg|vegetarian dishes|veg dishes|veg items|veg meals|veg recipes|pure veg|plant based food|vegetarian options|veg cuisine|veg snacks|veg thali|veg curry|non veg|non-veg|nonveg|non vegetarian|non-vegetarian food|non veg dishes|non veg items|nonveg recipes|non veg thali|non veg curry|chicken dishes|mutton dishes|fish dishes|seafood dishes|meat food|meat dishes|non veg snacks|non veg meals|veg vs non veg|veg and non veg food|veg or non veg|veg\/non veg|vegetarian or non vegetarian|veg or meat options)/i,
+        response: (
+          <span>
+            In Japan, you can enjoy both <strong>vegetarian (veg)</strong> and{" "}
+            <strong>non-vegetarian (non-veg)</strong> dishes 🍱:
+            <br />
+            <br />
+            <u>Vegetarian options 🥦:</u> Edamame, vegetable sushi, tempura
+            veggies, miso soup, tofu dishes, soba noodles, matcha sweets. <br />
+            <u>Non-Vegetarian options 🍗🐟:</u> Sushi with fish, ramen with pork
+            or chicken, yakitori (grilled chicken skewers), tonkatsu (pork
+            cutlet), takoyaki (octopus balls). <br />
+            <br />
+            Japan offers a good balance of both, but make sure to check
+            ingredients if you prefer <strong>pure veg</strong> food, as dashi
+            (fish broth) is commonly used.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(travel.*(cost|expense)|living.*(cost|expense)|how much|budget|price|expensive|trip cost|cost of living|affordability|how much money)/i,
+        response: (
+          <span>
+            Japan can fit different budgets 💴. On average:
+            <br />
+            <br />
+            <strong>Daily Travel Costs 🚄</strong> – Local transport (subway,
+            buses, IC Cards) costs around ¥800–¥1,200/day (₹450–₹700). For
+            long-distance, the Japan Rail Pass costs ¥30,000–¥50,000
+            (₹16,500–₹27,500) for 1–2 weeks of unlimited Shinkansen rides.
+            <br />
+            <br />
+            <strong>Accommodation 🏨</strong> – Budget hostels start from
+            ¥2,000–¥4,000/night (₹1,100–₹2,200), mid-range hotels cost
+            ¥7,000–¥12,000 (₹3,800–₹6,600), while luxury stays can be ¥20,000+
+            (₹11,000+) per night.
+            <br />
+            <br />
+            <strong>Food 🍱</strong> – Affordable meals like ramen or bento
+            boxes cost ¥500–¥1,000 (₹280–₹550). Mid-range restaurants are around
+            ¥1,500–¥3,000 (₹800–₹1,650) per meal. Convenience store meals are
+            budget-friendly too.
+            <br />
+            <br />
+            <strong>Living Costs 🏙️</strong> – In Tokyo or Osaka, monthly
+            expenses (rent, utilities, transport, food) can range between
+            ¥120,000–¥200,000 (₹66,000–₹1,10,000) depending on lifestyle.
+            <br />
+            <br />
+            👉 <strong>Tip:</strong> Staying outside major cities, using IC
+            cards, and eating at local restaurants can make Japan surprisingly
+            affordable.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(inr to yen|yen to inr|money|convert|rates|rate|inr|yen|currency|exchange rate|currency exchange|how much is yen|how much is inr|conversion rate|money exchange|forex)/i,
+        response: (
+          <span>
+            The exchange rate keeps changing 💱, but on average:
+            <br />
+            <br />
+            <strong>₹1 INR ≈ ¥1.6 – ¥1.7 JPY</strong>
+            <br />
+            <strong>¥1 JPY ≈ ₹0.55 – ₹0.60 INR</strong>
+            <br />
+            <br />
+            👉 <strong>Example:</strong>
+            <br />
+            ₹100 = about ¥160–¥170
+            <br />
+            ¥1,000 = about ₹550–₹600
+            <br />
+            <br />
+            💡 <strong>Tip:</strong> Always check the latest forex rate before
+            travel or money exchange, as rates fluctuate daily.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex: /(what is jlpt n5|jlpt n5 level|explain jlpt n5|n5|jlpt n5)/i,
+        response: (
+          <span>
+            📘 <strong>JLPT N5</strong> is the **beginner level** of the
+            Japanese Language Proficiency Test. <br />
+            <br />
+            ✅ Covers: ~800 vocabulary words, ~100 kanji. <br />✅ Focus: Basic
+            greetings, simple sentences, daily expressions. <br />
+            ✅ Example: "私は学生です" (I am a student). <br />
+            <br />
+            Ideal for absolute beginners starting their Japanese journey ✨.
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+
+      {
+        regex: /(what is jlpt n4|jlpt n4 level|explain jlpt n4|n4|jlpt n4)/i,
+        response: (
+          <span>
+            📗 <strong>JLPT N4</strong> is the **upper-beginner level**. <br />
+            <br />
+            ✅ Covers: ~1,500 vocabulary words, ~300 kanji. <br />✅ Focus:
+            Everyday conversations, short passages, simple grammar. <br />
+            ✅ Example: Talking about plans, shopping, school life. <br />
+            <br />
+            Great for learners with ~6–9 months of study.
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+
+      {
+        regex: /(what is jlpt n3|jlpt n3 level|explain jlpt n3|n3|jlpt n3)/i,
+        response: (
+          <span>
+            📒 <strong>JLPT N3</strong> is the **intermediate level**. <br />
+            <br />
+            ✅ Covers: ~3,750 vocabulary words, ~650 kanji. <br />
+            ✅ Focus: More complex grammar, essays, workplace Japanese. <br />
+            ✅ Example: Reading ads, short essays, listening to normal-speed
+            speech. <br />
+            <br />
+            It bridges the gap between beginner and advanced levels.
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+
+      {
+        regex: /(what is jlpt n2|jlpt n2 level|explain jlpt n2|n2|jlpt n2)/i,
+        response: (
+          <span>
+            📕 <strong>JLPT N2</strong> is the **upper-intermediate level**.{" "}
+            <br />
+            <br />
+            ✅ Covers: ~6,000 vocabulary words, ~1,000 kanji. <br />✅ Focus:
+            Reading newspapers, following TV/news, business Japanese. <br />
+            ✅ Example: Discussing opinions, understanding formal speech. <br />
+            <br />
+            Often required for jobs or university studies in Japan 🎓.
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+
+      {
+        regex: /(what is jlpt n1|jlpt n1 level|explain jlpt n1|n1|jlpt n1)/i,
+        response: (
+          <span>
+            📖 <strong>JLPT N1</strong> is the **highest and most advanced
+            level** of the Japanese Language Proficiency Test. <br />
+            <br />
+            ✅ Covers: ~10,000+ vocabulary words, ~2,000+ kanji. <br />
+            ✅ Focus: Complex texts, academic articles, advanced business
+            discussions. <br />
+            ✅ Example: Reading editorials, understanding debates, specialized
+            topics. <br />
+            <br />
+            Passing N1 shows **near-native fluency** 🌟, often required for
+            professional roles in Japan.
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+      {
+        regex:
+          /(traditions|japanese traditions|traditional|tradition|know about traditions|cultural practices|japanese customs|social norms|cultural norms|local customs|traditional practices|way of life)/i,
+        response: (
+          <span>
+            Japan is deeply rooted in tradition, blending history with modern
+            life. Key customs include the <b>tea ceremony</b> (a graceful art of
+            hospitality),
+            <b>hanami</b> (cherry blossom viewing in spring), colorful{" "}
+            <b>matsuri</b> (seasonal festivals filled with music and dance), and
+            wearing the elegant <b>kimono</b> during special occasions. Everyday
+            traditions like bowing to greet others, removing shoes before
+            entering homes, and practicing respect and harmony (<i>wa</i>) also
+            reflect the cultural soul of Japan.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(etiquette|etiquettes|japanese etiquette|customs to follow|manners in japan|dos and don'ts|social etiquette|good manners|cultural rules|what is polite|impolite)/i,
+        response: (
+          <span>
+            Always bow when greeting, remove shoes before entering homes, avoid
+            loud talking on trains, and handle money with both hands.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(famous festivals|festival|festivals|festivals in japan|matsuri|japanese celebrations|what festivals|any festivals|tell me about festivals|japanese festival|cultural events|local festivals|annual events)/i,
+        response: (
+          <span>
+            Japan celebrates vibrant festivals 🎉 throughout the year, blending
+            tradition and culture. Some must-see ones include:
+            <br />
+            <br />
+            <strong>Hanami (Cherry Blossom Festival, March–April):</strong>{" "}
+            People gather under blooming cherry trees to enjoy picnics and
+            admire the blossoms 🌸.
+            <br />
+            <strong>Gion Matsuri (Kyoto, July):</strong> One of Japan’s biggest
+            festivals, with grand floats, parades, and traditional performances.
+            <br />
+            <strong>Tanabata (Star Festival, July–August):</strong> Streets are
+            decorated with colorful paper wishes hung on bamboo 🎋.
+            <br />
+            <strong>Obon (August):</strong> A Buddhist festival honoring
+            ancestors, with lanterns and Bon Odori dance 💃.
+            <br />
+            <strong>Snow Festival (Sapporo, February):</strong> Famous for giant
+            snow and ice sculptures ❄️.
+            <br />
+            <br />
+            Each festival offers a unique way to experience Japan’s culture,
+            food, and community spirit! 🇯🇵✨
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      // Famous Places in Tokyo
+      {
+        regex:
+          /(tokyo|famous places in tokyo|spots|places in tokyo|famous places|tourists spots|tokyo attractions|tokyo sightseeing|what to see in tokyo|best places in tokyo|tokyo tourist spots|tokyo landmarks|things to do in tokyo)/i,
+        response: (
+          <span>
+            <b>Top places to visit in Tokyo:</b>
+            <br />
+            🗼 <b>Tokyo Tower & Skytree</b> – amazing skyline views
+            <br />
+            ⛩️ <b>Sensō-ji Temple</b> – Tokyo’s oldest temple
+            <br />
+            🌆 <b>Shibuya Crossing</b> – busiest pedestrian crossing
+            <br />
+            🏙️ <b>Shinjuku Gyoen</b> – a peaceful green escape
+            <br />
+            🎌 <b>Akihabara</b> – anime & gaming paradise
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Kyoto
+      {
+        regex:
+          /(kyoto|famous places in kyoto|kyoto attractions|kyoto sightseeing|what to see in kyoto|best places in kyoto|kyoto tourist spots|kyoto landmarks|things to do in kyoto)/i,
+        response: (
+          <span>
+            <b>Must-visit places in Kyoto:</b>
+            <br />
+            ⛩️ <b>Fushimi Inari Taisha</b> – red torii gates
+            <br />
+            🌸 <b>Kiyomizu-dera Temple</b> – stunning hillside temple
+            <br />
+            🌿 <b>Arashiyama Bamboo Grove</b> – magical forest walk
+            <br />
+            🏯 <b>Kinkaku-ji (Golden Pavilion)</b> – shimmering gold temple
+            <br />
+            🏮 <b>Gion District</b> – geisha culture hub
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Osaka
+      {
+        regex:
+          /(osaka|famous places in osaka|osaka attractions|osaka sightseeing|what to see in osaka|best places in osaka|osaka tourist spots|osaka landmarks|things to do in osaka)/i,
+        response: (
+          <span>
+            <b>Highlights of Osaka:</b>
+            <br />
+            🏯 <b>Osaka Castle</b> – iconic landmark
+            <br />
+            🎡 <b>Umeda Sky Building</b> – futuristic views
+            <br />
+            🐠 <b>Osaka Aquarium Kaiyukan</b> – giant marine displays
+            <br />
+            🍜 <b>Dotonbori</b> – neon lights & street food
+            <br />
+            🎢 <b>Universal Studios Japan</b> – theme park fun
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Nara
+      {
+        regex:
+          /(nara|famous places in nara|nara attractions|nara sightseeing|what to see in nara|best places in nara|nara tourist spots|nara landmarks|things to do in nara)/i,
+        response: (
+          <span>
+            <b>Top attractions in Nara:</b>
+            <br />
+            🦌 <b>Nara Park</b> – friendly free-roaming deer
+            <br />
+            🏯 <b>Tōdai-ji Temple</b> – Great Buddha statue
+            <br />
+            🌸 <b>Kasuga Taisha</b> – lantern-lined Shinto shrine
+            <br />
+            🌿 <b>Isuien Garden</b> – traditional Japanese garden
+            <br />
+            🏮 <b>Naramachi</b> – old merchant district
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Hiroshima
+      {
+        regex:
+          /(hiroshima|famous places in hiroshima|hiroshima attractions|hiroshima sightseeing|what to see in hiroshima|best places in hiroshima|hiroshima tourist spots|hiroshima landmarks|things to do in hiroshima)/i,
+        response: (
+          <span>
+            <b>Must-see in Hiroshima:</b>
+            <br />
+            🕊️ <b>Peace Memorial Park & Atomic Dome</b>
+            <br />
+            🏯 <b>Hiroshima Castle</b> – reconstructed landmark
+            <br />
+            🌸 <b>Shukkeien Garden</b> – scenic Japanese garden
+            <br />
+            ⛩️ <b>Itsukushima Shrine</b> – floating torii on Miyajima
+            <br />
+            🍁 <b>Miyajima Island</b> – hiking & cultural sites
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Sapporo
+      {
+        regex:
+          /(sapporo|famous places in sapporo|sapporo attractions|sapporo sightseeing|what to see in sapporo|best places in sapporo|sapporo tourist spots|sapporo landmarks|things to do in sapporo)/i,
+        response: (
+          <span>
+            <b>Top spots in Sapporo:</b>
+            <br />
+            ❄️ <b>Sapporo Snow Festival</b> – winter ice sculptures
+            <br />
+            🍺 <b>Sapporo Beer Museum</b>
+            <br />
+            🌸 <b>Odori Park</b> – seasonal flower displays
+            <br />
+            🏔️ <b>Mount Moiwa</b> – night city views
+            <br />
+            🏯 <b>Hokkaido Shrine</b> – Shinto landmark
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Okinawa
+      {
+        regex:
+          /(okinawa|famous places in okinawa|okinawa attractions|okinawa sightseeing|what to see in okinawa|best places in okinawa|okinawa tourist spots|okinawa landmarks|things to do in okinawa)/i,
+        response: (
+          <span>
+            <b>Best places in Okinawa:</b>
+            <br />
+            🏖️ <b>Okinawa Beaches</b> – turquoise waters
+            <br />
+            🏯 <b>Shuri Castle</b> – Ryukyu Kingdom heritage
+            <br />
+            🐠 <b>Okinawa Churaumi Aquarium</b> – whale sharks
+            <br />
+            🌺 <b>Okinawa World</b> – cultural village
+            <br />
+            🏝️ <b>Kerama Islands</b> – diving paradise
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Yokohama
+      {
+        regex:
+          /(yokohama|famous places in yokohama|yokohama attractions|yokohama sightseeing|what to see in yokohama|best places in yokohama|yokohama tourist spots|yokohama landmarks|things to do in yokohama)/i,
+        response: (
+          <span>
+            <b>Top attractions in Yokohama:</b>
+            <br />
+            🎡 <b>Cosmo Clock 21</b> – giant Ferris wheel
+            <br />
+            🏙️ <b>Minato Mirai 21</b> – futuristic waterfront
+            <br />
+            🌊 <b>Yamashita Park</b> – seaside stroll
+            <br />
+            🏮 <b>Yokohama Chinatown</b> – largest in Japan
+            <br />
+            🐠 <b>Cup Noodles Museum</b> – fun & interactive
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(beginner in japanese|guide|guide to learn|what to learn|learn|hiragana|katakana|kanji|what is hiragana|what is katakana|what is kanji|how to learn japanese|how to start|how to learn|learn japanese|japanese|beginner|beginners|japanese for beginners|how to start learning japanese|japanese for beginners|learn japanese step by step|first step to learn japanese|japanese basics|how can i learn japanese|where to start japanese|starting japanese language|japanese language beginner guide|japanese learning tips|start japanese from zero|learn nihongo|basic japanese phrases)/i,
+        response: (
+          <span>
+            Starting Japanese 🇯🇵 as a beginner can feel exciting! Here’s a
+            simple roadmap:
+            <br />
+            <br />
+            <strong>1. Learn Hiragana & Katakana 📝</strong> – These are the two
+            phonetic scripts, the foundation of Japanese reading and writing.
+            <br />
+            <strong>2. Basic Vocabulary & Phrases 🗣️</strong> – Start with
+            greetings (こんにちは, ありがとう, すみません) and daily words.
+            <br />
+            <strong>3. Grammar Basics 📘</strong> – Learn simple sentence
+            structure (Subject + Object + Verb). Example: 私は学生です (I am a
+            student).
+            <br />
+            <strong>4. Listening Practice 🎧</strong> – Watch anime, dramas, or
+            YouTube channels for beginners to get used to natural pronunciation.
+            <br />
+            <strong>5. Speak from Day 1 🗨️</strong> – Try language exchange apps
+            or practice with friends.
+            <br />
+            <strong>6. Kanji (Chinese Characters) 🔡</strong> – Slowly introduce
+            yourself to kanji (start with numbers, days, common words).
+            <br />
+            <br />
+            Consistency is the key 🔑. Even 20 minutes daily can bring big
+            progress!
+          </span>
+        ),
+        action: () => setCurrentTopic("learning"),
+      },
+      {
+        regex:
+          /(groups for indians|indian community|whatsapp (group|link)|community group|indians in japan group|indian expat group|connect with indians|indian social group|whatsapp community)/i,
+        response: (
+          <span>
+            Yes 🇮🇳🇯🇵! We run India–Japan WhatsApp Groups where you can connect
+            with learners, travelers, and expats. You can find the links on our{" "}
+            <Link to="/contact" className="text-blue-500 hover:underline">
+              Contact
+            </Link>{" "}
+            page.
+          </span>
+        ),
+        action: () => setCurrentTopic("connect"),
+      },
+      {
+        regex:
+          /(connect with others|how to connect|community connect|meet people|socialize|find friends|networking|join community|get involved)/i,
+        response: (
+          <span>
+            You can join our WhatsApp groups, participate in discussion forums
+            (coming soon!), and attend live Q&A sessions with tutors and
+            experts. Check the{" "}
+            <Link to="/contact" className="text-blue-500 hover:underline">
+              Contact
+            </Link>{" "}
+            page for more details.
+          </span>
+        ),
+        action: () => setCurrentTopic("connect"),
+      },
+      {
+        regex:
+          /(join webinars|webinars|live q&a|live sessions|online events|virtual events|live classes|expert sessions|q&a sessions)/i,
+        response: (
+          <span>
+            Yes, we host live Q&A and webinars on Japanese learning and travel.
+            Keep an eye on our announcements for the next session!
+          </span>
+        ),
+        action: () => setCurrentTopic("connect"),
+      },
+      {
+        regex:
+          /(indians in japan|indian living in japan|life of indians in japan|indian expats|indians working in japan|indian students in japan|indian culture in japan|indian community stories|experiences of indians)/i,
+        response: (
+          <span>
+            We have a special section dedicated to the stories and experiences
+            of Indians living in Japan. You can find it here:{" "}
+            <Link
+              to="/indians-in-japan"
+              className="text-blue-500 hover:underline"
+            >
+              Indians in Japan
+            </Link>
+            .
+          </span>
+        ),
+        action: () => setCurrentTopic("connect"),
+      },
+      {
+        regex:
+          /(weather|joke|movie|song|music|lyrics|poem|story|sports?|cricket|football|soccer|basketball|tennis|hockey|volleyball|rugby|golf|chess|game|games|play|ps5|xbox|nintendo|politics?|election|minister|prime minister|president|government|news|breaking news|headline|stocks?|shares?|sensex|nifty|bitcoin|crypto|ethereum|dogecoin|nft|trading|forex|money|dollar|euro|bank|loan|insurance|finance|investment|mutual fund|stock market|astrology|horoscope|zodiac|star sign|capricorn|aries|virgo|leo|pisces|aquarius|scorpio|taurus|sagittarius|cancer|gemini|love|relationship|dating|girlfriend|boyfriend|marriage|divorce|family|kids|baby|parenting|fashion|style|clothes|shoes|dress|makeup|beauty|skincare|hair|nails|shopping|amazon|flipkart|ebay|walmart|food delivery|zomato|swiggy|ubereats|dominos|pizza hut|mcdonald|kfc|burger king|starbucks|coffee|tea|cola|pepsi|coke|wine|beer|alcohol|party|holiday (?!in japan)|travel (?!japan)|trip (?!japan)|flights (?!japan)|hotel (?!japan)|car rental|uber|ola|taxi|train (?!japan)|bus (?!japan)|maps?|directions?|gps|location|where am i|capital of (?!japan)|country|continent|world map|earth|universe|space|nasa|isro|elon musk|tesla|spacex|apple|google|microsoft|meta|facebook|instagram|whatsapp|twitter|tiktok|youtube|linkedin|snapchat|reddit|netflix|prime video|hotstar|disney|hbo|max|cartoon|anime (?!japan)|kdrama|hollywood|bollywood|actor|actress|celebrity|singer|rapper|band|concert|festival (?!japan)|holiday (?!japan)|school|college|university (?!japan)|exam|test|result|marks|gpa|iq|mathematics|algebra|geometry|physics|chemistry|biology|science (?!japan)|history (?!japan)|geography (?!japan)|computer|coding help|python|java|javascript|react|node|html|css|project|assignment|interview|job (?!japan)|career (?!japan)|resume|cv|cover letter|salary|package|hike|promotion|boss|office|meeting|company|startup|business|startup funding|venture capital|startup idea|startup plan|meaning of life|who are you bot|who created you|openai|chatgpt|ai|artificial intelligence)/i,
+        response: (
+          <span>
+            I'm designed to help with questions about Japan and the Nihongo
+            Journey website. Please ask me something related to Japanese
+            language, travel, or culture! 😊
+          </span>
+        ),
+      },
+      {
+        regex: /learn|course/i,
+        response: (
+          <span>
+            Great! Want to learn Japanese? Visit our{" "}
+            <Link
+              to={links.main.learn.path}
+              className="text-blue-500 hover:underline"
+            >
+              {links.main.learn.name}
+            </Link>{" "}
+            page, or tell me which level you're interested in (e.g., N1, N5,
+            beginner).
+          </span>
+        ),
+        action: () => setCurrentTopic("learn"),
+      },
+      {
+        regex: /travel guide|travel guides|travel|destination/i,
+        response: (
+          <span>
+            Planning a trip to Japan? Explore our{" "}
+            <Link
+              to={links.main.travel.path}
+              className="text-blue-500 hover:underline"
+            >
+              {links.main.travel.name}
+            </Link>{" "}
+            or tell me a city (e.g., Tokyo, Osaka).
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex: /places|areas/i,
+        response: (
+          <span>
+            Looking for famous places or areas in Japan? Check out our{" "}
+            <Link
+              to={links.main.places.path}
+              className="text-blue-500 hover:underline"
+            >
+              {links.main.places.name}
+            </Link>{" "}
+            and{" "}
+            <Link
+              to={links.main.areas.path}
+              className="text-blue-500 hover:underline"
+            >
+              {links.main.areas.name}
+            </Link>{" "}
+            pages. You can also ask me about a specific city like Tokyo or
+            Kyoto.
+          </span>
+        ),
+        action: () => setCurrentTopic("places"),
+      },
+      {
+        regex: /connect|community/i,
+        response: (
+          <span>
+            Want to connect? Visit our{" "}
+            <Link
+              to={links.main.contact.path}
+              className="text-blue-500 hover:underline"
+            >
+              {links.main.contact.name}
+            </Link>{" "}
+            page or say "WhatsApp" for community groups.
+          </span>
+        ),
+        action: () => setCurrentTopic("connect"),
+      },
+      {
+        regex:
+          /(who created|creator|developer|made by|who made this|raj soni|rajsoni|soni|founder|owner|who built this)/i,
+        response: (
+          <span>
+            Nihongo Journey was created by Raj Soni 🇮🇳, he has created this
+            website with passion and full of ideas designed with ❤️ in India.
+            Below are his LinkedIn Profile, Portfilio you can connect with him.
+            <br />
+            <a
+              href={links.connect.linkedin.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline"
+            >
+              LinkedIn Profile
+            </a>
+            <br />
+            <a
+              href={links.connect.portfolio.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline"
+            >
+              {links.connect.portfolio.name}
+            </a>
+          </span>
+        ),
+      },
+    ];
+
+    for (const item of responseMap) {
+      if (item.regex.test(lowerInput)) {
+        if (item.action) {
+          item.action();
+        }
+        return item.response;
+      }
     }
 
-    // --- Specific Q&A ---
-
-    // General Website Questions
-    if (
-      /is it free|free to use|cost anything|is there a price|pricing|is this website free/i.test(
-        lowerInput
-      )
-    ) {
-      return (
-        <span>
-          Yes, all the resources on Nihongo Journey are completely free to use!
-          We are passionate about making Japanese learning and travel
-          information accessible to everyone. 😊
-        </span>
-      );
-    }
-    if (
-      /how to support|support you|donate|contribute|help the site/i.test(
-        lowerInput
-      )
-    ) {
-      return (
-        <span>
-          Thank you for asking! The best way to support us is by sharing our
-          website with your friends. You can also check out our partnership
-          opportunities on the{" "}
-          <Link to="/contact" className="text-blue-500 hover:underline">
-            Contact Us
-          </Link>{" "}
-          page.
-        </span>
-      );
-    }
-    if (
-      /download|can i download|download resources|save offline/i.test(
-        lowerInput
-      )
-    ) {
-      return (
-        <span>
-          Many of our resources, like the JLPT guides, are linked to Google
-          Drive where you can download them for offline use. Just follow the
-          links on the{" "}
-          <Link to="/learn" className="text-blue-500 hover:underline">
-            Learn
-          </Link>{" "}
-          page!
-        </span>
-      );
-    }
-    if (/mobile app|android app|ios app|is there an app/i.test(lowerInput)) {
-      return "We don't have a dedicated mobile app at the moment, but our website is fully responsive and works great on mobile browsers. You can add it to your home screen for easy access!";
-    }
-    if (
-      /how often|update frequency|when is new content|content updated/i.test(
-        lowerInput
-      )
-    ) {
-      return (
-        <span>
-          We are constantly working on adding new lessons, travel guides, and
-          resources. Follow us on our social media channels to stay updated on
-          the latest content! You can find the links on our{" "}
-          <Link to="/contact" className="text-blue-500 hover:underline">
-            Contact
-          </Link>{" "}
-          page.
-        </span>
-      );
-    }
-
-    // Language Learning
-    if (
-      /how (can i|to) start learning|start learning|where to start|begin learning|japanese from scratch/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("learn");
-      return (
-        <span>
-          Begin with our Hiragana & Katakana guides in the{" "}
-          <Link to="/learn" className="text-blue-500 hover:underline">
-            Learn Section
-          </Link>
-          , then move to basic grammar, vocabulary, and daily phrases. We also
-          share practice exercises and quizzes to track your progress.
-        </span>
-      );
-    }
-    if (
-      /jlpt (preparation|guides|resources|material|study|help)/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("learn");
-      return (
-        <span>
-          Yes 📘. We cover N5 to N1 levels, including vocabulary lists, grammar
-          points, mock tests, and study tips. Everything is available in our{" "}
-          <Link to="/learn" className="text-blue-500 hover:underline">
-            Learn Section
-          </Link>
-          .
-        </span>
-      );
-    }
-    if (
-      /what is jlpt|what's jlpt|tell me about jlpt|japanese language proficiency test|jlpt/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("learn");
-      return (
-        <span>
-          The JLPT (Japanese Language Proficiency Test) is a standardized test
-          to evaluate and certify Japanese language proficiency for non-native
-          speakers. It has five levels, from N5 (easiest) to N1 (most
-          difficult). You can find resources for all levels on our{" "}
-          <Link to="/learn" className="text-blue-500 hover:underline">
-            Learn
-          </Link>{" "}
-          page.
-        </span>
-      );
-    }
-    if (/beginner lessons|for beginners|newbie lessons/i.test(lowerInput)) {
-      setCurrentTopic("learn");
-      return (
-        <span>
-          Absolutely! Beginners can start with alphabets (Hiragana, Katakana),
-          simple grammar, and interactive lessons in our{" "}
-          <Link to="/learn" className="text-blue-500 hover:underline">
-            Learn Section
-          </Link>
-          .
-        </span>
-      );
-    }
-    if (
-      /practice (tests|questions)|mock tests|quizzes|flashcards/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("learn");
-      return (
-        <span>
-          Yes, we provide JLPT practice tests, quizzes, and flashcards to
-          strengthen your preparation. You can find them in the{" "}
-          <Link to="/learn" className="text-blue-500 hover:underline">
-            Learn Section
-          </Link>
-          .
-        </span>
-      );
-    }
-    if (
-      /practice (conversation|speaking)|japanese conversation|how to speak/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("learn");
-      return (
-        <span>
-          Absolutely! We provide dialogues, pronunciation audio, and you can
-          practice with me (the chatbot!) to improve your speaking naturally.
-        </span>
-      );
-    }
-    if (
-      /hiragana|katakana|kanji|alphabet|writing system|japanese letters/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("learn");
-      return (
-        <span>
-          Absolutely! Learning the writing systems is the first step. Here is
-          our guide to{" "}
-          <a
-            href={links.courses.alphabets.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-500 hover:underline"
-          >
-            Japanese Alphabets (Hiragana, Katakana, and Kanji)
-          </a>
-          .
-        </span>
-      );
-    }
-
-    // Travel & Exploration
-    if (
-      /places to (explore|see|visit)|what places|explore in japan|landmarks|destinations in japan|famous places|tourist spots|sightseeing/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          You can explore landmarks like Mount Fuji, Fushimi Inari Shrine,
-          Sensoji Temple, and Kyoto Gardens, along with hidden gems like Okinawa
-          beaches and the Arashiyama Bamboo Forest. Check our{" "}
-          <Link to="/places" className="text-blue-500 hover:underline">
-            Places
-          </Link>{" "}
-          page for more!
-        </span>
-      );
-    }
-    if (
-      /guides? for cities|city guides?|japanese cities guide|guide for (tokyo|osaka|kyoto)|info on cities/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          Yes 🚄. We provide city guides for Tokyo, Osaka, Kyoto, Yokohama,
-          Nagoya, and more. You can find them on our{" "}
-          <Link to="/travel" className="text-blue-500 hover:underline">
-            Travel
-          </Link>{" "}
-          page.
-        </span>
-      );
-    }
-    if (
-      /how to travel|travel in japan|transportation|getting around|japan transport|public transport/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          Check our{" "}
-          <Link to="/travel" className="text-blue-500 hover:underline">
-            Transportation Guide
-          </Link>{" "}
-          for details on the Japan Rail Pass, Shinkansen (Bullet Trains), IC
-          Cards, and local travel tips.
-        </span>
-      );
-    }
-    if (
-      /seasonal attractions|best season|best time to (visit|go)|when to (visit|go) japan|when should i go/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          🌸 **Cherry Blossoms (March – April):** Famous in Tokyo, Kyoto, Osaka,
-          and Hokkaido.
-          <br />
-          🎆 **Summer Festivals (July – August):** Fireworks, Gion Matsuri,
-          Tanabata.
-          <br />
-          🍁 **Autumn Leaves (October – November):** Beautiful in Kyoto, Nara,
-          Nikko.
-          <br />
-          ❄️ **Winter (December – February):** Sapporo Snow Festival, skiing in
-          Hokkaido, hot springs in Hakone.
-        </span>
-      );
-    }
-    if (
-      /famous food|japanese food|must try food|what to eat in japan|cuisine|japanese dishes/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          Japan is a food lover’s paradise 🍱. Some must-try dishes are:
-          <br />
-          <br />
-          <strong>Sushi 🍣</strong> – Fresh fish or vegetables served on
-          vinegared rice.
-          <br />
-          <strong>Ramen 🍜</strong> – Noodle soup with rich broths like miso,
-          shoyu, or tonkotsu.
-          <br />
-          <strong>Tempura 🍤</strong> – Lightly battered and deep-fried seafood
-          or vegetables.
-          <br />
-          <strong>Takoyaki 🐙</strong> – Crispy octopus-filled batter balls
-          topped with sauce.
-          <br />
-          <strong>Okonomiyaki 🥢</strong> – Savory pancake with cabbage, meat,
-          and special sauces.
-          <br />
-          <strong>Matcha Desserts 🍵</strong> – Sweets like matcha ice cream,
-          cakes, and mochi with green tea flavor.
-          <br />
-          <br />
-          Each dish reflects Japan’s unique culture of seasonal ingredients,
-          presentation, and balance of flavors.
-        </span>
-      );
-    }
-    if (
-      /travel.*(cost|expense)|living.*(cost|expense)|how much|budget|price|expensive/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          Japan can fit different budgets 💴. On average:
-          <br />
-          <br />
-          <strong>Daily Travel Costs 🚄</strong> – Local transport (subway,
-          buses, IC Cards) costs around ¥800–¥1,200/day (₹450–₹700). For
-          long-distance, the Japan Rail Pass costs ¥30,000–¥50,000
-          (₹16,500–₹27,500) for 1–2 weeks of unlimited Shinkansen rides.
-          <br />
-          <br />
-          <strong>Accommodation 🏨</strong> – Budget hostels start from
-          ¥2,000–¥4,000/night (₹1,100–₹2,200), mid-range hotels cost
-          ¥7,000–¥12,000 (₹3,800–₹6,600), while luxury stays can be ¥20,000+
-          (₹11,000+) per night.
-          <br />
-          <br />
-          <strong>Food 🍱</strong> – Affordable meals like ramen or bento boxes
-          cost ¥500–¥1,000 (₹280–₹550). Mid-range restaurants are around
-          ¥1,500–¥3,000 (₹800–₹1,650) per meal. Convenience store meals are
-          budget-friendly too.
-          <br />
-          <br />
-          <strong>Living Costs 🏙️</strong> – In Tokyo or Osaka, monthly expenses
-          (rent, utilities, transport, food) can range between ¥120,000–¥200,000
-          (₹66,000–₹1,10,000) depending on lifestyle.
-          <br />
-          <br />
-          👉 <strong>Tip:</strong> Staying outside major cities, using IC cards,
-          and eating at local restaurants can make Japan surprisingly
-          affordable.
-        </span>
-      );
-    }
-    if (
-      /inr to yen|yen to inr|exchange rate|currency exchange|how much is yen|how much is inr/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          The exchange rate keeps changing 💱, but on average:
-          <br />
-          <br />
-          <strong>₹1 INR ≈ ¥1.6 – ¥1.7 JPY</strong>
-          <br />
-          <strong>¥1 JPY ≈ ₹0.55 – ₹0.60 INR</strong>
-          <br />
-          <br />
-          👉 <strong>Example:</strong>
-          <br />
-          ₹100 = about ¥160–¥170
-          <br />
-          ¥1,000 = about ₹550–₹600
-          <br />
-          <br />
-          💡 <strong>Tip:</strong> Always check the latest forex rate before
-          travel or money exchange, as rates fluctuate daily.
-        </span>
-      );
-    }
-
-    // Culture & Lifestyle
-    if (
-      /traditions|japanese traditions|know about traditions|cultural practices|japanese customs/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          Important traditions include tea ceremony, hanami (flower viewing),
-          matsuri (festivals), and wearing kimono during special occasions.
-        </span>
-      );
-    }
-    if (
-      /etiquette|japanese etiquette|customs to follow|manners in japan|dos and don'ts/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          Always bow when greeting, remove shoes before entering homes, avoid
-          loud talking on trains, and handle money with both hands.
-        </span>
-      );
-    }
-
-    if (
-      /famous festivals|festival|festivals|festivals in japan|matsuri|japanese celebrations|what festivals|any festivals|tell me about festivals|japanese festival/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          Japan celebrates vibrant festivals 🎉 throughout the year, blending
-          tradition and culture. Some must-see ones include:
-          <br />
-          <br />
-          <strong>Hanami (Cherry Blossom Festival, March–April):</strong> People
-          gather under blooming cherry trees to enjoy picnics and admire the
-          blossoms 🌸.
-          <br />
-          <strong>Gion Matsuri (Kyoto, July):</strong> One of Japan’s biggest
-          festivals, with grand floats, parades, and traditional performances.
-          <br />
-          <strong>Tanabata (Star Festival, July–August):</strong> Streets are
-          decorated with colorful paper wishes hung on bamboo 🎋.
-          <br />
-          <strong>Obon (August):</strong> A Buddhist festival honoring
-          ancestors, with lanterns and Bon Odori dance 💃.
-          <br />
-          <strong>Snow Festival (Sapporo, February):</strong> Famous for giant
-          snow and ice sculptures ❄️.
-          <br />
-          <br />
-          Each festival offers a unique way to experience Japan’s culture, food,
-          and community spirit! 🇯🇵✨
-        </span>
-      );
-    }
-
-    // Community & Engagement
-    if (
-      /groups for indians|indian community|whatsapp (group|link)|community group/i.test(
-        lowerInput
-      )
-    ) {
-      setCurrentTopic("connect");
-      return (
-        <span>
-          Yes 🇮🇳🇯🇵! We run India–Japan WhatsApp Groups where you can connect
-          with learners, travelers, and expats. You can find the links on our{" "}
-          <Link to="/contact" className="text-blue-500 hover:underline">
-            Contact
-          </Link>{" "}
-          page.
-        </span>
-      );
-    }
-    if (
-      /connect with others|how to connect|community connect/i.test(lowerInput)
-    ) {
-      setCurrentTopic("connect");
-      return (
-        <span>
-          You can join our WhatsApp groups, participate in discussion forums
-          (coming soon!), and attend live Q&A sessions with tutors and experts.
-          Check the{" "}
-          <Link to="/contact" className="text-blue-500 hover:underline">
-            Contact
-          </Link>{" "}
-          page for more details.
-        </span>
-      );
-    }
-    if (/join webinars|webinars|live q&a|live sessions/i.test(lowerInput)) {
-      setCurrentTopic("connect");
-      return (
-        <span>
-          Yes, we host live Q&A and webinars on Japanese learning and travel.
-          Keep an eye on our announcements for the next session!
-        </span>
-      );
-    }
-    if (/indians in japan|indian living in japan/i.test(lowerInput)) {
-      setCurrentTopic("connect");
-      return (
-        <span>
-          We have a special section dedicated to the stories and experiences of
-          Indians living in Japan. You can find it here:{" "}
-          <Link
-            to="/indians-in-japan"
-            className="text-blue-500 hover:underline"
-          >
-            Indians in Japan
-          </Link>
-          .
-        </span>
-      );
-    }
-
-    // Handle clearly off-topic questions
-    if (
-      /(weather|joke|movie|song|music|lyrics|poem|story|sports?|cricket|football|soccer|basketball|tennis|hockey|volleyball|rugby|golf|chess|game|games|play|ps5|xbox|nintendo|politics?|election|minister|prime minister|president|government|news|breaking news|headline|stocks?|shares?|sensex|nifty|bitcoin|crypto|ethereum|dogecoin|nft|trading|forex|money|dollar|euro|bank|loan|insurance|finance|investment|mutual fund|stock market|astrology|horoscope|zodiac|star sign|capricorn|aries|virgo|leo|pisces|aquarius|scorpio|taurus|sagittarius|cancer|gemini|love|relationship|dating|girlfriend|boyfriend|marriage|divorce|family|kids|baby|parenting|fashion|style|clothes|shoes|dress|makeup|beauty|skincare|hair|nails|shopping|amazon|flipkart|ebay|walmart|food delivery|zomato|swiggy|ubereats|dominos|pizza hut|mcdonald|kfc|burger king|starbucks|coffee|tea|cola|pepsi|coke|wine|beer|alcohol|party|holiday (?!in japan)|travel (?!japan)|trip (?!japan)|flights (?!japan)|hotel (?!japan)|car rental|uber|ola|taxi|train (?!japan)|bus (?!japan)|maps?|directions?|gps|location|where am i|capital of (?!japan)|country|continent|world map|earth|universe|space|nasa|isro|elon musk|tesla|spacex|apple|google|microsoft|meta|facebook|instagram|whatsapp|twitter|tiktok|youtube|linkedin|snapchat|reddit|netflix|prime video|hotstar|disney|hbo|max|cartoon|anime (?!japan)|kdrama|hollywood|bollywood|actor|actress|celebrity|singer|rapper|band|concert|festival (?!japan)|holiday (?!japan)|school|college|university (?!japan)|exam|test|result|marks|gpa|iq|mathematics|algebra|geometry|physics|chemistry|biology|science (?!japan)|history (?!japan)|geography (?!japan)|computer|coding help|python|java|javascript|react|node|html|css|project|assignment|interview|job (?!japan)|career (?!japan)|resume|cv|cover letter|salary|package|hike|promotion|boss|office|meeting|company|startup|business|startup funding|venture capital|startup idea|startup plan|meaning of life|who are you bot|who created you|openai|chatgpt|ai|artificial intelligence|machine learning|deep learning)/i.test(
-        lowerInput
-      )
-    ) {
-      return (
-        <span>
-          I'm designed to help with questions about Japan and the Nihongo
-          Journey website. Please ask me something related to Japanese language,
-          travel, or culture! 😊
-        </span>
-      );
-    }
-
-    // --- Generic Topic Setters ---
-    if (lowerInput.includes("learn") || lowerInput.includes("course")) {
-      setCurrentTopic("learn");
-      return (
-        <span>
-          Great! Want to learn Japanese? Visit our{" "}
-          <Link
-            to={links.main.learn.path}
-            className="text-blue-500 hover:underline"
-          >
-            {links.main.learn.name}
-          </Link>{" "}
-          page, or tell me which level you're interested in (e.g., N1, N5,
-          beginner).
-        </span>
-      );
-    }
-    if (/travel guide|travel guides|travel|destination/i.test(lowerInput)) {
-      setCurrentTopic("travel");
-      return (
-        <span>
-          Planning a trip to Japan? Explore our{" "}
-          <Link
-            to={links.main.travel.path}
-            className="text-blue-500 hover:underline"
-          >
-            {links.main.travel.name}
-          </Link>{" "}
-          or tell me a city (e.g., Tokyo, Osaka).
-        </span>
-      );
-    }
-    if (lowerInput.includes("places") || lowerInput.includes("areas")) {
-      setCurrentTopic("places");
-      return (
-        <span>
-          Looking for famous places or areas in Japan? Check out our{" "}
-          <Link
-            to={links.main.places.path}
-            className="text-blue-500 hover:underline"
-          >
-            {links.main.places.name}
-          </Link>{" "}
-          and{" "}
-          <Link
-            to={links.main.areas.path}
-            className="text-blue-500 hover:underline"
-          >
-            {links.main.areas.name}
-          </Link>{" "}
-          pages. You can also ask me about a specific city like Tokyo or Kyoto.
-        </span>
-      );
-    }
-    if (lowerInput.includes("connect") || lowerInput.includes("community")) {
-      setCurrentTopic("connect");
-      return (
-        <span>
-          Want to connect? Visit our{" "}
-          <Link
-            to={links.main.contact.path}
-            className="text-blue-500 hover:underline"
-          >
-            {links.main.contact.name}
-          </Link>{" "}
-          page or say "WhatsApp" for community groups.
-        </span>
-      );
-    }
-    if (
-      /(who created|creator|developer|made by|who made this|raj soni|rajsoni|soni)/i.test(
-        lowerInput
-      )
-    ) {
-      return (
-        <span>
-          Nihongo Journey was created by Raj Soni 🇮🇳, he has created this
-          website with passion and full of ideas designed with ❤️ in India.
-          Below are his LinkedIn Profile, Portfilio you can connect with him.
-          <br />
-          <a
-            href={links.connect.linkedin.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-500 hover:underline"
-          >
-            LinkedIn Profile
-          </a>
-          <br />
-          <a
-            href={links.connect.portfolio.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-500 hover:underline"
-          >
-            Portfolio Site
-          </a>
-        </span>
-      );
-    }
     if (currentTopic === "learn") {
       if (lowerInput.includes("n1"))
         return (
@@ -1318,7 +1833,7 @@ const Chatbot = () => {
   };
 
   // Enhance AI response with context
-  const enhanceAIResponse = (aiText, userInput) => {
+  const enhanceAIResponse = (aiText: string, userInput: string) => {
     // Clean up AI response and add a friendly touch
     const cleanedText = aiText
       .replace(/Nihongo Journey assistant:/i, "")
@@ -1353,34 +1868,30 @@ const Chatbot = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed bottom-24 right-4 md:right-6 w-[calc(100vw-2rem)] max-w-sm h-[65vh] max-h-[700px] bg-background rounded-2xl shadow-2xl border border-border z-50 flex flex-col"
+          className="fixed bottom-24 right-4 md:right-6 w-[calc(100vw-2rem)] max-w-sm md:max-w-md h-[70vh] max-h-[800px] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans"
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-japan-navy to-japan-indigo px-3 py-2 md:px-4 md:py-3 rounded-t-2xl flex justify-between items-center flex-shrink-0">
-            <div className="flex items-center gap-2 md:gap-3">
-              <img
-                src="/Bot.png"
-                alt="Bot"
-                className="w-7 h-7 md:w-8 md:h-8 rounded-full"
-              />
-              <h3 className="text-white font-semibold text-base md:text-lg">
+          <div className="bg-gray-100 px-4 py-3 rounded-t-2xl flex justify-between items-center flex-shrink-0 border-b border-gray-200">
+            <div className="flex items-center gap-3">
+              <img src="/Bot.png" alt="Bot" className="w-8 h-8 rounded-full" />
+              <h3 className="text-gray-800 font-semibold text-base">
                 Nihongo Assistant
               </h3>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+              className="p-1.5 text-gray-500 hover:text-gray-800 hover:bg-gray-200 rounded-full transition-colors"
             >
-              <X size={18} className="text-white" />
+              <X size={18} />
             </button>
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-3 md:p-4 space-y-4">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex items-end gap-2 ${
+                className={`flex items-end gap-2.5 ${
                   msg.sender === "user" ? "justify-end" : "justify-start"
                 }`}
               >
@@ -1388,17 +1899,17 @@ const Chatbot = () => {
                   <img
                     src="/Bot.png"
                     alt="Bot"
-                    className="w-5 h-5 md:w-6 md:h-6 rounded-full self-start"
+                    className="w-6 h-6 rounded-full self-start"
                   />
                 )}
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3 py-2 md:px-4 md:py-2.5 ${
+                  className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 ${
                     msg.sender === "user"
-                      ? "bg-primary text-primary-foreground rounded-br-none"
-                      : "bg-muted text-muted-foreground rounded-bl-none"
+                      ? "bg-blue-500 text-white rounded-br-none"
+                      : "bg-gray-200 text-black rounded-bl-none"
                   }`}
                 >
-                  <div className="text-xs md:text-sm whitespace-pre-wrap">
+                  <div className="text-xs whitespace-pre-wrap">
                     {msg.content}
                   </div>
                 </div>
@@ -1408,21 +1919,33 @@ const Chatbot = () => {
           </div>
 
           {/* Input Area */}
-          <div className="p-2 md:p-3 border-t border-border flex-shrink-0">
+          <div className="p-3 bg-gray-100 border-t border-gray-200 flex-shrink-0 rounded-b-2xl">
+            <div className="flex justify-center gap-2 mb-2.5">
+              {currentSuggestions.map((suggestion, index) => (
+                <button
+                  key={suggestion.label}
+                  onClick={() => handleSuggestionClick(suggestion, index)}
+                  className="px-3 py-1.5 text-[11px] font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm whitespace-nowrap"
+                >
+                  {suggestion.label}
+                </button>
+              ))}
+            </div>
             <div className="relative flex items-center">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={(e) => e.key === "Enter" && handleSend()}
-                className="w-full p-2 pr-10 md:p-2.5 md:pr-12 rounded-full bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary text-xs md:text-sm"
-                placeholder="Type your message..."
+                className="w-full p-3 pr-12 rounded-full bg-gray-200 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                placeholder="Type a message..."
               />
               <button
-                onClick={handleSend}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-7 w-7 md:h-8 md:w-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors"
+                onClick={() => handleSend()}
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 bg-blue-500 text-white rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors disabled:opacity-50"
+                disabled={!input.trim()}
               >
-                <Send className="w-4 h-4 md:w-5 md:h-5" />
+                <Send className="w-4 h-4" />
               </button>
             </div>
           </div>

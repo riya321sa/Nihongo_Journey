@@ -86,7 +86,7 @@ const LearnPage = () => {
                   className={`relative z-10 px-2 py-1 text-[9px] sm:px-3 sm:py-1.5 sm:text-xs rounded-full transition-colors duration-300 border whitespace-nowrap
                   ${
                     activeTab === tab
-                      ? "text-white border-transparent"
+                      ? "bg-red-500 text-white border-transparent"
                       : "bg-white text-black border-gray-300 hover:bg-gray-100"
                   }`}
                 >
@@ -98,13 +98,6 @@ const LearnPage = () => {
                     ? "Additional Resources"
                     : "Language Course"}
                 </Button>
-                {activeTab === tab && (
-                  <motion.div
-                    layoutId="active-tab-indicator"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-red-500 to-red-600 shadow-lg"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
               </div>
             ))}
           </div>

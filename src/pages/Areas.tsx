@@ -148,7 +148,7 @@ const AreasPage = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-16 px-4 flex items-center justify-center overflow-hidden">
+      <section className="relative py-20 sm:py-24 md:py-32 px-4 flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <img
             src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
@@ -158,10 +158,10 @@ const AreasPage = () => {
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
         </div>
         <div className="max-w-4xl mx-auto text-center text-white">
-          <h1 className="text-2xl md:text-4xl font-bold mb-4 animate-fade-in">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 animate-fade-in drop-shadow-lg">
             Regions of Japan
           </h1>
-          <p className="text-sm md:text-lg max-w-2xl mx-auto animate-fade-in-up">
+          <p className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto animate-fade-in-up drop-shadow-md">
             Explore the diverse geographical areas that make up the Land of the
             Rising Sun.
           </p>
@@ -200,7 +200,7 @@ const AreasPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
             {/* Region List */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-xl shadow-md p-4 sm:p-6 sticky top-20 lg:top-24">
+              <div className="bg-white rounded-xl shadow-md p-4 sm:p-6 sticky top-20 lg:top-24 self-start">
                 <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                   Select a Region
                 </h3>
@@ -209,7 +209,7 @@ const AreasPage = () => {
                     <li key={region.id}>
                       <button
                         onClick={() => setSelectedRegion(region.id)}
-                        className={`w-full text-left px-3 py-2 sm:px-4 sm:py-3 rounded-lg transition-all duration-300 ${
+                        className={`group w-full text-left px-3 py-2 sm:px-4 sm:py-3 rounded-lg transition-all duration-300 ${
                           selectedRegion === region.id
                             ? "bg-gray-800 text-white shadow-lg"
                             : "bg-gray-100 hover:bg-gray-200 text-gray-800"
