@@ -167,7 +167,7 @@ const PlacesPage = () => {
       </section>
 
       {/* Category Filter */}
-      <section className="py-4 px-4 bg-white/85 border-b sticky top-16 z-30 backdrop-blur-md w-full">
+      <section className="py-2 px-4 bg-white/85 border-b sticky top-14 z-30 backdrop-blur-md w-full">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap justify-center gap-2">
             {categories.map((category) => (

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { CheckCircle } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle, X } from "lucide-react";
 import BackToTopButton from "../components/BackToTopButton";
 import SectionHeading from "../components/SectionHeading";
 import Language from "../components/Language";
@@ -9,6 +9,21 @@ import CardComponent from "../components/CardComponent";
 
 const LearnPage = () => {
   const [activeTab, setActiveTab] = useState("jlpt");
+  const [selectedJlptLink, setSelectedJlptLink] = useState<string | null>(null);
+  const [selectedJlptTitle, setSelectedJlptTitle] = useState<string | null>(
+    null
+  ); // New state for title
+
+  const handleOpenJlptLinkInModal = (url: string, title: string) => {
+    // Add title parameter
+    setSelectedJlptLink(url);
+    setSelectedJlptTitle(title); // Set the title
+  };
+
+  const handleCloseJlptLinkModal = () => {
+    setSelectedJlptLink(null);
+    setSelectedJlptTitle(null); // Clear the title
+  };
 
   // Monetization Card component with enhanced hover effects
   const MonetizationCardComponent = ({ image, title, description }) => {
@@ -75,7 +90,7 @@ const LearnPage = () => {
       </section>
 
       {/* Navigation Tabs with button animations */}
-      <section className="py-3 px-2 bg-white/85 border-b sticky top-16 z-30 backdrop-blur-md w-full">
+      <section className="py-2 px-2 bg-white/85 border-b sticky top-14 z-30 backdrop-blur-md w-full">
         <div className="max-w-7xl mx-auto">
           {/* Make it horizontal scrollable on mobile */}
           <div className="flex justify-center gap-0.5 p-1">
@@ -165,7 +180,7 @@ const LearnPage = () => {
                     description:
                       "The most advanced level of the JLPT. Demonstrates ability to understand Japanese in complex situations.",
                     externalLink:
-                      "https://drive.google.com/file/d/1Xhu7BJV7Iur5MFTCR7icvQnQRzaY2NQ_/view?usp=sharing",
+                      "https://drive.google.com/file/d/1Xhu7BJV7Iur5MFTCR7icvQnQRzaY2NQ_/preview",
                   },
                   {
                     image:
@@ -174,7 +189,7 @@ const LearnPage = () => {
                     description:
                       "Certifies understanding of Japanese in everyday situations and various circumstances.",
                     externalLink:
-                      "https://drive.google.com/file/d/1Xq3abGiV4yR0ZMk6pII1UN_46xxQbPAJ/view?usp=drive_link",
+                      "https://drive.google.com/file/d/1Xq3abGiV4yR0ZMk6pII1UN_46xxQbPAJ/preview",
                   },
                   {
                     image:
@@ -183,7 +198,7 @@ const LearnPage = () => {
                     description:
                       "Intermediate level, understanding Japanese in everyday situations to a certain degree.",
                     externalLink:
-                      "https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/view?usp=sharing",
+                      "https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/preview",
                   },
                   {
                     image: "https://i.ytimg.com/vi/uHdJn_ENpIo/hq720.jpg",
@@ -191,7 +206,7 @@ const LearnPage = () => {
                     description:
                       "Requires reading 300 kanji and knowing about 1,500 vocabulary words.",
                     externalLink:
-                      "https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/view?usp=drivesdk",
+                      "https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/preview",
                   },
                   {
                     image:
@@ -200,7 +215,7 @@ const LearnPage = () => {
                     description:
                       "Basic level requiring understanding of hiragana, katakana, and simple conversations.",
                     externalLink:
-                      "https://drive.google.com/file/d/1VKWTSLRO441fbNuicU8OkVYoU_htGBYZ/view?usp=drivesdk",
+                      "https://drive.google.com/file/d/1VKWTSLRO441fbNuicU8OkVYoU_htGBYZ/preview",
                   },
                 ].map((level, index) => (
                   <motion.div
@@ -215,6 +230,7 @@ const LearnPage = () => {
                   >
                     <CardComponent
                       {...level}
+                      onCardClick={handleOpenJlptLinkInModal} // Pass the new handler
                       className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
                     />
                   </motion.div>
@@ -279,7 +295,7 @@ const LearnPage = () => {
                   description:
                     "Learn Hiragana, Katakana, and Kanji with this beginner-friendly guide.",
                   externalLink:
-                    "https://drive.google.com/file/d/1_FgeXtrY8S-JRY7rhC3uIxyKxQGHYeVK/view?usp=sharing",
+                    "https://drive.google.com/file/d/1_FgeXtrY8S-JRY7rhC3uIxyKxQGHYeVK/preview",
                 },
                 {
                   image: "Absolute_Beginner_Course.jpeg",
@@ -287,7 +303,7 @@ const LearnPage = () => {
                   description:
                     "Comprehensive guide for absolute beginners with basic phrases and vocabulary.",
                   externalLink:
-                    "https://drive.google.com/file/d/1V5VB6F2aSNmrpXw2_9P-9xnoFyLswH-e/view?usp=drivesdk",
+                    "https://drive.google.com/file/d/1V5VB6F2aSNmrpXw2_9P-9xnoFyLswH-e/preview",
                 },
                 {
                   image: "https://i.ytimg.com/vi/nha3pLrmvjI/hq720.jpg",
@@ -295,7 +311,7 @@ const LearnPage = () => {
                   description:
                     "Take your Japanese to the next level with everyday conversation practice.",
                   externalLink:
-                    "https://drive.google.com/file/d/1VNqheM7AI1TYL-Mow3mCHcCXPL_mk-nw/view?usp=sharing",
+                    "https://drive.google.com/file/d/1VNqheM7AI1TYL-Mow3mCHcCXPL_mk-nw/preview",
                 },
               ].map((resource, index) => (
                 <motion.div
@@ -310,6 +326,7 @@ const LearnPage = () => {
                 >
                   <CardComponent
                     {...resource}
+                    onCardClick={handleOpenJlptLinkInModal}
                     className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
                   />
                 </motion.div>
@@ -702,6 +719,48 @@ const LearnPage = () => {
           </div>
         </div>
       </motion.section>
+      <AnimatePresence>
+        {selectedJlptLink && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999] p-4"
+            onClick={handleCloseJlptLinkModal}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-5xl max-h-[95vh] flex flex-col relative overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-between items-center p-4 border-b bg-gray-50">
+                <h3 className="font-bold text-lg text-gray-800">
+                  JLPT Course Viewer
+                </h3>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleCloseJlptLinkModal}
+                  className="rounded-full hover:bg-gray-200"
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              <div className="flex-1 w-full h-full bg-gray-100">
+                <iframe
+                  src={selectedJlptLink}
+                  className="w-full h-full border-0"
+                  title="JLPT Course Viewer"
+                  sandbox="allow-scripts allow-same-origin"
+                ></iframe>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <BackToTopButton size="small" />
     </div>
   );

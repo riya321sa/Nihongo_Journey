@@ -1,16 +1,33 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, X } from "lucide-react";
 import ImageSlider from "../components/ImageSlider";
 import SectionHeading from "../components/SectionHeading";
 import CardComponent from "../components/CardComponent";
 import ScrollDownIndicator from "../components/ScrollDownIndicator";
 import BackToTopButton from "../components/BackToTopButton";
+import { Button } from "../components/ui/button";
 
 const HomePage = () => {
   const [mounted, setMounted] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [selectedLink, setSelectedLink] = useState<string | null>(null);
+  const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
+
+  const handleOpenLinkInModal = (url: string, title: string) => {
+    if (url.includes("drive.google.com")) {
+      setSelectedLink(url);
+      setSelectedTitle(title);
+    } else {
+      window.open(url, "_blank");
+    }
+  };
+
+  const handleCloseLinkModal = () => {
+    setSelectedLink(null);
+    setSelectedTitle(null);
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -259,7 +276,10 @@ const HomePage = () => {
                 image="https://65.media.tumblr.com/8c81e80f7abc90f59a61913284dda0a8/tumblr_inline_o7ckapQes21tqv1ik_500.gif"
                 title="JLPT - N3"
                 description="Intermediate level to understand everyday Japanese."
-                externalLink="https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/view?usp=sharing"
+                externalLink="https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/preview"
+                onCardClick={(url, title) =>
+                  handleOpenLinkInModal(url, title)
+                }
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -273,7 +293,10 @@ const HomePage = () => {
                 image="https://i.ytimg.com/vi/uHdJn_ENpIo/hq720.jpg"
                 title="JLPT - N4"
                 description="Requires reading 300 kanji and 1,500 vocabulary words."
-                externalLink="https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/view?usp=drivesdk"
+                externalLink="https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/preview"
+                onCardClick={(url, title) =>
+                  handleOpenLinkInModal(url, title)
+                }
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -287,7 +310,10 @@ const HomePage = () => {
                 image="https://www.attainj.co.jp/attain-online-japanese/material/images/jlpt-N5-en-1.jpg"
                 title="JLPT - N5"
                 description="Basic level with hiragana, katakana, and simple kanji."
-                externalLink="https://drive.google.com/file/d/1V5VB6F2aSNmrpXw2_9P-9xnoFyLswH-e/view?usp=drivesdk"
+                externalLink="https://drive.google.com/file/d/1V5VB6F2aSNmrpXw2_9P-9xnoFyLswH-e/preview"
+                onCardClick={(url, title) =>
+                  handleOpenLinkInModal(url, title)
+                }
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -322,6 +348,9 @@ const HomePage = () => {
                 title="OKINAWA (沖縄)"
                 description="Subtropical climate with stunning coral reefs."
                 externalLink="https://www.japan-guide.com/e/e7101.html"
+                onCardClick={(url, title) =>
+                  handleOpenLinkInModal(url, title)
+                }
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -336,6 +365,9 @@ const HomePage = () => {
                 title="KYOTO (京都)"
                 description="Japan's historic capital with a modern face."
                 externalLink="https://www.japan-guide.com/e/e2158.html"
+                onCardClick={(url, title) =>
+                  handleOpenLinkInModal(url, title)
+                }
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -350,6 +382,9 @@ const HomePage = () => {
                 title="BULLET TRAIN (新幹線)"
                 description="High-speed rail known as the bullet train."
                 externalLink="https://www.japan-guide.com/e/e2018.html"
+                onCardClick={(url, title) =>
+                  handleOpenLinkInModal(url, title)
+                }
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -459,10 +494,6 @@ const HomePage = () => {
   }
 }
 
-.animate-fairy-glow {
-  animation: glow 5s linear infinite;
-}
-
 .glass-button {
   display: inline-flex;
   align-items: center;
@@ -482,6 +513,49 @@ const HomePage = () => {
         </div>
       </section>
 
+      <AnimatePresence>
+        {selectedLink && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999] p-4"
+            onClick={handleCloseLinkModal}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-5xl max-h-[95vh] flex flex-col relative overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-between items-center p-4 border-b bg-gray-50">
+                <h3 className="font-bold text-lg text-gray-800">
+                  Content Viewer{" "}
+                  {selectedTitle ? `- ${selectedTitle}` : ""}
+                </h3>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleCloseLinkModal}
+                  className="rounded-full hover:bg-gray-200"
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              <div className="flex-1 w-full h-full bg-gray-100">
+                <iframe
+                  src={selectedLink}
+                  className="w-full h-full border-0"
+                  title="Content Viewer"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation"
+                ></iframe>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <BackToTopButton size="small" />
     </div>
   );

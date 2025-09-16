@@ -8,6 +8,7 @@ interface CardComponentProps {
   link?: string;
   externalLink?: string;
   className?: string;
+  onCardClick?: (url: string, title: string) => void; // Updated to accept title
 }
 
 const CardComponent = ({
@@ -17,6 +18,7 @@ const CardComponent = ({
   link,
   externalLink,
   className,
+  onCardClick, // Add onCardClick here
 }: CardComponentProps) => {
   const cardContent = (
     <div className={cn("h-full glass-card", className)}>
@@ -31,7 +33,7 @@ const CardComponent = ({
         <h3 className="text-xl font-semibold mb-2 group-hover:text-indigo-600 transition-colors">
           {title}
         </h3>
-        <p className="text-muted-foreground line-clamp-3">{description}</p>
+        <p className="text-muted-foreground line-clamp-2 min-h-0">{description}</p>
         <div className="mt-4">
           <span className="inline-block text-sm font-medium text-indigo-600 before:content-[''] before:block before:w-12 before:h-1 before:rounded before:bg-indigo-600 before:mb-2 transform before:transition-all before:duration-300 group-hover:before:w-full">
             {link || externalLink ? "Learn More" : ""}
@@ -44,7 +46,14 @@ const CardComponent = ({
   const wrapperClassName =
     "group h-full block transform transition-all duration-500 hover:-translate-y-2";
 
-  return link ? (
+  return onCardClick && externalLink ? ( // If onCardClick is provided and there's an externalLink
+    <div
+      onClick={() => onCardClick(externalLink)}
+      className={wrapperClassName + " cursor-pointer"} // Add cursor-pointer for visual feedback
+    >
+      {cardContent}
+    </div>
+  ) : link ? (
     <Link to={link} className={wrapperClassName}>
       {cardContent}
     </Link>

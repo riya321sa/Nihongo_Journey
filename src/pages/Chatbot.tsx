@@ -179,10 +179,10 @@ interface Message {
 }
 
 const TypingIndicator = () => (
-  <div className="flex items-center space-x-1.5">
+  <div className="flex items-center space-x-1">
     <motion.div
-      className="h-2 w-2 bg-current rounded-full"
-      animate={{ y: [0, -5, 0] }}
+      className="h-1.5 w-1.5 bg-current rounded-full"
+      animate={{ y: [0, -4, 0] }}
       transition={{
         duration: 1,
         repeat: Infinity,
@@ -191,8 +191,8 @@ const TypingIndicator = () => (
       }}
     />
     <motion.div
-      className="h-2 w-2 bg-current rounded-full"
-      animate={{ y: [0, -5, 0] }}
+      className="h-1.5 w-1.5 bg-current rounded-full"
+      animate={{ y: [0, -4, 0] }}
       transition={{
         duration: 1,
         repeat: Infinity,
@@ -201,8 +201,8 @@ const TypingIndicator = () => (
       }}
     />
     <motion.div
-      className="h-2 w-2 bg-current rounded-full"
-      animate={{ y: [0, -5, 0] }}
+      className="h-1.5 w-1.5 bg-current rounded-full"
+      animate={{ y: [0, -4, 0] }}
       transition={{
         duration: 1,
         repeat: Infinity,
@@ -228,18 +228,48 @@ const Chatbot = () => {
   const [input, setInput] = useState("");
   const [currentTopic, setCurrentTopic] = useState<string | null>(null);
   const [userName, setUserName] = useState<string | null>(null);
-  const [needsClarification, setNeedsClarification] = useState(false);
+
   const [hasWelcomed, setHasWelcomed] = useState(false);
+  const [failCount, setFailCount] = useState(0);
   const [currentSuggestions, setCurrentSuggestions] = useState<Suggestion[]>(
     []
   );
   const [nextSuggestionIndex, setNextSuggestionIndex] = useState(0);
-  const chatbotRef = useRef<HTMLDivElement>(null);
+  const [showNotification, setShowNotification] = useState(false);
+  const [showBadge, setShowBadge] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const chatbotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setCurrentSuggestions(suggestions.slice(0, 2));
     setNextSuggestionIndex(2);
+  }, []);
+
+  // Notification and badge logic
+  useEffect(() => {
+    const showNotificationAndBadge = () => {
+      setShowNotification(true);
+      setShowBadge(true);
+
+      // Hide notification after 5 minutes
+      const hideTimeout = setTimeout(() => {
+        setShowNotification(false);
+      }, 20000);
+
+      return () => clearTimeout(hideTimeout);
+    };
+
+    // Show after 1 second on initial load
+    const initialTimeout = setTimeout(showNotificationAndBadge, 1000);
+
+    // Reappear every 2 minutes
+    const interval = setInterval(showNotificationAndBadge, 120000); // 2 minutes
+
+    // Cleanup timeouts and intervals on component unmount
+    return () => {
+      clearTimeout(initialTimeout);
+      clearInterval(interval);
+    };
   }, []);
 
   const handleSuggestionClick = (suggestion: Suggestion, index: number) => {
@@ -351,16 +381,20 @@ const Chatbot = () => {
 
   // Handle chatbot toggle
   const handleClick = () => {
-    if (!isOpen && !hasWelcomed) {
-      setHasWelcomed(true);
-      const welcomeMessages: Message[] = [
-        {
-          id: nextId++,
-          sender: "bot",
-          content: "To get started, may I know your name please?",
-        },
-      ];
-      setMessages((prev) => [...prev, ...welcomeMessages]);
+    if (!isOpen) {
+      setShowNotification(false); // Hide notification
+      setShowBadge(false); // Hide badge
+      if (!hasWelcomed) {
+        setHasWelcomed(true);
+        const welcomeMessages: Message[] = [
+          {
+            id: nextId++,
+            sender: "bot",
+            content: "To get started, may I know your name please?",
+          },
+        ];
+        setMessages((prev) => [...prev, ...welcomeMessages]);
+      }
     }
     setIsOpen(!isOpen);
   };
@@ -438,8 +472,8 @@ const Chatbot = () => {
       let botResponse = checkSpecificResponses(lowerInput);
 
       if (botResponse) {
-        // Specific response found, so we don't need clarification anymore.
-        setNeedsClarification(false);
+        // Specific response found, so we reset the fail count.
+        setFailCount(0);
       } else {
         // No specific response found, try the AI.
         const aiText = await getAIResponse(
@@ -447,30 +481,40 @@ const Chatbot = () => {
         );
         if (aiText) {
           botResponse = enhanceAIResponse(aiText, lowerInput);
-          // AI was successful, so we don't need clarification.
-          setNeedsClarification(false);
+          // AI was successful, so we reset the fail count.
+          setFailCount(0);
         } else {
           // Both specific responses and AI failed.
-          if (needsClarification) {
-            // We've already asked for clarification, so provide the ultimate fallback.
-            botResponse = getDefaultFallbackResponse();
-            setNeedsClarification(false); // Reset for the next conversation.
+          const newFailCount = failCount + 1;
+          setFailCount(newFailCount);
+
+          if (newFailCount === 1) {
+            botResponse = (
+              <span>
+                I'm designed to help with questions about Japan and the Nihongo
+                Journey website. Please ask me something related to Japanese
+                language, travel, or culture! 😊
+              </span>
+            );
+          } else if (newFailCount === 2) {
+            botResponse = (
+              <span>
+                I'm your Nihongo Journey assistant 🌸 — I can only answer
+                questions related to Japan and this website, so feel free to ask
+                me anything within that scope!
+              </span>
+            );
           } else {
-            // This is the first time we've failed, ask for clarification.
             botResponse = (
               <span>
                 I'm sorry, I don't have information on that yet. To help me
                 understand, could you tell me if your question is about
                 learning, travel, or our community?
-                <br />
-                <br />
-                For example, you can try:
-                <br />• "Tell me about JLPT N5"
-                <br />• "Travel guide for Tokyo"
-                <br />• "How to connect with us"
+                <br /> <br /> For example, you can try: <br />• "Tell me about
+                JLPT N5" <br />• "Travel guide for Tokyo" <br />• "How to
+                connect with us"
               </span>
             );
-            setNeedsClarification(true);
           }
         }
       }
@@ -830,13 +874,13 @@ const Chatbot = () => {
             </strong>{" "}
             and lasts until
             <strong> early April</strong>, depending on the region. <br />
-            ✅ In Tokyo, Kyoto, and Osaka, peak bloom is usually around the
-            **last week of March to the first week of April**. <br />
-            ✅ In northern Japan (Hokkaido), sakura bloom later, usually in
-            **late April to early May**. <br />
+            ✅ In Tokyo, Kyoto, and Osaka, peak bloom is usually around the last
+            week of March to the first week of April. <br />
+            ✅ In northern Japan (Hokkaido), sakura bloom later, usually in late
+            April to early May. <br />
             <br />
-            Pro tip 🌸: Check the official **Sakura Forecast** each year as
-            dates can shift with weather.
+            Pro tip 🌸: Check the official sakura Forecast each year as dates
+            can shift with weather.
           </span>
         ),
         action: () => setCurrentTopic("travel"),
@@ -933,6 +977,112 @@ const Chatbot = () => {
       },
       {
         regex:
+          /(what\s+is\s+tempura|tell\s+me\s+about\s+tempura|define\s+tempura)/i,
+        response:
+          "🍤 Tempura is a Japanese dish of seafood or vegetables lightly coated in batter and deep-fried until crispy. It's often served with dipping sauce or over rice/noodles.",
+      },
+      {
+        regex:
+          /(how\s+to\s+make\s+tempura|tempura\s+recipe|steps\s+to\s+prepare\s+tempura)/i,
+        response:
+          "To make tempura: 1️⃣ Prepare a light batter with flour, egg, and ice-cold water. 2️⃣ Dip vegetables or seafood. 3️⃣ Deep-fry until golden and crisp.",
+      },
+      {
+        regex:
+          /(types\s+of\s+tempura|different\s+tempura\s+ingredients|popular\s+tempura\s+items)/i,
+        response:
+          "Common tempura items include shrimp, sweet potato, pumpkin, eggplant, and green beans. Seasonal veggies are often used too!",
+      },
+      {
+        regex:
+          /(what\s+is\s+takoyaki|tell\s+me\s+about\s+takoyaki|define\s+takoyaki)/i,
+        response:
+          "🐙 Takoyaki are ball-shaped snacks made from batter filled with diced octopus, tempura scraps, pickled ginger, and green onions, cooked in a special pan.",
+      },
+      {
+        regex:
+          /(how\s+to\s+make\s+takoyaki|takoyaki\s+recipe|steps\s+to\s+prepare\s+takoyaki)/i,
+        response:
+          "Takoyaki recipe: 1️⃣ Make a light batter. 2️⃣ Pour into a takoyaki pan. 3️⃣ Add octopus, ginger, green onions. 4️⃣ Rotate until golden brown. Serve with takoyaki sauce, mayo, and bonito flakes.",
+      },
+      {
+        regex: /(takoyaki\s+origin|where\s+did\s+takoyaki\s+come\s+from)/i,
+        response:
+          "Takoyaki originated in Osaka in the 1930s and remains a popular street food across Japan.",
+      },
+      {
+        regex: /(what\s+is\s+sushi|tell\s+me\s+about\s+sushi|define\s+sushi)/i,
+        response:
+          "🍣 Sushi is a traditional Japanese dish made with vinegared rice and fresh ingredients such as raw fish, seafood, or vegetables. It's often served with soy sauce, wasabi, and pickled ginger.",
+      },
+      {
+        regex:
+          /(how\s+to\s+make\s+sushi|sushi\s+recipe|steps\s+to\s+prepare\s+sushi)/i,
+        response:
+          "To make sushi at home: 1️⃣ Cook and season sushi rice with vinegar, sugar, and salt. 2️⃣ Place rice on a nori sheet, add fillings like fish, cucumber, or avocado. 3️⃣ Roll tightly, slice, and serve with soy sauce & wasabi.",
+      },
+      {
+        regex:
+          /(different\s+types\s+of\s+sushi|kinds\s+of\s+sushi|varieties\s+of\s+sushi)/i,
+        response:
+          "Popular sushi types include Nigiri (rice with fish on top), Maki (rolled sushi), Temaki (hand rolls), and Sashimi (sliced raw fish without rice).",
+      },
+      {
+        regex:
+          /(what\s+is\s+ramen|tell\s+me\s+about\s+ramen|ramen|define\s+ramen)/i,
+        response:
+          "🍜 Ramen is a Japanese noodle soup dish with wheat noodles served in a flavorful broth. Common bases are miso, shoyu (soy sauce), tonkotsu (pork bone), and shio (salt).",
+      },
+      {
+        regex:
+          /(how\s+to\s+make\s+ramen|noodles|noodle|ramen\s+recipe|steps\s+to\s+prepare\s+ramen)/i,
+        response:
+          "Basic ramen steps: 1️⃣ Boil noodles. 2️⃣ Prepare broth (soy sauce, miso, or tonkotsu). 3️⃣ Add toppings like boiled egg, pork slices, seaweed, and green onions.",
+      },
+      {
+        regex:
+          /(types\s+of\s+ramen|different\s+ramen\s+styles|varieties\s+of\s+ramen)/i,
+        response:
+          "The main ramen types are Shoyu (soy sauce), Miso, Shio (salt), and Tonkotsu (pork bone). Each region of Japan has its own twist!",
+      },
+      {
+        regex:
+          /(what\s+is\s+okonomiyaki|tell\s+me\s+about\s+okonomiyaki|define\s+okonomiyaki)/i,
+        response:
+          "🥢 Okonomiyaki is a savory Japanese pancake made with flour, eggs, cabbage, and a variety of toppings such as pork, seafood, and sauces.",
+      },
+      {
+        regex:
+          /(how\s+to\s+make\s+okonomiyaki|okonomiyaki\s+recipe|steps\s+to\s+prepare\s+okonomiyaki)/i,
+        response:
+          "To make okonomiyaki: 1️⃣ Mix flour, egg, shredded cabbage, and water. 2️⃣ Cook like a pancake. 3️⃣ Add toppings like pork slices, sauce, mayo, and bonito flakes.",
+      },
+      {
+        regex:
+          /(types\s+of\s+okonomiyaki|hiroshima\s+vs\s+osaka\s+okonomiyaki)/i,
+        response:
+          "The two main styles are Osaka-style (all ingredients mixed together) and Hiroshima-style (layered with noodles).",
+      },
+      {
+        regex:
+          /(what\s+is\s+matcha\s+dessert|tell\s+me\s+about\s+matcha\s+desserts|define\s+matcha\s+desserts)/i,
+        response:
+          "🍵 Matcha desserts are sweets made with Japanese green tea powder (matcha). Popular ones include matcha ice cream, mochi, cakes, and cookies.",
+      },
+      {
+        regex:
+          /(how\s+to\s+make\s+matcha\s+ice\s+cream|matcha\s+dessert\s+recipe|steps\s+to\s+prepare\s+matcha\s+desserts)/i,
+        response:
+          "To make matcha ice cream: 1️⃣ Whisk matcha powder with warm water. 2️⃣ Mix with cream, milk, sugar. 3️⃣ Freeze or churn until creamy.",
+      },
+      {
+        regex:
+          /(benefits\s+of\s+matcha|why\s+eat\s+matcha\s+desserts|matcha\s+health\s+benefits)/i,
+        response:
+          "Matcha is rich in antioxidants, boosts focus, and has a calming effect thanks to L-theanine. Matcha desserts are both tasty and healthy!",
+      },
+      {
+        regex:
           /(famous food|eat|what to eat|food in japan|japanese dish|japanese food|dishes|dish|sushi|noodles|ramen|tempura|Matcha|Okonomiyaki|must try food|what to eat in japan|cuisine|japanese dishes|local delicacies|traditional food|popular dishes|food recommendations)/i,
         response: (
           <span>
@@ -965,6 +1115,539 @@ const Chatbot = () => {
         action: () => setCurrentTopic("travel"),
       },
       {
+        regex: /(hmm+|hm+|huh+)/i,
+        response: (
+          <span>
+            Hmm 🤔 Got it! Feel free to ask me something about Japan 🇯🇵 or the
+            Nihongo Journey website.
+          </span>
+        ),
+        action: () => setCurrentTopic("general"),
+      },
+      {
+        regex: /(okay+|ok+|okk+|alright+)/i,
+        response: (
+          <span>
+            Okay 👍 Let me know if you’d like to explore Japan’s culture, food,
+            travel, or language learning.
+          </span>
+        ),
+        action: () => setCurrentTopic("general"),
+      },
+      {
+        regex: /(nice+|cool+|great+|awesome+)/i,
+        response: (
+          <span>
+            That’s nice 😃 Want me to share something interesting about Japan’s
+            traditions, places, or food?
+          </span>
+        ),
+        action: () => setCurrentTopic("general"),
+      },
+      {
+        regex: /(good+|fine+|great+)/i,
+        response: (
+          <span>
+            Glad to hear that! 🌸 Would you like to learn something new about
+            Japan today?
+          </span>
+        ),
+        action: () => setCurrentTopic("general"),
+      },
+      {
+        regex: /(thanks+|thank\s+you+|thx+)/i,
+        response: (
+          <span>
+            You’re welcome 🙏 Happy to help! Keep exploring Nihongo Journey for
+            all things Japan.
+          </span>
+        ),
+        action: () => setCurrentTopic("general"),
+      },
+      {
+        regex: /(bye+|goodbye+|see\s+ya+)/i,
+        response: (
+          <span>
+            Sayonara (Bye) 👋 Have a great day! Come back anytime to learn more
+            about Japan 🇯🇵.
+          </span>
+        ),
+        action: () => setCurrentTopic("general"),
+      },
+      {
+        regex:
+          /(currency|money|yen|japanese currency|what is used in japan for money)/i,
+        response: (
+          <span>
+            Japan’s currency is the <strong>Japanese Yen (¥)</strong>. Coins
+            come in 1, 5, 10, 50, 100, and 500 yen, while banknotes are in
+            1,000, 5,000, and 10,000 yen. 💴
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(capital|capital of japan|tokyo capital|what is the capital of japan)/i,
+        response: (
+          <span>
+            The capital of Japan is <strong>Tokyo 🏙️</strong>, one of the most
+            vibrant and modern cities in the world, blending skyscrapers with
+            ancient temples.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(language|japanese language|official language|which language in japan)/i,
+        response: (
+          <span>
+            The official language of Japan is{" "}
+            <strong>Japanese (Nihongo)</strong>. 🗣️ It has three writing
+            systems: <em>Hiragana</em>, <em>Katakana</em>, and
+            <em>Kanji</em>.
+          </span>
+        ),
+        action: () => setCurrentTopic("language"),
+      },
+      {
+        regex: /(population|how many people live in japan|japan population)/i,
+        response: (
+          <span>
+            Japan’s population is about <strong>124 million people</strong>. 🇯🇵
+            It’s the 11th most populous country in the world.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex: /(technology|japan technology|is japan advanced|tech in japan)/i,
+        response: (
+          <span>
+            Japan is famous for its cutting-edge technology 🤖 — from robotics
+            and bullet trains 🚄 to world-class electronics and innovations.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex:
+          /(festivals|japanese festivals|matsuri|festivals in japan|traditional festivals)/i,
+        response: (
+          <span>
+            Japan celebrates many festivals 🎉 known as <strong>Matsuri</strong>
+            , such as <em>Gion Matsuri</em> in Kyoto, <em>Awa Odori</em> in
+            Tokushima, and
+            <em>Nebuta Matsuri</em> in Aomori.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex:
+          /(sports in japan|japan national sport|sumo|what sports japan play)/i,
+        response: (
+          <span>
+            The national sport of Japan is <strong>Sumo Wrestling</strong> 🤼.
+            Other popular sports include baseball ⚾, soccer ⚽, and martial
+            arts 🥋 like judo and karate.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex: /(weather|climate|seasons in japan|japan weather)/i,
+        response: (
+          <span>
+            Japan has four distinct seasons 🌸☀️🍁❄️. Spring is famous for
+            cherry blossoms, summer is hot and humid, autumn brings colorful
+            leaves, and winter has snow in northern regions like Hokkaido.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(education|schools in japan|japan education system|study in japan)/i,
+        response: (
+          <span>
+            Japan’s education system is highly regarded 🎓. Students attend 6
+            years of elementary, 3 years of junior high, and 3 years of high
+            school. Many also attend university or vocational schools.
+          </span>
+        ),
+        action: () => setCurrentTopic("education"),
+      },
+      {
+        regex: /(anime|manga|japanese anime|popular anime|japan cartoons)/i,
+        response: (
+          <span>
+            Japan is the birthplace of <strong>Anime</strong> 🎬 and
+            <strong>Manga</strong> 📚. Famous titles include <em>Naruto</em>,{" "}
+            <em>One Piece</em>, <em>Attack on Titan</em>, and{" "}
+            <em>Demon Slayer</em>.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex:
+          /(prime minister of japan|japan leader|who leads japan|japan government)/i,
+        response: (
+          <span>
+            Japan is a <strong>constitutional monarchy</strong> 👑 with an
+            Emperor as the symbolic head of state. The government is led by the
+            <strong> Prime Minister</strong>, who is the head of government.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex:
+          /(mount fuji|fuji-san|highest mountain in japan|famous mountain)/i,
+        response: (
+          <span>
+            <strong>Mount Fuji 🗻</strong> is Japan’s highest mountain (3,776m)
+            and an active volcano. It’s a sacred symbol of Japan and a popular
+            climbing destination.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex: /(shinkansen|bullet train|japan fast train|train in japan)/i,
+        response: (
+          <span>
+            The <strong>Shinkansen 🚄</strong>, or bullet train, connects major
+            cities like Tokyo, Kyoto, and Osaka at speeds of up to 320 km/h,
+            offering punctual and comfortable travel.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(religion in japan|buddhism|shinto|japan religion|beliefs in japan)/i,
+        response: (
+          <span>
+            The main religions in Japan are <strong>Shinto</strong> ⛩️ and
+            <strong>Buddhism</strong> 🪷. Many people practice both, and religion
+            in Japan is closely tied to culture and traditions.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex: /(samurai|samurai warriors|who were samurai|samurai history)/i,
+        response: (
+          <span>
+            The <strong>Samurai 🗡️</strong> were the warrior class of feudal
+            Japan, known for their strict code of honor (<em>Bushido</em>). They
+            played a major role in Japanese history for centuries.
+          </span>
+        ),
+        action: () => setCurrentTopic("history"),
+      },
+      {
+        regex: /(geisha|who are geisha|geisha in japan|traditional geisha)/i,
+        response: (
+          <span>
+            <strong>Geisha 👘</strong> are traditional Japanese female
+            entertainers skilled in classical music, dance, and conversation.
+            They are cultural icons, especially in Kyoto.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex: /(economy of japan|japan gdp|japan economy|is japan rich)/i,
+        response: (
+          <span>
+            Japan has the <strong>third-largest economy</strong> in the world
+            💹. It is known for advanced industries like automobiles 🚗,
+            robotics 🤖, and electronics 📱.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex:
+          /(working in japan|japan work culture|work culture|japan's work culture|jobs in japan|japanese offices)/i,
+        response: (
+          <span>
+            Japan is famous for its <strong>work culture</strong> 💼 —
+            disciplined, punctual, and team-oriented. Overtime is common, but
+            companies are now focusing more on work-life balance.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex: /(japan flag|flag of japan|hinomaru|national flag)/i,
+        response: (
+          <span>
+            The flag of Japan is called the <strong>Hinomaru</strong> 🇯🇵. It has
+            a red circle representing the sun on a white background.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex:
+          /(japan army|self defense forces|military in japan|japan defence)/i,
+        response: (
+          <span>
+            Japan’s military is called the{" "}
+            <strong>Japan Self-Defense Forces (JSDF)</strong> 🪖. Since World
+            War II, it focuses mainly on defense and peacekeeping missions.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex:
+          /(best time to visit japan|visit japan|visit|japan travel|when to visit japan|japan seasons travel)/i,
+        response: (
+          <span>
+            The <strong>best times to visit Japan</strong> are spring 🌸
+            (March–May, cherry blossoms) and autumn 🍁 (September–November,
+            colorful leaves). Winters ❄️ are great for skiing in Hokkaido, and
+            summers ☀️ have lively festivals.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(visa for japan|visa in japan|visa|do i need visa for japan|travel visa japan)/i,
+        response: (
+          <span>
+            Most travelers need a <strong>tourist visa</strong> to visit Japan
+            🛂, unless they are from visa-exempt countries. Always check with
+            the Japanese embassy in your country before traveling.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex: /(safety in japan|is japan safe|japan crime rate)/i,
+        response: (
+          <span>
+            Japan is one of the <strong>world’s safest countries</strong> 🌍.
+            Crime rates are very low, and people often leave belongings
+            unattended. Still, always take basic precautions when traveling.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex:
+          /(japanese houses|living in japan|homes in japan|traditional japanese house)/i,
+        response: (
+          <span>
+            Traditional Japanese houses 🏠 often feature{" "}
+            <strong>tatami mats</strong>, sliding doors (<em>fusuma</em>), and a{" "}
+            <strong>genkan</strong> (entrance area to remove shoes 👞). Modern
+            homes mix Western and Japanese styles.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex:
+          /(japanese tea ceremony|matcha tea ceremony|tea|green tea|tea ceremony|tea culture|chanoyu|chado)/i,
+        response: (
+          <span>
+            The <strong>Japanese tea ceremony 🍵</strong>, known as
+            <em>Chanoyu</em> or <em>Chadō</em>, is a cultural ritual of
+            preparing and serving matcha (green tea). It emphasizes harmony,
+            respect, purity, and tranquility.
+          </span>
+        ),
+        action: () => setCurrentTopic("traditions"),
+      },
+      {
+        regex: /(ninja|who were ninja|ninja in japan|shinobi)/i,
+        response: (
+          <span>
+            <strong>Ninja (Shinobi) 🥷</strong> were covert agents in feudal
+            Japan known for espionage, strategy, and stealth. Unlike samurai,
+            they worked in secrecy rather than open combat.
+          </span>
+        ),
+        action: () => setCurrentTopic("history"),
+      },
+      {
+        regex:
+          /(japan economy rank|economy|is japan developed|japan development)/i,
+        response: (
+          <span>
+            Japan is a <strong>highly developed country</strong> 🌍 with the
+            world’s <strong>third-largest economy</strong>. It is known for
+            manufacturing, technology, and global trade.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex:
+          /(transport in japan|trains|public transport japan|metro japan|trains in japan)/i,
+        response: (
+          <span>
+            Japan has one of the world’s best{" "}
+            <strong>public transport systems 🚉</strong>. Trains and subways are
+            punctual ⏰, clean, and efficient. The
+            <em>IC cards</em> like Suica and Pasmo make traveling easy.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(currency exchange japan|pay in japan|money in japan|cash or card japan)/i,
+        response: (
+          <span>
+            Japan uses the <strong>Yen (¥)</strong>. While cards 💳 are
+            increasingly accepted, <strong>cash 💴 is still king</strong> in
+            many shops, markets, and rural areas.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(japan earthquake|earthquakes|earthquake in japan|earthquake|is japan earthquake prone|earthquake safety japan)/i,
+        response: (
+          <span>
+            Japan lies on the Pacific “Ring of Fire” 🌏, so earthquakes are
+            common. Buildings are designed with advanced safety systems, and
+            locals practice regular disaster drills.
+          </span>
+        ),
+        action: () => setCurrentTopic("facts"),
+      },
+      {
+        regex:
+          /(japan geography|mountains|mountain|islands|mountains in japan|japan islands|japan nature|japan landscape|volcanoes in japan)/i,
+        response: (
+          <span>
+            Japan is an island nation 🌏 made up of 4 main islands –{" "}
+            <b>Honshu</b>, <b>Hokkaido</b>, <b>Kyushu</b>, and <b>Shikoku</b> –
+            plus thousands of smaller islands.
+            <br />
+            <br />
+            ⛰️ Famous mountains: <b>Mount Fuji</b>, <b>Mount Tate</b>,{" "}
+            <b>Mount Haku</b>. 🌋 Active volcanoes: Japan has over 100, making
+            it part of the “Ring of Fire.” 🍁 Nature highlights: cherry blossoms
+            in spring, autumn leaves in fall, snow in Hokkaido.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(festivals in japan|japan matsuri|japanese festivals|popular festivals|traditional festivals)/i,
+        response: (
+          <span>
+            Japan celebrates hundreds of colorful festivals 🎉 known as{" "}
+            <b>matsuri</b>.
+            <br />
+            <br />
+            🌸 <b>Hanami</b> – cherry blossom viewing in spring. 🎆{" "}
+            <b>Sumidagawa Fireworks Festival</b> – Tokyo’s summer fireworks. 👺{" "}
+            <b>Gion Matsuri</b> (Kyoto) – one of the most famous processions. ❄️{" "}
+            <b>Sapporo Snow Festival</b> – giant ice sculptures in Hokkaido. 🎎{" "}
+            <b>Hina Matsuri</b> – Girls’ Day with ornamental dolls.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex:
+          /(japan history|samurai history|history|edo|samurai|meiji|meiji restoration|edo period|meiji restoration|history of japan)/i,
+        response: (
+          <span>
+            Japan has a rich history stretching back thousands of years 📜.
+            <br />
+            <br />
+            ⚔️ <b>Samurai & Shogunate</b> ruled during the feudal Edo period
+            (1603–1868). 🏯 The <b>Meiji Restoration</b> (1868) modernized
+            Japan. 🌸 Ancient capitals: <b>Nara</b> and <b>Kyoto</b>. 🌏
+            Post-WWII: Japan rebuilt into a modern global power.
+          </span>
+        ),
+        action: () => setCurrentTopic("history"),
+      },
+      {
+        regex:
+          /(technology in japan|bullet trains|technology|robotics|robots|robots in japan|vending machines|japan tech|modern japan|japan innovation|futuristic japan|robot in japan)/i,
+        response: (
+          <span>
+            Japan is famous for blending tradition with futuristic innovation
+            🤖.
+            <br />
+            <br />
+            🚄 <b>Shinkansen (bullet trains)</b> – world’s fastest & safest
+            trains. 🤖 <b>Robotics</b> – Japan leads in humanoid and industrial
+            robots. 📱 <b>Sony, Nintendo, Toyota</b> – global tech &
+            manufacturing giants. 🏙️ Cities like <b>Tokyo</b> showcase neon
+            lights, smart toilets, and vending machines for everything!
+          </span>
+        ),
+        action: () => setCurrentTopic("modern"),
+      },
+      {
+        regex:
+          /(japan language facts|how many people speak japanese|languages in japan|official language of japan)/i,
+        response: (
+          <span>
+            The official language is <b>Japanese</b> 🗣️, spoken by over{" "}
+            <b>125 million people</b>.
+            <br />
+            <br />
+            ✍️ Writing system uses <b>Hiragana</b>, <b>Katakana</b>, and{" "}
+            <b>Kanji</b>. 🌏 Japanese is also spoken in communities abroad
+            (Brazil, USA, Peru). 🗾 Regional dialects exist, like{" "}
+            <b>Kansai-ben</b> (Osaka) and <b>Tohoku-ben</b>.
+          </span>
+        ),
+        action: () => setCurrentTopic("language"),
+      },
+      {
+        regex:
+          /(anime in japan|manga in japan|otaku|manga|anime culture|anime|otaku culture|japan pop culture|famous anime|japanese games)/i,
+        response: (
+          <span>
+            Japan is a pop culture powerhouse 🎮📺.
+            <br />
+            <br />
+            📖 <b>Manga</b> – comics like One Piece, Naruto, Demon Slayer. 📺{" "}
+            <b>Anime</b> – global hits like Dragon Ball, Attack on Titan, Studio
+            Ghibli films. 🎮 <b>Gaming</b> – Nintendo, PlayStation, Pokémon all
+            come from Japan. 🎌 <b>Akihabara (Tokyo)</b> is the heart of anime &
+            gaming culture.
+          </span>
+        ),
+        action: () => setCurrentTopic("popculture"),
+      },
+      {
+        regex:
+          /(japan currency|money in japan|yen|pay in japan|travel essentials|what to carry in japan|cash|credit card|visa|passport|sim card|wifi|pocket wifi|adapter|plug|vaccinations|insurance)/i,
+        response: (
+          <span>
+            Japan’s currency is the <b>Japanese Yen (¥)</b> 💴.
+            <br />
+            <br />
+            💳 Cash is still widely used, though credit cards & IC cards (Suica,
+            Pasmo) are common. 📱 Mobile payments like PayPay & Line Pay are
+            growing. 🧳 Travel essentials: JR Pass, pocket WiFi, IC card for
+            transport, power plug type A/B.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
         regex:
           /(veg food|vegetarian food|foods|food|tofu|sweets|sweet|miso|soup|miso soup|prok|chicken|fish|food in japan|food|veg|veg food|non veg food|non-veg|vegetarian dishes|veg dishes|veg items|veg meals|veg recipes|pure veg|plant based food|vegetarian options|veg cuisine|veg snacks|veg thali|veg curry|non veg|non-veg|nonveg|non vegetarian|non-vegetarian food|non veg dishes|non veg items|nonveg recipes|non veg thali|non veg curry|chicken dishes|mutton dishes|fish dishes|seafood dishes|meat food|meat dishes|non veg snacks|non veg meals|veg vs non veg|veg and non veg food|veg or non veg|veg\/non veg|vegetarian or non vegetarian|veg or meat options)/i,
         response: (
@@ -985,6 +1668,97 @@ const Chatbot = () => {
           </span>
         ),
         action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(japan india relations|india japan relations|india japan|india|relationship with india|bilateral ties with india|indian|india|bharat)/i,
+        response: (
+          <span>
+            🇯🇵🤝🇮🇳 <b>Japan–India Relations</b>
+            <br />
+            🌏 Strong ties in <b>trade, technology, and security</b>. 🚄 Japan
+            is helping India build the <b>bullet train (Mumbai–Ahmedabad)</b>.
+            🏭 Japanese companies invest in IT, manufacturing, and startups in
+            India. 🎌 Cultural exchanges like anime, language, and tourism are
+            also growing.
+          </span>
+        ),
+        action: () => setCurrentTopic("relations"),
+      },
+      {
+        regex:
+          /(japan us relations|japan usa|usa|american|america|relationship with america|bilateral ties with usa|japan us alliance|america|united states)/i,
+        response: (
+          <span>
+            🇯🇵🤝🇺🇸 <b>Japan–US Relations</b>
+            <br />
+            🛡️ The US and Japan are close allies under a{" "}
+            <b>security alliance</b>. 🏙️ The US has military bases in Japan for
+            regional stability. 💹 Strong trade partnership in tech, cars, and
+            defense. 🎓 Education & cultural exchange programs are active.
+          </span>
+        ),
+        action: () => setCurrentTopic("relations"),
+      },
+      {
+        regex:
+          /(japan china relations|china|china japan|relationship with china|bilateral ties with china|chinese)/i,
+        response: (
+          <span>
+            🇯🇵🤝🇨🇳 <b>Japan–China Relations</b>
+            <br />
+            📈 China is Japan’s largest trading partner. 📜 Historical and
+            territorial issues create tension at times. 🌏 Still, both countries
+            cooperate in business, tourism, and climate issues. 🏮 Cultural ties
+            (language, Buddhism, food) run deep.
+          </span>
+        ),
+        action: () => setCurrentTopic("relations"),
+      },
+      {
+        regex:
+          /(japan south korea relations|korea|korea japan relations|korea japan|relationship with south korea|bilateral ties with korea|korean)/i,
+        response: (
+          <span>
+            🇯🇵🤝🇰🇷 <b>Japan–South Korea Relations</b>
+            <br />
+            📜 History and wartime issues sometimes create tensions. 💹 But they
+            are <b>major trade partners</b> in electronics & tech. 🎌 Both share
+            cultural influence – K-pop, anime, food, tourism. 🛡️ Work together
+            with the US on regional security.
+          </span>
+        ),
+        action: () => setCurrentTopic("relations"),
+      },
+      {
+        regex:
+          /(japan australia relations|australia japan|relationship with australia|bilateral ties with australia|aussie)/i,
+        response: (
+          <span>
+            🇯🇵🤝🇦🇺 <b>Japan–Australia Relations</b>
+            <br />
+            🛡️ Partners in defense & regional security. ⛏️ Australia supplies
+            Japan with <b>natural resources</b> like coal & LNG. 🌏 Cooperate in{" "}
+            <b>Quad alliance</b> (Japan, India, US, Australia). 🏖️ Tourism and
+            student exchange are growing strong.
+          </span>
+        ),
+        action: () => setCurrentTopic("relations"),
+      },
+      {
+        regex:
+          /(japan eu relations|europe japan|relationship with european union|bilateral ties with eu|european union|europe)/i,
+        response: (
+          <span>
+            🇯🇵🤝🇪🇺 <b>Japan–EU Relations</b>
+            <br />
+            📜 Economic Partnership Agreement (EPA) boosts free trade. 📈
+            Cooperation in <b>climate change, digital tech, and research</b>. 🎌
+            Shared values: democracy, human rights, rule of law. ✈️ Tourism and
+            cultural exchange are significant.
+          </span>
+        ),
+        action: () => setCurrentTopic("relations"),
       },
       {
         regex:
@@ -1167,7 +1941,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(famous festivals|festival|festivals|festivals in japan|matsuri|japanese celebrations|what festivals|any festivals|tell me about festivals|japanese festival|cultural events|local festivals|annual events)/i,
+          /(famous festivals|festival|festivals|festivals in japan|matsuri|japanese celebrations|what festivals|any festivals|tell me about festivals|japanese festival|cultural events|local festivals|annual events|hanami|gion|tanabata|obon|snow festival)/i,
         response: (
           <span>
             Japan celebrates vibrant festivals 🎉 throughout the year, blending
@@ -1469,7 +2243,82 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(weather|joke|movie|song|music|lyrics|poem|story|sports?|cricket|football|soccer|basketball|tennis|hockey|volleyball|rugby|golf|chess|game|games|play|ps5|xbox|nintendo|politics?|election|minister|prime minister|president|government|news|breaking news|headline|stocks?|shares?|sensex|nifty|bitcoin|crypto|ethereum|dogecoin|nft|trading|forex|money|dollar|euro|bank|loan|insurance|finance|investment|mutual fund|stock market|astrology|horoscope|zodiac|star sign|capricorn|aries|virgo|leo|pisces|aquarius|scorpio|taurus|sagittarius|cancer|gemini|love|relationship|dating|girlfriend|boyfriend|marriage|divorce|family|kids|baby|parenting|fashion|style|clothes|shoes|dress|makeup|beauty|skincare|hair|nails|shopping|amazon|flipkart|ebay|walmart|food delivery|zomato|swiggy|ubereats|dominos|pizza hut|mcdonald|kfc|burger king|starbucks|coffee|tea|cola|pepsi|coke|wine|beer|alcohol|party|holiday (?!in japan)|travel (?!japan)|trip (?!japan)|flights (?!japan)|hotel (?!japan)|car rental|uber|ola|taxi|train (?!japan)|bus (?!japan)|maps?|directions?|gps|location|where am i|capital of (?!japan)|country|continent|world map|earth|universe|space|nasa|isro|elon musk|tesla|spacex|apple|google|microsoft|meta|facebook|instagram|whatsapp|twitter|tiktok|youtube|linkedin|snapchat|reddit|netflix|prime video|hotstar|disney|hbo|max|cartoon|anime (?!japan)|kdrama|hollywood|bollywood|actor|actress|celebrity|singer|rapper|band|concert|festival (?!japan)|holiday (?!japan)|school|college|university (?!japan)|exam|test|result|marks|gpa|iq|mathematics|algebra|geometry|physics|chemistry|biology|science (?!japan)|history (?!japan)|geography (?!japan)|computer|coding help|python|java|javascript|react|node|html|css|project|assignment|interview|job (?!japan)|career (?!japan)|resume|cv|cover letter|salary|package|hike|promotion|boss|office|meeting|company|startup|business|startup funding|venture capital|startup idea|startup plan|meaning of life|who are you bot|who created you|openai|chatgpt|ai|artificial intelligence)/i,
+          /(geography|nature|mountains|rivers|lakes|volcanoes|climate|weather|regions|islands|forests|national parks|earthquakes|tsunamis|flora|fauna|animals|plants)/i,
+        response: (
+          <span>
+            Japan's geography is diverse, from volcanic mountains like Mount
+            Fuji to beautiful coastlines and dense forests. It's an island
+            nation prone to earthquakes and tsunamis, but also rich in natural
+            beauty and unique wildlife.
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(history|historical|ancient|feudal|samurai|ninja|shogun|emperor|eras|periods|world war|meiji|edo|heian|kamakura)/i,
+        response: (
+          <span>
+            Japan has a rich history stretching back thousands of years 📜.
+            <br />
+            <br />
+            ⚔️ <b>Samurai & Shogunate</b> ruled during the feudal Edo period
+            (1603–1868). 🏯 The <b>Meiji Restoration</b> (1868) modernized
+            Japan. 🌸 Ancient capitals: <b>Nara</b> and <b>Kyoto</b>. 🌏
+            Post-WWII: Japan rebuilt into a modern global power.
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(technology|tech|innovation|robotics|electronics|bullet train|shinkansen|futuristic|gadgets|cars|automobiles|science)/i,
+        response: (
+          <span>
+            Japan is famous for blending tradition with futuristic innovation
+            🤖.
+            <br />
+            <br />
+            🚄 <b>Shinkansen (bullet trains)</b> – world’s fastest & safest
+            trains. 🤖 <b>Robotics</b> – Japan leads in humanoid and industrial
+            robots. 📱 <b>Sony, Nintendo, Toyota</b> – global tech &
+            manufacturing giants. 🏙️ Cities like <b>Tokyo</b> showcase neon
+            lights, smart toilets, and vending machines for everything!
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(language facts|japanese language facts|origin of japanese|japanese grammar|japanese writing system|japanese dialects|japanese honorifics)/i,
+        response: (
+          <span>
+            The official language is <b>Japanese</b> 🗣️, spoken by over{" "}
+            <b>125 million people</b>.<br />
+            <br />
+            ✍️ Writing system uses <b>Hiragana</b>, <b>Katakana</b>, and{" "}
+            <b>Kanji</b>. 🌏 Japanese is also spoken in communities abroad
+            (Brazil, USA, Peru). 🗾 Regional dialects exist, like{" "}
+            <b>Kansai-ben</b> (Osaka) and <b>Tohoku-ben</b>.
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(anime|manga|games|gaming|otaku|cosplay|j-pop|vocaloid|nintendo|playstation|studio ghibli|pokemon|naruto|dragon ball|pop culture)/i,
+        response: (
+          <span>
+            Japan is a pop culture powerhouse 🎮📺.
+            <br />
+            <br />
+            📖 <b>Manga</b> – comics like One Piece, Naruto, Demon Slayer. 📺{" "}
+            <b>Anime</b> – global hits like Dragon Ball, Attack on Titan, Studio
+            Ghibli films. 🎮 <b>Gaming</b> – Nintendo, PlayStation, Pokémon all
+            come from Japan. 🎌 <b>Akihabara (Tokyo)</b> is the heart of anime &
+            gaming culture.
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(weather|joke|movie|song|music|lyrics|poem|story|sports?|cricket|football|soccer|basketball|tennis|hockey|volleyball|rugby|golf|chess|game|games|play|ps5|xbox|nintendo|politics?|election|minister|prime minister|president|government|news|breaking news|headline|stocks?|shares?|sensex|nifty|bitcoin|crypto|ethereum|dogecoin|nft|trading|dollar|euro|bank|loan|insurance|finance|investment|mutual fund|stock market|astrology|horoscope|zodiac|star sign|capricorn|aries|virgo|leo|pisces|aquarius|scorpio|taurus|sagittarius|cancer|gemini|love|relationship|dating|girlfriend|boyfriend|marriage|divorce|family|kids|baby|parenting|fashion|style|clothes|shoes|dress|makeup|beauty|skincare|hair|nails|shopping|amazon|flipkart|ebay|walmart|food delivery|zomato|swiggy|ubereats|dominos|pizza hut|mcdonald|kfc|burger king|starbucks|coffee|tea|cola|pepsi|coke|wine|beer|alcohol|party|holiday (?!in japan)|travel (?!japan)|trip (?!japan)|flights (?!japan)|hotel (?!japan)|car rental|uber|ola|taxi|train (?!japan)|bus (?!japan)|maps?|directions?|gps|location|where am i|capital of (?!japan)|country|continent|world map|earth|universe|space|nasa|isro|elon musk|tesla|spacex|apple|google|microsoft|meta|facebook|instagram|whatsapp|twitter|tiktok|youtube|linkedin|snapchat|reddit|netflix|prime video|hotstar|disney|hbo|max|cartoon|anime (?!japan)|kdrama|hollywood|bollywood|actor|actress|celebrity|singer|rapper|band|concert|festival (?!in japan)|holiday (?!in japan)|school|college|university (?!japan)|exam|test|result|marks|gpa|iq|mathematics|algebra|geometry|physics|chemistry|biology|science (?!japan)|history (?!japan)|geography (?!japan)|computer|coding help|python|java|javascript|react|node|html|css|project|assignment|interview|job (?!japan)|career (?!japan)|resume|cv|cover letter|salary|package|hike|promotion|boss|office|meeting|company|startup|business|startup funding|venture capital|startup idea|startup plan|meaning of life|who are you bot|who created you|openai|chatgpt|ai|artificial intelligence)/i,
         response: (
           <span>
             I'm designed to help with questions about Japan and the Nihongo
@@ -1553,7 +2402,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(who created|creator|developer|made by|who made this|raj soni|rajsoni|soni|founder|owner|who built this)/i,
+          /(who created|creator|developer|made by|build|built by|this website|who made this|raj soni|rajsoni|soni|founder|owner|who built this|raj anand soni)/i,
         response: (
           <span>
             Nihongo Journey was created by Raj Soni 🇮🇳, he has created this
@@ -1577,6 +2426,20 @@ const Chatbot = () => {
             >
               {links.connect.portfolio.name}
             </a>
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(what is nihongo journey|about this website|wesbite|purpose of this website|nihongo journey website|meaning of nihongo journey|nihongo journey meaning|nihongo|about nihongo journey)/i,
+        response: (
+          <span>
+            Nihongo Journey is a comprehensive website dedicated to helping you
+            learn Japanese and explore Japan. We offer free resources for
+            language learning, travel guides, cultural insights, and a community
+            to connect with fellow enthusiasts. 'Nihongo' (日本語) means
+            'Japanese language' in Japanese, so 'Nihongo Journey' signifies your
+            journey into the Japanese language and culture!
           </span>
         ),
       },
@@ -1845,16 +2708,38 @@ const Chatbot = () => {
     <>
       {/* Floating Button */}
       <div className="fixed bottom-6 right-6 flex flex-col items-center space-y-1 z-50">
-        <button
-          onClick={handleClick}
-          className="w-12 h-12 md:w-14 md:h-14 bg-transparent rounded-full shadow-xl hover:scale-105 transition-transform ring-2 ring-white/20 animate-pulse overflow-hidden flex items-center justify-center"
+        {/* Notification */}
+        <motion.div
+          initial={{ opacity: 0, x: 50 }}
+          animate={{
+            opacity: showNotification ? 1 : 0,
+            x: showNotification ? 0 : 50,
+          }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="absolute bottom-20 right-0 mb-2 w-56 sm:w-64 bg-white px-4 py-3 rounded-lg shadow-lg border border-gray-200"
         >
-          <img
-            src="/Bot.png"
-            alt="Chatbot"
-            className="w-16 h-16 md:w-20 md:h-20 object-cover"
-          />
-        </button>
+          <p className="text-xs sm:text-sm text-gray-800 leading-relaxed">
+            Ask me anything related to Japan — language, culture, or travel.
+          </p>
+        </motion.div>
+
+        <div className="relative">
+          <button
+            onClick={handleClick}
+            className="w-12 h-12 md:w-14 md:h-14 bg-transparent rounded-full shadow-xl hover:scale-105 transition-transform ring-2 ring-white/20 animate-pulse overflow-hidden flex items-center justify-center"
+          >
+            <img
+              src="/Bot.png"
+              alt="Chatbot"
+              className="w-16 h-16 md:w-20 md:h-20 object-cover"
+            />
+          </button>
+          {showBadge && (
+            <span className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-red-600 text-white text-[10px] sm:text-xs md:text-sm font-bold rounded-full flex items-center justify-center shadow-lg z-40">
+              1
+            </span>
+          )}
+        </div>
         <span className="text-[10px] md:text-xs font-medium text-white bg-black/60 backdrop-blur-sm border border-white/20 px-1.5 py-0.5 rounded-md shadow-md">
           Assistant
         </span>
@@ -1868,7 +2753,7 @@ const Chatbot = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed bottom-24 right-4 md:right-6 w-[calc(100vw-2rem)] max-w-sm md:max-w-md h-[70vh] max-h-[800px] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans"
+          className="fixed bottom-6 right-6 md:bottom-24 md:right-6 w-[calc(100vw-4rem)] max-w-sm md:max-w-md h-[60vh] max-h-[90vh] md:h-[75vh] md:max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans"
         >
           {/* Header */}
           <div className="bg-gray-100 px-4 py-3 rounded-t-2xl flex justify-between items-center flex-shrink-0 border-b border-gray-200">
@@ -1920,12 +2805,12 @@ const Chatbot = () => {
 
           {/* Input Area */}
           <div className="p-3 bg-gray-100 border-t border-gray-200 flex-shrink-0 rounded-b-2xl">
-            <div className="flex justify-center gap-2 mb-2.5">
+            <div className="flex flex-wrap justify-center gap-2 mb-2.5">
               {currentSuggestions.map((suggestion, index) => (
                 <button
                   key={suggestion.label}
                   onClick={() => handleSuggestionClick(suggestion, index)}
-                  className="px-3 py-1.5 text-[11px] font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm whitespace-nowrap"
+                  className="px-1 py-0.5 text-[9px] md:px-2 md:py-1 md:text-[10px] font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm text-wrap"
                 >
                   {suggestion.label}
                 </button>

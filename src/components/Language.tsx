@@ -275,10 +275,14 @@ const courseSections = [
 const Language = () => {
   const navigate = useNavigate();
   const [selectedPdf, setSelectedPdf] = useState<string | null>(null);
+  const [selectedLessonTitle, setSelectedLessonTitle] = useState<string | null>(
+    null
+  );
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
 
   const handleLessonClick = (url: string, title: string) => {
     setSelectedPdf(url);
+    setSelectedLessonTitle(title);
     if (!completedLessons.includes(title)) {
       setCompletedLessons([...completedLessons, title]);
     }
@@ -286,6 +290,7 @@ const Language = () => {
 
   const handleClosePdfModal = () => {
     setSelectedPdf(null);
+    setSelectedLessonTitle(null);
   };
 
   const handleContinueLearning = () => {
@@ -305,6 +310,22 @@ const Language = () => {
     0
   );
   const progress = (completedLessons.length / totalLessons) * 100;
+
+  // Function to extract lesson number and title
+  const getLessonDisplay = (fullTitle: string | null) => {
+    if (!fullTitle) return "Lesson Viewer";
+    const match = fullTitle.match(/^(Lesson \d+\.)\s*(.*)$/);
+    if (match) {
+      const lessonNumber = match[1];
+      const lessonTitle = match[2];
+      return (
+        <span className="text-xs md:text-sm font-medium text-gray-600">
+          {lessonNumber} {lessonTitle}
+        </span>
+      );
+    }
+    return fullTitle;
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -428,7 +449,7 @@ const Language = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+              className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999] p-4"
               onClick={handleClosePdfModal}
             >
               <motion.div
