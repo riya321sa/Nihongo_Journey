@@ -442,7 +442,7 @@ const Chatbot = () => {
         }
 
         const isUnwilling =
-          /(no|nope|nah|why|don't want|not telling|anonymous|skip|private|personal|i'd rather not|no thanks|just continue)/i.test(
+          /(no|nope|nah|why|don't want|not telling|anonymous|na|skip|I will not tell you|skip|private|personal|i'd rather not|no thanks|just continue)/i.test(
             lowerInput
           );
 
@@ -569,9 +569,232 @@ const Chatbot = () => {
       },
       {
         regex:
-          /^(okay|ok|okayy|oki|oky|k|good|no problem|yes|yeah|yup|so|alright|fine|cool|got it|i see|sure|sounds good|will do)$/i,
+          /(good|no problem|yes|yeah|yup|so|alright|fine|cool|got it|i see|sure|sounds good|will do)$/i,
         response:
           "Got it. Please let me know if you have anything more to ask! 😊",
+      },
+      {
+        regex: /(hmm+|hm+|uhm|mmm)/i,
+        response:
+          "Hmm 🤔... are you thinking about something specific in Japan?",
+      },
+      {
+        regex: /(nice|great|awesome|amazing|fantastic|wonderful|lovely)/i,
+        response: "Glad you liked it! 🌸 Japan really is fascinating.",
+      },
+      {
+        regex: /(thanks|thank you|thx|ty)/i,
+        response:
+          "You're most welcome! 🙏 Happy to help with your Japan questions.",
+      },
+      {
+        regex: /(bye|goodbye|see you|take care|cya)/i,
+        response:
+          "Sayonara! 👋 Have a great day — come back anytime to explore Japan with me.",
+      },
+      {
+        regex: /(wow+|woah|whoa|omg|oh my god)/i,
+        response: "Right? 😲 Japan is full of surprises and unique traditions!",
+      },
+      {
+        regex: /(help|can you help|assist|support)/i,
+        response:
+          "Of course! 🤝 Just tell me what you’d like to know about Japan.",
+      },
+      {
+        regex: /(ohayo|good morning|good evening)/i,
+        response:
+          "Konnichiwa! 👋 Welcome to Nihongo Journey — what would you like to know about Japan?",
+      },
+      {
+        regex: /(what do you do|who are you|what is this)/i,
+        response:
+          "I’m your Nihongo Journey guide 🤖🇯🇵 — trained to answer questions about Japan’s culture, travel, and language.",
+      },
+      {
+        regex: /(interesting|cool fact|tell me more|more please)/i,
+        response:
+          "Sure! 🌸 Japan has endless wonders — would you like to hear about its food, culture, or traditions?",
+      },
+      {
+        regex: /(haha|lol|lmao|hehe)/i,
+        response:
+          "😂 Glad you’re enjoying this! Learning about Japan can be fun too.",
+      },
+      {
+        regex: /(good night|gn|nighty|sweet dreams)/i,
+        response: "Oyasuminasai 🌙✨ (Good night in Japanese)! Sleep well.",
+      },
+      {
+        regex: /(good morning|gm|morning)/i,
+        response:
+          "Ohayō gozaimasu 🌸☀️ (Good morning)! Ready to explore Japan today?",
+      },
+      {
+        regex: /(good afternoon|afternoon)/i,
+        response: "Konnichiwa 🌞 Hope your day is going well!",
+      },
+      {
+        regex: /(hungry|starving|food please|want to eat)/i,
+        response:
+          "Feeling hungry? 🍣 How about some sushi, ramen, or takoyaki?",
+      },
+      {
+        regex: /(bored|nothing to do|so bored)/i,
+        response:
+          "Maybe explore Japan virtually? 🎌 I can tell you fun facts about anime, food, or travel!",
+      },
+      {
+        regex: /(where are you from|your origin|your country)/i,
+        response:
+          "I live in the world of Nihongo Journey 🌍 but my heart belongs to Japan 🇯🇵.",
+      },
+      {
+        regex: /(love you|i like you|you’re nice|cute bot)/i,
+        response: "Arigatou 💖! I like chatting with you too.",
+      },
+      {
+        regex: /(what’s up|sup|wassup|wyd)/i,
+        response:
+          "Not much! Just here to share cool facts about Japan 🇯🇵. How about you?",
+      },
+      {
+        regex: /(tell me a fact|fun fact|did you know)/i,
+        response:
+          "Did you know? 🗾 Japan has more than 5 million vending machines selling everything from drinks to umbrellas!",
+      },
+      {
+        regex: /(music|jpop|anime songs|japanese songs)/i,
+        response:
+          "Japan’s music 🎶 is super diverse — from traditional shamisen to J-pop idols and anime soundtracks.",
+      },
+      {
+        regex: /(anime|manga)/i,
+        response:
+          "Anime & manga are huge parts of Japanese culture 🎌! Do you want me to recommend some popular series?",
+      },
+      {
+        regex:
+          /(anime|manga|naruto|one piece|attack on titan|demon slayer|jujutsu kaisen|death note|tokyo ghoul|steins;gate|fullmetal alchemist|your name|fruits basket|clannad)/i,
+        response:
+          "🎌 Anime & Manga are an essential part of Japanese pop culture, loved worldwide for their unique art styles and storytelling.\n\n" +
+          "⚔️ Action & Adventure: Naruto, One Piece, and Attack on Titan feature epic battles, friendship, and journeys.\n\n" +
+          "🌌 Fantasy & Supernatural: Demon Slayer, Jujutsu Kaisen, and Fullmetal Alchemist bring magic, demons, and alchemy to life.\n\n" +
+          "🧠 Psychological & Sci-Fi: Death Note, Steins;Gate, and Tokyo Ghoul explore mind games, time travel, and dark themes.\n\n" +
+          "💕 Romance & Slice of Life: Your Name, Fruits Basket, and Clannad tell touching stories of love, emotions, and everyday life in Japan.\n\n" +
+          "🌟 Whether you like action, romance, or deep storytelling, there’s always an anime or manga waiting for you in Japan’s vibrant culture!",
+      },
+      {
+        regex:
+          /(doraemon|doremon|shin|shinchan|cartoon|cartoons|crayon shin-chan|ninja hattori|ninjahattori|perman|kiteretsu|hagemaru|kochikame)/i,
+        response:
+          "🎥 Japanese Comedy Cartoons shown in India are loved for their humor, everyday life struggles, and fun characters.\n\n" +
+          "🤖 Doraemon: The robotic cat from the future who helps Nobita with his gadgets is one of the most loved shows among kids.\n\n" +
+          "🤣 Shinchan (Crayon Shin-chan): Known for his naughty and funny antics, Shinchan is a household favorite for comedy.\n\n" +
+          "🦊 Ninja Hattori: The helpful ninja who assists Kenichi with his everyday problems using ninja skills.\n\n" +
+          "🧑‍🔬 Kiteretsu & Perman: Creative inventions and superhero adventures brought laughter and fun.\n\n" +
+          "😂 Hagemaru & Kochikame: Lighthearted humor and silly adventures made these shows popular among kids.\n\n" +
+          "🌟 These cartoons mix comedy and life lessons, making childhoods in India full of fun and laughter!",
+      },
+      {
+        regex:
+          /(ninja|shinobi|samurai|ronin|shuriken|katana|japanese warrior|bushido|japan ninja|japanese ninja)/i,
+        response:
+          "🥷 Ninjas (Shinobi) were covert agents in Japan, famous for their stealth, espionage, and unique combat skills.\n\n" +
+          "⚔️ Ninjas used weapons like shuriken (throwing stars), kunai, and their iconic agility to carry out secret missions.\n\n" +
+          "🗡️ Samurai were Japan’s noble warriors, guided by the code of Bushido — honor, loyalty, and discipline. Unlike ninjas, they served lords openly in battle.\n\n" +
+          "🌸 Ronin were masterless samurai who wandered without a lord to serve, often appearing in Japanese history and folklore.\n\n" +
+          "🎭 Ninjas and samurai both hold an important place in Japanese culture, inspiring countless legends, anime, manga, movies, and games worldwide.\n\n" +
+          "🌟 Whether it’s stealthy ninjas or honorable samurai, Japan’s warrior history continues to fascinate people around the world.",
+      },
+      {
+        regex:
+          /(japan work culture|work culture|work|Office|japanese work culture|working in japan|japan jobs|japanese jobs|IT job|IT jobs|job|jobs|it jobs in japan|japanese office|japan corporate|working style in japan)/i,
+        response:
+          "💼 Japanese work culture is known for its discipline, teamwork, and dedication. In IT and corporate jobs, employees often value punctuality, attention to detail, and long-term commitment, with a strong sense of responsibility toward the company. Collaboration and group harmony (wa) play an important role, while hierarchical respect is maintained in daily interactions. Although overtime has traditionally been common, modern companies are increasingly promoting work-life balance, flexible hours, and global practices. Overall, working in Japan combines professionalism, loyalty, and a culture of continuous improvement (kaizen), making it both challenging and rewarding for employees.",
+      },
+      {
+        regex:
+          /(pokemon|beyblade|digimon|dragon ball|dragonball|dragon ball z|dragon ball super|astro boy|detective conan|case closed|yugioh|yu-gi-oh|one punch man)/i,
+        response:
+          "⚡ Japanese Action & Adventure Cartoons captured Indian audiences with epic battles, fantasy, and thrilling stories.\n\n" +
+          "⚡ Pokémon: Ash, Pikachu, and friends embark on exciting adventures to catch and train Pokémon, a global phenomenon.\n\n" +
+          "🌀 Beyblade: Spinning tops, fierce battles, and tournaments made Beyblade a massive craze among kids in India.\n\n" +
+          "🐉 Dragon Ball Z & Dragon Ball Super: Goku and his friends fight epic battles to protect the universe, filled with action and transformations.\n\n" +
+          "👾 Digimon: Kids team up with digital monsters to battle evil and save the digital world.\n\n" +
+          "🤖 Astro Boy: A futuristic boy robot with a big heart and amazing powers.\n\n" +
+          "🔍 Detective Conan (Case Closed): A young detective solving mysterious crimes with intelligence and suspense.\n\n" +
+          "🃏 Yu-Gi-Oh!: High-stakes card duels filled with strategy, monsters, and excitement.\n\n" +
+          "🥊 One Punch Man: Satirical yet action-packed battles featuring Saitama, the hero who defeats enemies in a single punch.\n\n" +
+          "🌟 These shows gave kids in India thrilling adventures, battles, and unforgettable heroes!",
+      },
+      {
+        regex: /(travel|trip|vacation|visit japan|plan japan trip)/i,
+        response:
+          "Planning a Japan trip? ✈️ I can suggest must-visit places in Tokyo, Kyoto, Osaka, and beyond.",
+      },
+      {
+        regex: /(festival|matsuri|celebration|events)/i,
+        response: (
+          <span>
+            🎉 Japan is home to{" "}
+            <strong>hundreds of colorful festivals (matsuri)</strong> that
+            celebrate nature, seasons, and traditions.
+            <br />
+            <br />
+            🌸 <em>Hanami</em> (cherry blossom viewing) in spring brings people
+            together under blooming sakura trees for picnics and celebrations.
+            <br />
+            🎭 <em>Gion Matsuri</em> in Kyoto (July) is one of Japan’s biggest
+            festivals, featuring huge wooden floats, traditional costumes, and
+            lively parades.
+            <br />
+            🔥 <em>Nebuta Matsuri</em> in Aomori showcases giant illuminated
+            floats, taiko drums, and dancers filling the streets at night.
+            <br />
+            <br />
+            Other famous ones include the{" "}
+            <strong>Tanabata Star Festival</strong>, the{" "}
+            <strong>Snow Festival in Sapporo</strong> ❄️, and{" "}
+            <strong>Obon</strong>, when families honor ancestors with lanterns
+            and dances.
+            <br />
+            <br />
+            These festivals are not just events, but a glimpse into Japan’s
+            culture, tradition, and love for celebration ✨.
+          </span>
+        ),
+        action: () => setCurrentTopic("festivals"),
+      },
+      {
+        regex:
+          /(technology|robots|innovation|futuristic|tech in japan|japanese technology)/i,
+        response: (
+          <span>
+            🚀 Japan is a global leader in{" "}
+            <strong>technology and innovation</strong>. From cutting-edge{" "}
+            <em>robots</em> 🤖 used in factories, hospitals, and even hotels, to{" "}
+            <em>bullet trains (Shinkansen)</em> 🚄 that reach speeds of 320
+            km/h, Japan blends tradition with futuristic progress.
+            <br />
+            <br />
+            They also pioneered <strong>electronics</strong> with companies like
+            Sony, Panasonic, and Nintendo 🎮, and lead in{" "}
+            <strong>AI, automation, and robotics</strong>. Everyday life is
+            tech-powered too — with smart homes, high-tech toilets 🚽, and
+            vending machines that sell almost anything.
+            <br />
+            <br />
+            Japan’s innovation reflects its culture of efficiency, creativity,
+            and pushing boundaries ✨.
+          </span>
+        ),
+        action: () => setCurrentTopic("technology"),
+      },
+      {
+        regex: /(games|playstation|nintendo|pokemon)/i,
+        response:
+          "Gaming is huge in Japan 🎮 — Nintendo, PlayStation, Pokémon… all born here!",
       },
       {
         regex:
@@ -2308,6 +2531,336 @@ const Chatbot = () => {
             🏙️ <b>Shinjuku Gyoen</b> – a peaceful green escape
             <br />
             🎌 <b>Akihabara</b> – anime & gaming paradise
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(nagasaki|famous places in nagasaki|nagasaki attractions|nagasaki sightseeing|what to see in nagasaki|best places in nagasaki|nagasaki tourist spots|nagasaki landmarks|things to do in nagasaki)/i,
+        response: (
+          <span>
+            <b>Highlights of Nagasaki:</b>
+            <br />
+            🕊️ <b>Nagasaki Peace Park</b> – memorial for atomic bombing victims
+            <br />⛪ <b>Oura Church</b> – Japan’s oldest Christian church
+            <br />
+            🌉 <b>Meganebashi (Spectacles Bridge)</b> – iconic stone bridge
+            <br />
+            🏞️ <b>Glover Garden</b> – historic Western-style houses with harbor
+            views
+            <br />
+            ⛰️ <b>Mount Inasa</b> – night view ranked among the world’s best
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(nagoya|famous places in nagoya|nagoya attractions|nagoya sightseeing|what to see in nagoya|best places in nagoya|nagoya tourist spots|nagoya landmarks|things to do in nagoya)/i,
+        response: (
+          <span>
+            <b>Highlights of Nagoya:</b>
+            <br />
+            🏯 <b>Nagoya Castle</b> – symbol of the city
+            <br />
+            🚗 <b>Toyota Commemorative Museum</b> – car & tech history
+            <br />
+            🐟 <b>Atsuta Shrine</b> – one of Japan’s oldest Shinto shrines
+            <br />
+            🛍️ <b>Osu Shopping District</b> – lively streets & markets
+            <br />
+            🐠 <b>Port of Nagoya Aquarium</b> – dolphins & marine life
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(fukuoka|famous places in fukuoka|fukuoka attractions|fukuoka sightseeing|what to see in fukuoka|best places in fukuoka|fukuoka tourist spots|fukuoka landmarks|things to do in fukuoka)/i,
+        response: (
+          <span>
+            <b>Highlights of Fukuoka:</b>
+            <br />
+            🏯 <b>Fukuoka Castle Ruins</b> – historic remains
+            <br />
+            🛶 <b>Ohori Park</b> – scenic lake and gardens
+            <br />
+            ⛩️ <b>Kushida Shrine</b> – home of Hakata Gion Yamakasa festival
+            <br />
+            🛍️ <b>Canal City Hakata</b> – giant shopping & entertainment complex
+            <br />
+            🍜 <b>Hakata Ramen</b> – famous local tonkotsu ramen
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(nagano|famous places in nagano|nagano attractions|nagano sightseeing|what to see in nagano|best places in nagano|nagano tourist spots|nagano landmarks|things to do in nagano)/i,
+        response: (
+          <span>
+            <b>Highlights of Nagano:</b>
+            <br />
+            ⛷️ <b>Shiga Kogen</b> – top ski resort
+            <br />
+            🐒 <b>Jigokudani Monkey Park</b> – snow monkeys in hot springs
+            <br />
+            ⛩️ <b>Zenkō-ji Temple</b> – historic Buddhist temple
+            <br />
+            🏞️ <b>Kamikochi</b> – stunning mountain valley
+            <br />
+            🌿 <b>Matsumoto Castle</b> – one of Japan’s most beautiful castles
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Kyoto
+      {
+        regex:
+          /(kyoto|famous places in kyoto|kyoto attractions|kyoto sightseeing|what to see in kyoto|best places in kyoto|kyoto tourist spots|kyoto landmarks|things to do in kyoto)/i,
+        response: (
+          <span>
+            <b>Must-visit places in Kyoto:</b>
+            <br />
+            ⛩️ <b>Fushimi Inari Taisha</b> – red torii gates
+            <br />
+            🌸 <b>Kiyomizu-dera Temple</b> – stunning hillside temple
+            <br />
+            🌿 <b>Arashiyama Bamboo Grove</b> – magical forest walk
+            <br />
+            🏯 <b>Kinkaku-ji (Golden Pavilion)</b> – shimmering gold temple
+            <br />
+            🏮 <b>Gion District</b> – geisha culture hub
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Osaka
+      {
+        regex:
+          /(osaka|famous places in osaka|osaka attractions|osaka sightseeing|what to see in osaka|best places in osaka|osaka tourist spots|osaka landmarks|things to do in osaka)/i,
+        response: (
+          <span>
+            <b>Highlights of Osaka:</b>
+            <br />
+            🏯 <b>Osaka Castle</b> – iconic landmark
+            <br />
+            🎡 <b>Umeda Sky Building</b> – futuristic views
+            <br />
+            🐠 <b>Osaka Aquarium Kaiyukan</b> – giant marine displays
+            <br />
+            🍜 <b>Dotonbori</b> – neon lights & street food
+            <br />
+            🎢 <b>Universal Studios Japan</b> – theme park fun
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Nara
+      {
+        regex:
+          /(nara|famous places in nara|nara attractions|nara sightseeing|what to see in nara|best places in nara|nara tourist spots|nara landmarks|things to do in nara)/i,
+        response: (
+          <span>
+            <b>Top attractions in Nara:</b>
+            <br />
+            🦌 <b>Nara Park</b> – friendly free-roaming deer
+            <br />
+            🏯 <b>Tōdai-ji Temple</b> – Great Buddha statue
+            <br />
+            🌸 <b>Kasuga Taisha</b> – lantern-lined Shinto shrine
+            <br />
+            🌿 <b>Isuien Garden</b> – traditional Japanese garden
+            <br />
+            🏮 <b>Naramachi</b> – old merchant district
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Hiroshima
+      {
+        regex:
+          /(hiroshima|famous places in hiroshima|hiroshima attractions|hiroshima sightseeing|what to see in hiroshima|best places in hiroshima|hiroshima tourist spots|hiroshima landmarks|things to do in hiroshima)/i,
+        response: (
+          <span>
+            <b>Must-see in Hiroshima:</b>
+            <br />
+            🕊️ <b>Peace Memorial Park & Atomic Dome</b>
+            <br />
+            🏯 <b>Hiroshima Castle</b> – reconstructed landmark
+            <br />
+            🌸 <b>Shukkeien Garden</b> – scenic Japanese garden
+            <br />
+            ⛩️ <b>Itsukushima Shrine</b> – floating torii on Miyajima
+            <br />
+            🍁 <b>Miyajima Island</b> – hiking & cultural sites
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Sapporo
+      {
+        regex:
+          /(sapporo|famous places in sapporo|sapporo attractions|sapporo sightseeing|what to see in sapporo|best places in sapporo|sapporo tourist spots|sapporo landmarks|things to do in sapporo)/i,
+        response: (
+          <span>
+            <b>Top spots in Sapporo:</b>
+            <br />
+            ❄️ <b>Sapporo Snow Festival</b> – winter ice sculptures
+            <br />
+            🍺 <b>Sapporo Beer Museum</b>
+            <br />
+            🌸 <b>Odori Park</b> – seasonal flower displays
+            <br />
+            🏔️ <b>Mount Moiwa</b> – night city views
+            <br />
+            🏯 <b>Hokkaido Shrine</b> – Shinto landmark
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Okinawa
+      {
+        regex:
+          /(okinawa|famous places in okinawa|okinawa attractions|okinawa sightseeing|what to see in okinawa|best places in okinawa|okinawa tourist spots|okinawa landmarks|things to do in okinawa)/i,
+        response: (
+          <span>
+            <b>Best places in Okinawa:</b>
+            <br />
+            🏖️ <b>Okinawa Beaches</b> – turquoise waters
+            <br />
+            🏯 <b>Shuri Castle</b> – Ryukyu Kingdom heritage
+            <br />
+            🐠 <b>Okinawa Churaumi Aquarium</b> – whale sharks
+            <br />
+            🌺 <b>Okinawa World</b> – cultural village
+            <br />
+            🏝️ <b>Kerama Islands</b> – diving paradise
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // Famous Places in Yokohama
+      {
+        regex:
+          /(yokohama|famous places in yokohama|yokohama attractions|yokohama sightseeing|what to see in yokohama|best places in yokohama|yokohama tourist spots|yokohama landmarks|things to do in yokohama)/i,
+        response: (
+          <span>
+            <b>Top attractions in Yokohama:</b>
+            <br />
+            🎡 <b>Cosmo Clock 21</b> – giant Ferris wheel
+            <br />
+            🏙️ <b>Minato Mirai 21</b> – futuristic waterfront
+            <br />
+            🌊 <b>Yamashita Park</b> – seaside stroll
+            <br />
+            🏮 <b>Yokohama Chinatown</b> – largest in Japan
+            <br />
+            🐠 <b>Cup Noodles Museum</b> – fun & interactive
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(places to (explore|see|visit)|what places|explore in japan|landmarks|destinations in japan|famous places|tourist spots|sightseeing|attractions|points of interest)/i,
+        response: (
+          <span>
+            You can explore landmarks like Mount Fuji, Fushimi Inari Shrine,
+            Sensoji Temple, and Kyoto Gardens, along with hidden gems like
+            Okinawa beaches and the Arashiyama Bamboo Forest. Check our{" "}
+            <Link to="/places" className="text-blue-500 hover:underline">
+              Places
+            </Link>{" "}
+            page for more!
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(nagasaki|famous places in nagasaki|nagasaki attractions|nagasaki sightseeing|what to see in nagasaki|best places in nagasaki|nagasaki tourist spots|nagasaki landmarks|things to do in nagasaki)/i,
+        response: (
+          <span>
+            <b>Highlights of Nagasaki:</b>
+            <br />
+            🕊️ <b>Nagasaki Peace Park</b> – memorial for atomic bombing victims
+            <br />⛪ <b>Oura Church</b> – Japan’s oldest Christian church
+            <br />
+            🌉 <b>Meganebashi (Spectacles Bridge)</b> – iconic stone bridge
+            <br />
+            🏞️ <b>Glover Garden</b> – historic Western-style houses with harbor
+            views
+            <br />
+            ⛰️ <b>Mount Inasa</b> – night view ranked among the world’s best
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(nagoya|famous places in nagoya|nagoya attractions|nagoya sightseeing|what to see in nagoya|best places in nagoya|nagoya tourist spots|nagoya landmarks|things to do in nagoya)/i,
+        response: (
+          <span>
+            <b>Highlights of Nagoya:</b>
+            <br />
+            🏯 <b>Nagoya Castle</b> – symbol of the city
+            <br />
+            🚗 <b>Toyota Commemorative Museum</b> – car & tech history
+            <br />
+            🐟 <b>Atsuta Shrine</b> – one of Japan’s oldest Shinto shrines
+            <br />
+            🛍️ <b>Osu Shopping District</b> – lively streets & markets
+            <br />
+            🐠 <b>Port of Nagoya Aquarium</b> – dolphins & marine life
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(fukuoka|famous places in fukuoka|fukuoka attractions|fukuoka sightseeing|what to see in fukuoka|best places in fukuoka|fukuoka tourist spots|fukuoka landmarks|things to do in fukuoka)/i,
+        response: (
+          <span>
+            <b>Highlights of Fukuoka:</b>
+            <br />
+            🏯 <b>Fukuoka Castle Ruins</b> – historic remains
+            <br />
+            🛶 <b>Ohori Park</b> – scenic lake and gardens
+            <br />
+            ⛩️ <b>Kushida Shrine</b> – home of Hakata Gion Yamakasa festival
+            <br />
+            🛍️ <b>Canal City Hakata</b> – giant shopping & entertainment complex
+            <br />
+            🍜 <b>Hakata Ramen</b> – famous local tonkotsu ramen
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(nagano|famous places in nagano|nagano attractions|nagano sightseeing|what to see in nagano|best places in nagano|nagano tourist spots|nagano landmarks|things to do in nagano)/i,
+        response: (
+          <span>
+            <b>Highlights of Nagano:</b>
+            <br />
+            ⛷️ <b>Shiga Kogen</b> – top ski resort
+            <br />
+            🐒 <b>Jigokudani Monkey Park</b> – snow monkeys in hot springs
+            <br />
+            ⛩️ <b>Zenkō-ji Temple</b> – historic Buddhist temple
+            <br />
+            🏞️ <b>Kamikochi</b> – stunning mountain valley
+            <br />
+            🌿 <b>Matsumoto Castle</b> – one of Japan’s most beautiful castles
           </span>
         ),
         action: () => setCurrentTopic("travel"),
