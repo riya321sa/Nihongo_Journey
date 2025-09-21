@@ -135,6 +135,18 @@ const suggestions: Suggestion[] = [
     query: "famous food in japan",
   },
   {
+    label: "📚 JLPT N5 Study Tips",
+    query: "jlpt n5 study tips",
+  },
+  {
+    label: "📚 JLPT N4 Study Tips",
+    query: "jlpt n4 study tips",
+  },
+  {
+    label: "📚 JLPT N3 Study Tips",
+    query: "jlpt n3 study tips",
+  },
+  {
     label: "🥦 Veg & Non-Veg Options",
     query: "veg and non veg food items",
   },
@@ -143,8 +155,8 @@ const suggestions: Suggestion[] = [
     query: "how to travel in japan",
   },
   {
-    label: "🗣️ Beginner’s Japanese Guide",
-    query: "beginner in japanese language",
+    label: "🗣️ Official language of Japan",
+    query: "Official language of Japan",
   },
   {
     label: "📖 Learn Basic Japanese Phrases",
@@ -165,10 +177,6 @@ const suggestions: Suggestion[] = [
   {
     label: "🚄 Japan Rail Pass Info",
     query: "japan rail pass",
-  },
-  {
-    label: "📚 JLPT N3 Study Tips",
-    query: "jlpt n3 study tips",
   },
 ];
 
@@ -907,7 +915,289 @@ const Chatbot = () => {
         ),
         action: () => setCurrentTopic("travel"),
       },
+      {
+        regex:
+          /(bullet train|shinkansen|japan bullet train|japanese train|high speed train|fast train in japan|shinkansen speed|bullet train guide|train travel in japan)/i,
+        response: (
+          <span>
+            🚄 Japan’s <strong>Shinkansen (Bullet Train)</strong> is
+            world-famous for speed, safety, and comfort. <br />
+            <br />– Top speed: up to <strong>320 km/h</strong>. <br />– Connects
+            major cities like Tokyo, Kyoto, and Osaka. <br />– Known for
+            punctuality (average delay: less than a minute). <br />– Offers
+            scenic views, quiet cars, and bento meals. <br />
+            <br />
+            The Shinkansen is not just transport — it’s an experience of
+            Japanese efficiency and innovation ✨.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
 
+      {
+        regex:
+          /(history of japan|japanese history|ancient japan|samurai history|edo period|meiji restoration|japan past|historical japan|feudal japan|tokugawa period)/i,
+        response: (
+          <span>
+            📜 The <strong>History of Japan</strong> from 1400 to present:{" "}
+            <br />
+            <br />– <strong>Muromachi Period (1336–1573)</strong>: Rise of Zen
+            culture, tea ceremony, and civil wars among feudal lords. <br />–{" "}
+            <strong>Azuchi–Momoyama Period (1573–1603)</strong>: Unification of
+            Japan under Oda Nobunaga and Toyotomi Hideyoshi, first contact with
+            Europeans. <br />– <strong>Edo Period (1603–1868)</strong>: Tokugawa
+            shogunate rule, peace and stability, strict social classes, and
+            isolation from the world (sakoku). <br />–{" "}
+            <strong>Meiji Restoration (1868–1912)</strong>: End of samurai rule,
+            modernization, industrialization, and Western influence. <br />–{" "}
+            <strong>Taisho Period (1912–1926)</strong>: Growth of democracy,
+            culture, and modernization. <br />–{" "}
+            <strong>Showa Period (1926–1989)</strong>: WWII and defeat (1945),
+            followed by U.S. occupation and post-war economic miracle. <br />–{" "}
+            <strong>Heisei Period (1989–2019)</strong>: Economic stagnation
+            after the bubble burst, 2011 earthquake & tsunami, and global tech
+            growth. <br />– <strong>Reiwa Period (2019–Present)</strong>: Era
+            under Emperor Naruhito, focusing on modernization, challenges of
+            aging society, and cultural influence. <br />
+            <br />
+            🇯🇵 Japan’s modern history reflects{" "}
+            <strong>resilience, recovery, and innovation</strong> 🌸.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      // Geography of Japan
+      {
+        regex:
+          /(geography of japan|islands|island|where is japan|location of japan|japan location|japan map|is japan an island)/i,
+        response: (
+          <span>
+            🗾 Japan is an <strong>island nation</strong> in East Asia, located
+            in the Pacific Ocean to the east of China and Korea. It is made up
+            of <strong>four main islands</strong> — <em>Honshu</em> (the largest
+            and most populated), <em>Hokkaido</em> (known for its cold climate
+            and natural beauty), <em>Kyushu</em> (famous for hot springs and
+            volcanoes), and <em>Shikoku</em> (renowned for its temples and
+            pilgrimage routes) — along with{" "}
+            <strong>over 6,800 smaller islands</strong>. <br />
+            <br />
+            The country stretches in a long arc across the Pacific, giving it{" "}
+            <strong>diverse climates</strong> — from snowy winters in the north
+            to subtropical beaches in Okinawa. 🌸🏔️🏝️
+          </span>
+        ),
+        action: () => setCurrentTopic("geography"),
+      },
+
+      // Population of Japan
+      {
+        regex:
+          /(population of japan|how many people live in japan|japan population|people in japan)/i,
+        response: (
+          <span>
+            👥 Japan has a population of around{" "}
+            <strong>124 million people (2025)</strong>, making it one of the
+            most populated countries in the world. However, it is also facing an{" "}
+            <strong>aging population challenge</strong>.
+          </span>
+        ),
+        action: () => setCurrentTopic("society"),
+      },
+
+      // Currency of Japan
+      {
+        regex:
+          /(currency of japan|japan currency|what is yen|money in japan|japan money)/i,
+        response: (
+          <span>
+            💴 The official currency of Japan is the{" "}
+            <strong>Japanese Yen (¥)</strong>. It is one of the most traded
+            currencies in the world.
+          </span>
+        ),
+        action: () => setCurrentTopic("economy"),
+      },
+
+      // Technology of Japan
+      {
+        regex:
+          /(japan technology|is japan advanced|tech in japan|robots in japan|innovation in japan)/i,
+        response: (
+          <span>
+            🤖 Japan is known for its <strong>advanced technology</strong> —
+            robotics, bullet trains, gaming consoles, and world-famous companies
+            like Sony, Toyota, and Nintendo.
+          </span>
+        ),
+        action: () => setCurrentTopic("technology"),
+      },
+
+      // Religion in Japan
+      {
+        regex:
+          /(religion in japan|cast|caste|religion|religion of japan|japan religion|shinto|buddhism|japanese beliefs|faith in japan)/i,
+        response: (
+          <span>
+            ⛩️ The main religions in Japan are <strong>Shinto</strong> (native
+            spirituality) and <strong>Buddhism</strong>. Most Japanese people
+            follow a mix of both traditions.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+
+      // Japanese Festivals
+      {
+        regex:
+          /(festivals in japan|japanese festivals|matsuri|famous festivals in japan)/i,
+        response: (
+          <span>
+            🎉 Japan celebrates many colorful{" "}
+            <strong>festivals (matsuri)</strong>. Famous ones include{" "}
+            <strong>Gion Matsuri (Kyoto)</strong>,{" "}
+            <strong>Nebuta Matsuri (Aomori)</strong>, and{" "}
+            <strong>Tanabata (Star Festival)</strong>.
+          </span>
+        ),
+        action: () => setCurrentTopic("festivals"),
+      },
+
+      // Education in Japan
+      {
+        regex:
+          /(education in japan|japanese schools|study in japan|japan education system)/i,
+        response: (
+          <span>
+            🎓 Japan has a strong <strong>education system</strong>. Students
+            attend elementary, junior high, and high school, with university
+            being optional. Discipline, teamwork, and hard work are highly
+            emphasized.
+          </span>
+        ),
+        action: () => setCurrentTopic("education"),
+      },
+
+      // Work culture in Japan
+      {
+        regex:
+          /(work culture in japan|jobs in japan|working in japan|office life japan)/i,
+        response: (
+          <span>
+            💼 Japan’s work culture is known for{" "}
+            <strong>dedication, discipline, and teamwork</strong>. However, long
+            working hours are common, and the concept of{" "}
+            <strong>“lifetime employment”</strong>
+            has been part of traditional Japanese companies.
+          </span>
+        ),
+        action: () => setCurrentTopic("work"),
+      },
+
+      // Best time to visit Japan
+      {
+        regex:
+          /(best time to visit japan|when to visit japan|japan seasons|japan travel season)/i,
+        response: (
+          <span>
+            🌸 The best times to visit Japan are{" "}
+            <strong>spring (March–May)</strong>
+            for cherry blossoms 🌸 and{" "}
+            <strong>autumn (September–November)</strong> for colorful fall
+            leaves 🍁.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(politics in japan|japanese politics|prime minister of japan|president of japan|current leader of japan|japan government|political system in japan|japan parliament|japan democracy)/i,
+        response: (
+          <span>
+            🏛️ Japan is a <strong>constitutional monarchy</strong> with a
+            parliamentary government. <br />
+            <br />– The head of state is the <strong>Emperor</strong>{" "}
+            (ceremonial role). <br />– The head of government is the{" "}
+            <strong>Prime Minister</strong>. <br />– Japan has a{" "}
+            <strong>bicameral legislature</strong> called the National Diet.{" "}
+            <br />– Major political parties include the Liberal Democratic Party
+            (LDP) and the Constitutional Democratic Party (CDP). <br />
+            <br />
+            Currently, the Prime Minister is <strong>Shigeru Ishiba</strong> (as
+            of 2025).
+          </span>
+        ),
+        action: () => setCurrentTopic("politics"),
+      },
+      {
+        regex:
+          /(japan economy|rich country japan|japan gdp|japan industries|japan technology|japan export)/i,
+        response: (
+          <span>
+            💹 Japan has the <strong>3rd largest economy</strong> in the world.
+            – Famous for cars 🚗 (Toyota, Honda, Nissan). <br />
+            – Electronics 💻 (Sony, Panasonic). <br />– Robotics & anime exports
+            🤖🎌. It’s a mix of tradition & cutting-edge innovation.
+          </span>
+        ),
+        action: () => setCurrentTopic("economy"),
+      },
+
+      // Travel
+      {
+        regex:
+          /(travel to japan|best places in japan|tokyo attractions|kyoto sightseeing|osaka travel guide|things to do in japan)/i,
+        response: (
+          <span>
+            🗾 Must-visit places in Japan: – <strong>Tokyo</strong>: Skytree,
+            Shibuya Crossing, anime culture. <br />– <strong>Kyoto</strong>:
+            Temples, geisha districts, bamboo forest. <br />–{" "}
+            <strong>Osaka</strong>: Street food, Universal Studios. <br />–{" "}
+            <strong>Hokkaido</strong>: Snow, skiing, hot springs. <br />–{" "}
+            <strong>Okinawa</strong>: Beaches & tropical vibes. 🏖️
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(hiroshima bomb|war|atom bomb|atom|hiroshima attack|atomic bomb hiroshima|ww2 hiroshima|bombing of hiroshima|hiroshima tragedy|hiroshima nuclear bomb)/i,
+        response: (
+          <span>
+            ☢️ The <strong>Hiroshima bombing</strong> took place on{" "}
+            <strong>August 6, 1945</strong>, during World War II. <br />
+            <br />– The U.S. dropped an atomic bomb named{" "}
+            <strong>“Little Boy”</strong>. <br />– Around{" "}
+            <strong>140,000 people</strong> died by the end of 1945. <br />–
+            Hiroshima became the first city in history to suffer a nuclear
+            attack. <br />– Today, it stands as a symbol of{" "}
+            <strong>peace and anti-nuclear advocacy</strong>. <br />
+            <br />
+            Hiroshima’s <strong>Peace Memorial Park</strong> honors the victims
+            and promotes global peace 🌍.
+          </span>
+        ),
+        action: () => setCurrentTopic("history"),
+      },
+
+      {
+        regex:
+          /(nagasaki bomb|nagasaki|world war|nagasaki attack|atomic bomb nagasaki|ww2 nagasaki|bombing of nagasaki|nagasaki tragedy|nagasaki nuclear bomb)/i,
+        response: (
+          <span>
+            ☢️ The <strong>Nagasaki bombing</strong> happened on{" "}
+            <strong>August 9, 1945</strong>, three days after Hiroshima. <br />
+            <br />– The bomb was called <strong>“Fat Man”</strong>. <br />–
+            Around <strong>74,000 people</strong> died by the end of 1945.{" "}
+            <br />– The attack contributed to Japan’s decision to surrender,
+            ending World War II. <br />– Today, Nagasaki is known for its{" "}
+            <strong>Peace Park</strong> and <strong>Atomic Bomb Museum</strong>,
+            spreading a message of peace. <br />
+            <br />
+            The tragedy serves as a reminder of the horrors of nuclear war.
+          </span>
+        ),
+        action: () => setCurrentTopic("history"),
+      },
       {
         regex:
           /(japan rail pass|rail pass|bullet train|jr pass|rail pass japan|bullet train pass|jr pass info|how to use japan rail pass)/i,
@@ -1125,7 +1415,7 @@ const Chatbot = () => {
         action: () => setCurrentTopic("general"),
       },
       {
-        regex: /(okay+|ok+|okk+|alright+)/i,
+        regex: /(alright)/i,
         response: (
           <span>
             Okay 👍 Let me know if you’d like to explore Japan’s culture, food,
@@ -1204,9 +1494,23 @@ const Chatbot = () => {
         response: (
           <span>
             The official language of Japan is{" "}
-            <strong>Japanese (Nihongo)</strong>. 🗣️ It has three writing
-            systems: <em>Hiragana</em>, <em>Katakana</em>, and
-            <em>Kanji</em>.
+            <strong>Japanese (日本語 / Nihongo)</strong>. 🗣️ <br />
+            <br />
+            It is spoken by the vast majority of the population and is known for
+            its <strong>three writing systems</strong>: <em>Hiragana</em> (used
+            for native words and grammar), <em>Katakana</em> (used for foreign
+            words and names), and <em>Kanji</em> (Chinese characters that
+            represent meaning). <br />
+            <br />
+            Japanese has a rich system of{" "}
+            <strong>honorific speech (keigo)</strong>, which reflects respect
+            and social hierarchy in communication. It also has many regional{" "}
+            <strong>dialects (hōgen)</strong>, such as Kansai-ben in Osaka and
+            Kyoto, and Tohoku-ben in northern Japan. <br />
+            <br />
+            While <strong>English is taught in schools</strong> and commonly
+            used in major cities, Japanese remains the heart of everyday life,
+            business, culture, and traditions in Japan. 🌸
           </span>
         ),
         action: () => setCurrentTopic("language"),
@@ -1316,7 +1620,8 @@ const Chatbot = () => {
         action: () => setCurrentTopic("travel"),
       },
       {
-        regex: /(shinkansen|bullet train|japan fast train|train in japan)/i,
+        regex:
+          /(shinkansen|bullet train|train|top speed|speed|trains|japan fast train|train in japan)/i,
         response: (
           <span>
             The <strong>Shinkansen 🚄</strong>, or bullet train, connects major
@@ -1328,12 +1633,28 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(religion in japan|buddhism|shinto|japan religion|beliefs in japan)/i,
+          /(religion in japan|buddhism|shinto|japan religion|religions|god|gods|worship|shrines|temple|temples|shrine|beliefs in japan)/i,
         response: (
           <span>
-            The main religions in Japan are <strong>Shinto</strong> ⛩️ and
-            <strong>Buddhism</strong> 🪷. Many people practice both, and religion
-            in Japan is closely tied to culture and traditions.
+            ⛩️ The two main religions in Japan are <strong>Shinto</strong> and{" "}
+            <strong>Buddhism</strong>, and many Japanese people practice a blend
+            of both. <br />
+            <br />– <strong>Shinto (神道)</strong>: Japan’s indigenous
+            spirituality, focused on the worship of <em>kami</em> (spirits or
+            deities) found in nature, ancestors, and sacred places. Shinto
+            emphasizes <strong>purity, rituals, and festivals</strong>
+            (matsuri) at shrines, celebrating the harmony between people and
+            nature. <br />
+            <br />– <strong>Buddhism (仏教)</strong>: Introduced from China and
+            Korea in the 6th century, Buddhism in Japan teaches the path to
+            enlightenment through compassion, meditation, and understanding
+            impermanence. It plays a major role in
+            <strong>funerals, memorials, and temple practices</strong>. <br />
+            <br />
+            Together, Shinto and Buddhism shape Japan’s{" "}
+            <strong>culture, traditions, and daily life</strong>, where people
+            often visit <em>shrines</em> for celebrations like New Year’s and{" "}
+            <em>temples</em> for ancestral remembrance. 🌸
           </span>
         ),
         action: () => setCurrentTopic("culture"),
@@ -1828,8 +2149,8 @@ const Chatbot = () => {
         regex: /(what is jlpt n5|jlpt n5 level|explain jlpt n5|n5|jlpt n5)/i,
         response: (
           <span>
-            📘 <strong>JLPT N5</strong> is the **beginner level** of the
-            Japanese Language Proficiency Test. <br />
+            📘 <strong>JLPT N5</strong> is the beginner level of the Japanese
+            Language Proficiency Test. <br />
             <br />
             ✅ Covers: ~800 vocabulary words, ~100 kanji. <br />✅ Focus: Basic
             greetings, simple sentences, daily expressions. <br />
@@ -1845,7 +2166,7 @@ const Chatbot = () => {
         regex: /(what is jlpt n4|jlpt n4 level|explain jlpt n4|n4|jlpt n4)/i,
         response: (
           <span>
-            📗 <strong>JLPT N4</strong> is the **upper-beginner level**. <br />
+            📗 <strong>JLPT N4</strong> is the upper-beginner level. <br />
             <br />
             ✅ Covers: ~1,500 vocabulary words, ~300 kanji. <br />✅ Focus:
             Everyday conversations, short passages, simple grammar. <br />
@@ -1861,7 +2182,7 @@ const Chatbot = () => {
         regex: /(what is jlpt n3|jlpt n3 level|explain jlpt n3|n3|jlpt n3)/i,
         response: (
           <span>
-            📒 <strong>JLPT N3</strong> is the **intermediate level**. <br />
+            📒 <strong>JLPT N3</strong> is the intermediate level. <br />
             <br />
             ✅ Covers: ~3,750 vocabulary words, ~650 kanji. <br />
             ✅ Focus: More complex grammar, essays, workplace Japanese. <br />
@@ -1878,8 +2199,7 @@ const Chatbot = () => {
         regex: /(what is jlpt n2|jlpt n2 level|explain jlpt n2|n2|jlpt n2)/i,
         response: (
           <span>
-            📕 <strong>JLPT N2</strong> is the **upper-intermediate level**.{" "}
-            <br />
+            📕 <strong>JLPT N2</strong> is the upper-intermediate level. <br />
             <br />
             ✅ Covers: ~6,000 vocabulary words, ~1,000 kanji. <br />✅ Focus:
             Reading newspapers, following TV/news, business Japanese. <br />
@@ -1895,8 +2215,8 @@ const Chatbot = () => {
         regex: /(what is jlpt n1|jlpt n1 level|explain jlpt n1|n1|jlpt n1)/i,
         response: (
           <span>
-            📖 <strong>JLPT N1</strong> is the **highest and most advanced
-            level** of the Japanese Language Proficiency Test. <br />
+            📖 <strong>JLPT N1</strong> is the highest and most advanced level
+            of the Japanese Language Proficiency Test. <br />
             <br />
             ✅ Covers: ~10,000+ vocabulary words, ~2,000+ kanji. <br />
             ✅ Focus: Complex texts, academic articles, advanced business
