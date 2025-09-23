@@ -93,7 +93,7 @@ const LearnPage = () => {
       <section className="py-2 px-2 bg-white/85 border-b sticky top-14 z-30 backdrop-blur-md w-full">
         <div className="max-w-7xl mx-auto">
           {/* Make it horizontal scrollable on mobile */}
-          <div className="flex justify-center gap-0.5 p-1">
+          <div className="flex justify-center gap-0.5">
             {["jlpt", "beginners", "resources", "language"].map((tab) => (
               <div key={tab} className="relative">
                 <Button
