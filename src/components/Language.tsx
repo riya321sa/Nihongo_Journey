@@ -329,11 +329,12 @@ const Language = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-4 pb-6 md:pb-12">
+      <div className="container mx-auto px-0 sm:px-4 pb-6 md:pb-12">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
+          className="pt-4"
         >
           <div className="bg-white rounded-2xl shadow-2xl p-4 md:p-8 mb-8 border border-gray-100">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between">
@@ -341,13 +342,14 @@ const Language = () => {
                 <h1 className="text-xl md:text-3xl font-bold text-gray-800 mb-2">
                   Japanese Language Course
                 </h1>
-                <p className="text-base md:text-sm text-gray-500 max-w-2xl">
-                  Master Japanese and Hindi with our structured lesson plan.
+                <p className="text-sm text-gray-500 max-w-2xl">
+                  Master Japanese with our structured lesson plan, featuring 6
+                  sections and 100 lessons.
                 </p>
               </div>
-              <div className="mt-4 md:mt-0 flex-shrink-0">
+              <div className="mt-4 md:mt-0 flex-shrink-0 flex justify-center md:block">
                 <Button
-                  className="bg-green-600 hover:bg-green-700 text-white shadow-md w-full md:w-auto rounded-md h-9 px-3 text-sm md:h-11 md:px-8 md:text-base"
+                  className="bg-green-600 hover:bg-green-700 text-white shadow-md rounded-md h-9 px-8 text-sm md:h-11 md:px-8 md:text-base"
                   onClick={handleContinueLearning}
                 >
                   <PlayCircle className="w-5 h-5 mr-2" />
@@ -357,16 +359,16 @@ const Language = () => {
             </div>
             <div className="mt-6">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-sm font-medium text-gray-600">
+                <span className="text-xs sm:text-sm font-medium text-gray-600">
                   Course Progress
                 </span>
-                <span className="text-sm font-bold text-green-600">
+                <span className="text-xs sm:text-sm font-bold text-green-600">
                   {Math.round(progress)}% Complete
                 </span>
               </div>
               <Progress
                 value={progress}
-                className="w-full [&&>div]:bg-green-500"
+                className="w-full h-2 [&&>div]:bg-green-500"
               />
             </div>
           </div>
@@ -376,12 +378,14 @@ const Language = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-white rounded-2xl p-4 md:p-6 shadow-2xl border border-gray-100"
+          className="bg-white rounded-t-2xl sm:rounded-2xl p-4 md:p-6 shadow-2xl border-t sm:border border-gray-100"
         >
-          <h3 className="text-xl md:text-2xl font-bold mb-6 flex items-center text-gray-800">
-            <BookOpen className="w-6 md:w-7 h-6 md:h-7 mr-3 text-green-500" />
-            Course Content
-          </h3>
+          <div className="px-4">
+            <h3 className="text-lg md:text-2xl font-bold mb-6 flex items-center text-gray-800">
+              <BookOpen className="w-6 md:w-7 h-6 md:h-7 mr-3 text-green-500" />
+              Course Content
+            </h3>
+          </div>
           <Accordion
             type="single"
             collapsible
@@ -394,10 +398,10 @@ const Language = () => {
                 key={sectionIndex}
                 className="border-b-0 mb-3"
               >
-                <AccordionTrigger className="bg-gray-200 hover:bg-gray-300 rounded-lg px-4 md:px-6 py-3 md:py-4 text-left text-base md:text-lg font-semibold text-gray-700 no-underline hover:no-underline focus:no-underline focus:outline-none">
+                <AccordionTrigger className="bg-gray-200 hover:bg-gray-300 rounded-lg px-4 py-3 text-left text-sm md:text-base font-semibold text-gray-700 no-underline hover:no-underline focus:no-underline focus:outline-none">
                   {section.title}
                 </AccordionTrigger>
-                <AccordionContent className="pt-4 px-1 md:px-2">
+                <AccordionContent className="pt-4 px-4">
                   <div className="flex flex-col gap-2">
                     {section.lessons.map((lesson, lessonIndex) => (
                       <motion.div
@@ -406,7 +410,7 @@ const Language = () => {
                         className="rounded-md"
                       >
                         <div
-                          className="flex items-center justify-between p-3 md:p-4 cursor-pointer"
+                          className="flex items-center justify-between p-3 cursor-pointer"
                           onClick={() =>
                             handleLessonClick(lesson.url, lesson.title)
                           }
@@ -417,18 +421,18 @@ const Language = () => {
                             ) : (
                               <PlayCircle className="w-5 h-5 mr-3 text-gray-400 flex-shrink-0" />
                             )}
-                            <span className="font-medium text-gray-800 text-sm md:text-base pr-2">
+                            <span className="font-medium text-gray-800 text-xs sm:text-sm pr-2">
                               {lesson.title}
                             </span>
                           </div>
                           <div className="flex items-center flex-shrink-0">
-                            <span className="text-xs md:text-sm text-gray-500 mr-3 hidden sm:inline">
+                            <span className="text-xs text-gray-500 mr-3 hidden sm:inline">
                               {lesson.duration}
                             </span>
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-xs md:text-sm"
+                              className="text-xs p-1 sm:p-2 h-auto"
                             >
                               Start
                             </Button>

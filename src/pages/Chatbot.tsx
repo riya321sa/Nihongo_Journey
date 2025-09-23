@@ -450,8 +450,8 @@ const Chatbot = () => {
           setUserName("Friend"); // Set a generic name to proceed
           return (
             <span>
-              Okay, no problem. Please let me know how I can assist you. (Try
-              "learn", "travel", or "connect"!)
+              Okay, Please let me know how I can assist you. (Try "learn",
+              "travel", or "connect"!)
             </span>
           );
         }
@@ -3275,7 +3275,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(who created|creator|developer|made by|build|built by|this website|who made this|raj soni|rajsoni|soni|founder|owner|who built this|raj anand soni)/i,
+          /(who created|creator|developer|made by|build|built by|this website|who made this|raj soni|rajsoni|founder|owner|who built this|raj anand soni)/i,
         response: (
           <span>
             Nihongo Journey was created by Raj Soni 🇮🇳, he has created this
