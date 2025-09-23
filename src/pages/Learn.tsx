@@ -98,7 +98,7 @@ const LearnPage = () => {
               <div key={tab} className="relative">
                 <Button
                   onClick={() => setActiveTab(tab)}
-                  className={`relative z-10 px-2 py-1 text-[9px] sm:px-3 sm:py-1 sm:text-xs rounded-full transition-colors duration-300 border whitespace-nowrap
+                  className={`relative z-10 px-2 py-0 sm:px-3 sm:py-1 text-[9px] sm:text-xs rounded-full transition-colors duration-300 border whitespace-nowrap
                   ${
                     activeTab === tab
                       ? "bg-red-500 text-white border-transparent"
