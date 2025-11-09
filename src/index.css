@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
@@ -48,45 +47,6 @@ html {
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 355 92% 45%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -159,4 +119,74 @@ html {
 
 .dropdown-content::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.5);
+}
+
+/* Cherry Blossom Effect */
+.cherry-blossoms-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Allows interaction with elements beneath */
+  overflow: hidden; /* Ensures petals don't go outside the container */
+  z-index: -1;
+}
+
+.cherry-flower {
+  position: absolute;
+  width: 12px; /* Size of the whole flower */
+  height: 12px;
+  animation: fall linear infinite;
+  /* The flower itself doesn't need a background, its petals will have it */
+  box-shadow: 0 0 5px rgba(255, 179, 193, 0.7); /* Soft glow for the whole flower */
+  border-radius: 50%; /* Make the flower container round */
+}
+
+.cherry-petal-detail {
+  position: absolute;
+  width: 8px; /* Increased size */
+  height: 12px; /* Increased size and made it more elongated */
+  background-color: #ffb3c1; /* Light pink */
+  clip-path: polygon(50% 0%, 100% 35%, 100% 65%, 50% 100%, 0% 65%, 0% 35%); /* Petal shape with sharp corners */
+  transform-origin: 50% 100%; /* Rotate around the bottom center of the petal */
+  box-shadow: 0 0 2px rgba(255, 179, 193, 0.5);
+  top: 50%;
+  left: 50%;
+  margin-left: -4px; /* Half of new width to center */
+  margin-top: -6px; /* Half of new height to center */
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(var(--random-rotation) * 1px), 100vh, 0) rotate(calc(var(--random-rotation) * 1deg));
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .cherry-flower {
+    width: 6px; /* Even smaller size for mobile */
+    height: 6px;
+  }
+
+  .cherry-petal-detail {
+    width: 4px; /* Even smaller size for mobile */
+    height: 6px;
+    margin-left: -2px; /* Half of new width */
+    margin-top: -3px; /* Half of new height */
+  }
+}
+
+@media (max-width: 768px) {
+  .japan-map-responsive {
+    transform: translateX(-40%); /* Even further increased shift to the left */
+  }
 }

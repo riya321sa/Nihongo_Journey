@@ -2,55 +2,60 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 interface BackToTopButtonProps {
-  size?: 'small' | 'medium' | 'large';
+  size?: "small" | "medium" | "large";
+  alwaysVisible?: boolean;
 }
 
-const BackToTopButton = ({ size = 'medium' }: BackToTopButtonProps) => {
+const BackToTopButton = ({
+  size = "medium",
+  alwaysVisible = false,
+}: BackToTopButtonProps) => {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [showButton, setShowButton] = useState(false);
+  const [showButton, setShowButton] = useState(alwaysVisible);
 
   useEffect(() => {
+    if (alwaysVisible) return;
+
     const handleScroll = () => {
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
       const progress = (scrollTop / docHeight) * 100;
 
       setScrollProgress(progress);
-
-      // Show button when user scrolls past 10%
-      setShowButton(progress >= 2);
+      setShowButton(progress >= 1);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [alwaysVisible]);
 
   const buttonSizeClasses = {
-    small: 'w-10 h-10',
-    medium: 'w-16 h-16',
-    large: 'w-20 h-20',
+    small: "w-10 h-10",
+    medium: "w-16 h-16",
+    large: "w-20 h-20",
   };
 
   const iconSizeClasses = {
-    small: 'w-4 h-4',
-    medium: 'w-7 h-7',
-    large: 'w-8 h-8',
+    small: "w-4 h-4",
+    medium: "w-7 h-7",
+    large: "w-8 h-8",
   };
 
   const circleRadius = {
-    small: '18',
-    medium: '30',
-    large: '38',
+    small: "18",
+    medium: "30",
+    large: "38",
   };
 
   const circleCxCy = {
-    small: '20',
-    medium: '32',
-    large: '42',
+    small: "20",
+    medium: "32",
+    large: "40",
   };
 
   return (
-    showButton && (
+    (showButton || alwaysVisible) && (
       <motion.div
         className="fixed bottom-10 left-8 z-50"
         initial={{ opacity: 0, y: 20 }}
@@ -64,7 +69,13 @@ const BackToTopButton = ({ size = 'medium' }: BackToTopButtonProps) => {
           {/* Circular progress border */}
           <svg className="absolute inset-0 w-full h-full transform -rotate-90">
             <defs>
-              <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient
+                id="progressGradient"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#EC4899" /> {/* Pink-500 */}
                 <stop offset="100%" stopColor="#8B5CF6" /> {/* Purple-500 */}
               </linearGradient>
@@ -73,7 +84,7 @@ const BackToTopButton = ({ size = 'medium' }: BackToTopButtonProps) => {
               cx={circleCxCy[size]}
               cy={circleCxCy[size]}
               r={circleRadius[size]}
-              stroke="#4B5563"
+              stroke="#E5E7EB"
               strokeWidth="3"
               className="opacity-20"
               fill="none"
@@ -85,7 +96,12 @@ const BackToTopButton = ({ size = 'medium' }: BackToTopButtonProps) => {
               stroke="url(#progressGradient)"
               strokeWidth="3"
               strokeDasharray={2 * Math.PI * parseInt(circleRadius[size])}
-              strokeDashoffset={2 * Math.PI * parseInt(circleRadius[size]) * (1 - scrollProgress / 100)}
+              strokeDashoffset={
+                2 *
+                Math.PI *
+                parseInt(circleRadius[size]) *
+                (1 - scrollProgress / 100)
+              }
               strokeLinecap="round"
               fill="none"
               className="transition-all duration-200"

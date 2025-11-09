@@ -1,12 +1,25 @@
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowUpRight, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import SectionHeading from "../components/SectionHeading";
 import CardComponent from "../components/CardComponent";
 import BackToTopButton from "../components/BackToTopButton";
+import { Button } from "../components/ui/button";
 
 const PlacesPage = () => {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedLink, setSelectedLink] = useState<string | null>(null);
+  const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
+
+  const handleOpenLinkInModal = (url: string, title: string) => {
+    setSelectedLink(url);
+    setSelectedTitle(title);
+  };
+
+  const handleCloseLinkModal = () => {
+    setSelectedLink(null);
+    setSelectedTitle(null);
+  };
 
   const categories = [
     { id: "all", name: "All Places" },
@@ -24,7 +37,7 @@ const PlacesPage = () => {
       title: "OKINAWA (沖縄)",
       description:
         "Okinawa's climate is subtropical, with temperatures barely falling below 15 degrees in winter. The seas surrounding Okinawa's islands offer beautiful coral reefs and abundant marine wildlife.",
-      link: "https://www.japan-guide.com/e/e7101.html",
+      externalLink: "https://en.wikipedia.org/wiki/Okinawa_Prefecture",
       category: "nature",
     },
     {
@@ -34,7 +47,7 @@ const PlacesPage = () => {
       title: "KYOTO (京都)",
       description:
         "Kyoto (京都) served as Japan's capital and the emperor's residence from 794 until 1868. It is one of the country's ten largest cities with a population of 1.5 million people and a modern face.",
-      link: "https://www.japan-guide.com/e/e2158.html",
+      externalLink: "https://en.wikipedia.org/wiki/Kyoto",
       category: "cities",
     },
     {
@@ -43,7 +56,7 @@ const PlacesPage = () => {
       title: "BULLET TRAIN (新幹線)",
       description:
         "Shinkansen (新幹線) in Japanese means 'new trunk line' or 'new main line', but this word is used to describe both the railway lines the trains run on. The trains are also known as the bullet train.",
-      link: "https://www.japan-guide.com/e/e2018.html",
+      externalLink: "https://en.wikipedia.org/wiki/Shinkansen",
       category: "cultural",
     },
     {
@@ -53,7 +66,7 @@ const PlacesPage = () => {
       title: "FUSHIMI INARI SHRINE (伏見稲荷大社)",
       description:
         "Famous for its thousands of vermilion torii gates, Fushimi Inari is the most important shrine dedicated to Inari, the Shinto god of rice. The shrine sits at the base of Mount Inari, and the hike to the summit takes 2-3 hours.",
-      link: "https://www.japan-guide.com/e/e3915.html",
+      externalLink: "https://en.wikipedia.org/wiki/Fushimi_Inari-taisha",
       category: "historical",
     },
     {
@@ -63,7 +76,7 @@ const PlacesPage = () => {
       title: "MOUNT FUJI (富士山)",
       description:
         "Japan's highest mountain at 3,776 meters, the perfectly symmetrical volcanic cone of Mount Fuji is a national symbol and UNESCO World Heritage site. Climbing season runs from early July to mid-September.",
-      link: "https://www.japan-guide.com/e/e2172.html",
+      externalLink: "https://en.wikipedia.org/wiki/Mount_Fuji",
       category: "nature",
     },
     {
@@ -73,7 +86,7 @@ const PlacesPage = () => {
       title: "TOKYO SKYTREE (東京スカイツリー)",
       description:
         "Tokyo Skytree is a broadcasting and observation tower in Sumida, Tokyo. At 634 meters, it is the tallest structure in Japan and the second tallest in the world at the time of its completion in 2012.",
-      link: "https://www.japan-guide.com/e/e3064.html",
+      externalLink: "https://en.wikipedia.org/wiki/Tokyo_Skytree",
       category: "cities",
     },
     {
@@ -83,7 +96,7 @@ const PlacesPage = () => {
       title: "ARASHIYAMA BAMBOO GROVE (嵐山)",
       description:
         "Located in western Kyoto, the Arashiyama Bamboo Grove is one of Japan's most photographed sights. The path through the towering bamboo is magical, especially early in the morning or on a rainy day.",
-      link: "https://www.japan-guide.com/e/e3912.html",
+      externalLink: "https://en.wikipedia.org/wiki/Arashiyama",
       category: "nature",
     },
     {
@@ -93,7 +106,7 @@ const PlacesPage = () => {
       title: "NARA PARK (奈良公園)",
       description:
         "Home to hundreds of freely roaming deer, Nara Park is a large public park and one of the main attractions of Nara. The deer are considered sacred messengers of the gods in Shinto.",
-      link: "https://www.japan-guide.com/e/e4103.html",
+      externalLink: "https://en.wikipedia.org/wiki/Nara_Park",
       category: "nature",
     },
     {
@@ -102,7 +115,7 @@ const PlacesPage = () => {
       title: "HIMEJI CASTLE (姫路城)",
       description:
         "Widely considered Japan's most beautiful castle, Himeji Castle is a UNESCO World Heritage site and a national treasure. Its white exterior earned it the nickname 'White Heron Castle'.",
-      link: "https://www.japan-guide.com/e/e3501.html",
+      externalLink: "https://en.wikipedia.org/wiki/Himeji_Castle",
       category: "historical",
     },
     {
@@ -112,7 +125,7 @@ const PlacesPage = () => {
       title: "TOKYO IMPERIAL PALACE (皇居)",
       description:
         "The primary residence of the Emperor of Japan, the Tokyo Imperial Palace is a large park-like area located in the Chiyoda ward of Tokyo. The public East Gardens and Outer Gardens offer beautiful landscapes year-round.",
-      link: "https://www.japan-guide.com/e/e3017.html",
+      externalLink: "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace",
       category: "historical",
     },
     {
@@ -122,7 +135,7 @@ const PlacesPage = () => {
       title: "DOTONBORI (道頓堀)",
       description:
         "Osaka's most famous entertainment district, Dotonbori is known for its bright neon lights, extravagant signage, and food culture. Don't miss the iconic Glico Running Man sign and the giant mechanical crab.",
-      link: "https://www.japan-guide.com/e/e4001.html",
+      externalLink: "https://en.wikipedia.org/wiki/D%C5%8Dtonbori",
       category: "cities",
     },
     {
@@ -132,7 +145,7 @@ const PlacesPage = () => {
       title: "TEAMLAB BORDERLESS (チームラボ ボーダレス)",
       description:
         "A digital art museum created by the art collective teamLab, featuring immersive interactive installations that move out of rooms and communicate with other artworks, creating a borderless world of art.",
-      link: "https://borderless.teamlab.art/",
+      externalLink: "https://en.wikipedia.org/wiki/TeamLab_(art_collective)",
       category: "cultural",
     },
   ];
@@ -222,7 +235,10 @@ const PlacesPage = () => {
                   image={place.image}
                   title={place.title}
                   description={place.description}
-                  externalLink={place.link}
+                  externalLink={place.externalLink}
+                  onCardClick={(url, title) =>
+                    handleOpenLinkInModal(url, title)
+                  }
                 />
               </motion.div>
             ))}
@@ -242,14 +258,17 @@ const PlacesPage = () => {
             advice.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="https://www.japan-guide.com/e/e623a.html"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() =>
+                handleOpenLinkInModal(
+                  "https://en.wikivoyage.org/wiki/Japan",
+                  "Japan Travel Guide"
+                )
+              }
               className="glass-button inline-flex items-center"
             >
               Japan Travel Guide <ArrowUpRight className="ml-2 h-4 w-4" />
-            </a>
+            </button>
             <a
               href="https://chat.whatsapp.com/JZu3yXhmwqMCoFxc9XZvKM"
               target="_blank"
@@ -444,6 +463,48 @@ const PlacesPage = () => {
           </div>
         </div>
       </section>
+      <AnimatePresence>
+        {selectedLink && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999] p-4"
+            onClick={handleCloseLinkModal}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-4xl max-h-[95vh] flex flex-col relative overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-between items-center px-4 py-2 border-b bg-gray-50">
+                <h3 className="font-bold text-lg text-gray-800">
+                  Content Viewer {selectedTitle ? `- ${selectedTitle}` : ""}
+                </h3>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleCloseLinkModal}
+                  className="rounded-full hover:bg-gray-200"
+                >
+                  <X className="w-6 h-6" />
+                </Button>
+              </div>
+              <div className="flex-1 w-full h-full bg-gray-100">
+                <iframe
+                  src={selectedLink}
+                  className="w-full h-full border-0"
+                  title="Content Viewer"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation"
+                ></iframe>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <BackToTopButton size="small" />
     </div>
   );

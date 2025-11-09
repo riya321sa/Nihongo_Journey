@@ -18,7 +18,7 @@ export const youtubers = [
       fullDescription: `
         Pawan Lohomord, better known online as Rom Rom Ji, is an Indian vlogging YouTuber who currently resides in Japan. He uploads videos about his daily life and camping trips, offering a unique perspective on Japanese culture through an Indian lens.
         Originally from Faridabad, Haryana, India, Pawan moved to Japan in 2014 after studying Japanese and enrolling at the Shinjuku Japanese Language Institute in Tokyo. He later studied filmmaking and music at Osaka University of Arts, working part-time jobs before becoming a self-taught software developer at a renowned IT firm in 2023.
-        His YouTube channel, launched on February 22, 2017, features vlogs about daily life, camping trips, and cultural comparisons between India and Japan. The channel hit 6,13,000 subscribers on April 26, 2025. "Rom Rom Ji" is a satirical take on the Hindu greeting "Rām Rām Jī."
+        His YouTube channel, launched on February 22, 2017, features vlogs about daily life, camping trips, and cultural comparisons between India and Japan. The channel hit 6,20,000+ subscribers on October, 2025. "Rom Rom Ji" is a satirical take on the Hindu greeting "Rām Rām Jī."
         Pawan is also the founder of RRJ Academy, an online institution offering language training (e.g., Japanese, German) and courses in vlogging, music, manga, anime, film, and fitness, driven by his vision to create a global multicultural community.
       `,
       link: "https://youtube.com/@romromji?si=x_INm8uQpsxsFyzl",
@@ -41,9 +41,9 @@ export const youtubers = [
       slug: "ajay-pandey",
       images: ["/ajay_pandey_5.jpg", "/ajay_pandey_2.jpg", "/ajay_pandey_3.jpg", "/ajay_pandey_4.jpg"],
       shortDescription:
-        "Ajay Pandey is an Indian digital sculptor, character artist, and motorbike travel vlogger based in Osaka, Japan. He shares his passion for digital artistry and adventurous motorcycle rides across Japan with over 340,000 YouTube subscribers.",
+        "Ajay Pandey is an Indian digital sculptor, character artist, and motorbike travel vlogger based in Osaka, Japan. He shares his passion for digital artistry and adventurous motorcycle rides across Japan with over 360,000+ YouTube subscribers.",
       fullDescription: `
-        Ajay Pandey, based in Osaka, Japan, is a celebrated YouTube star, digital sculptor, character artist for video games, and motorbike travel influencer. His passion for digital art and motorcycles has earned him a loyal audience of over 340,000 subscribers on YouTube.
+        Ajay Pandey, based in Osaka, Japan, is a celebrated YouTube star, digital sculptor, character artist for video games, and motorbike travel influencer. His passion for digital art and motorcycles has earned him a loyal audience of over 360,000+ subscribers on YouTube.
         Ajay began his YouTube journey in March 2011, showcasing his freelance sculpting work and thrilling motorbike adventures across Japan. His popular videos feature his Royal Enfield rides, offering viewers a unique perspective on Japan’s stunning landscapes and dynamic road culture.
         Known for his creative skills and adventurous spirit, Ajay merges the worlds of digital artistry and real-world exploration. His engaging storytelling and authentic content have inspired countless aspiring artists and travel enthusiasts worldwide.
         In November 2023, Ajay married Tina Pandey, sharing this new chapter of life with his vibrant online community. He frequently collaborates with fellow motorbike travel influencers such as Gaurav Sharma.
@@ -62,6 +62,7 @@ export const youtubers = [
     {
       id: 3,
       name: "Taba Yam Ana",
+      slug: "taba-yam-ana",
       images: ["/Ana_1.jpg", "/Ana_2.jpg", "/Ana_3.jpg", "/Ana_4.jpg"],
       shortDescription: "Ana is a law graduate turned passionate travel vlogger from Arunachal Pradesh, India. She shares her vibrant journeys across Asia and beyond, inspiring viewers with curated itineraries, cultural experiences, and authentic storytelling. Her mission is to help travelers explore the world not just as tourists, but as true adventurers connecting with diverse cultures.",
       fullDescription: `
@@ -86,6 +87,7 @@ export const youtubers = [
     {
       id: 4,
       name: "Ankit Purohit",
+      slug: "ankit-purohit",
       images: ["/Ankit_1.jpg", "/Ankit_2.jpg", "/Ankit_3.jpg", "/Ankit_4.jpg"],
       shortDescription: "Ankit Purohit is an Indian YouTuber and fitness enthusiast based in Tokyo, Japan. He creates engaging content that blends travel, fitness, and entertainment, offering viewers a unique perspective on life in Japan and beyond.",
       fullDescription: `
@@ -114,6 +116,7 @@ export const youtubers = [
     {
       id: 5,
       name: "Mayo Hitomi",
+      slug: "mayo-hitomi",
       images: ["/Mayo_1.jpg", "/Mayo_2.jpg", "/Mayo_3.jpg", "/Mayo_4.jpg"],
       shortDescription: "Mayo Hitomi, famously known as Mayo Japan, is a Japanese YouTuber and language educator who promotes Indian culture with her fluent Hindi. She creates engaging content, from language tutorials to cultural vlogs, connecting Japanese and Indian audiences. With millions of followers, Mayo continues to bridge two vibrant cultures through her creativity and passion.",
       fullDescription: `
@@ -139,6 +142,32 @@ export const youtubers = [
       videoUrls: [
         "https://www.youtube.com/embed/25UqAr7emcs",
         "https://www.youtube.com/embed/tiqME-bt6FA",
+      ],
+    },
+    {
+      id: 8,
+      name: "Chai Sakura Tales",
+      slug: "chai-sakura-tales",
+      images: [
+        "/Chai_Sakura_Tales.jpg",
+        "/Chai_Sakura_Tales_2.jpg",
+        "/Chai_Sakura_Tales_3.jpg",
+        "/Chai_Sakura_Tales_4.jpg",
+    
+      ],
+      shortDescription: "Nana (Japanese) & Saurabh (Indian) are an international couple and engineering students in Japan. Their channel, Chai Sakura Tales, documents their life, mixing Indian and Japanese culture through vlogs on travel, food, and daily adventures.",
+      fullDescription: `Nana and Saurabh are an Indian-Japanese couple who met in 2021 on a language-exchange app. They are both engineering students in Japan, but specific details about their university or prior education are not publicly available.
+
+Chai Sakura Tales was launched in January 2024. The channel, run by Nana and Saurabh, gained over 22,100 subscribers with 16+ videos in its first year. Their content focuses on their life as an international couple in Japan. Details about their content strategy or monetization are not public.
+
+The channel features daily life vlogs that showcase their experiences as an international couple and university students in Japan. Their content includes travel vlogs (to India and within Japan), food and culture exchanges, and personal stories about their relationship. The style is slice-of-life and focuses on cross-cultural experiences.`,
+      link: "https://www.youtube.com/@ChaiSakuraTales",
+      socialMedia: {
+        instagram: "https://www.instagram.com/chai.sakura.tales/",
+      },
+      videoUrls: [
+        "https://www.youtube.com/embed/YaJnsFsQbnY",
+        "https://www.youtube.com/embed/isx3BXg-Xv4",
       ],
     },
     {
@@ -179,7 +208,7 @@ export const youtubers = [
     {
         id: 7,
         name: "Namaste Kohei",
-        slug: "namastekohei",
+        slug: "namaste-kohei",
         images: ["/Kohei_1.jpg", "/Kohei_2.jpg", "/Kohei_3.jpg", "/Kohei_4.jpg"], // Placeholder images
         shortDescription: "🎻 Namaste Kohei is a Japanese violinist and content creator based in Mumbai, India. 🇮🇳 Known for his Bollywood violin covers and cultural reactions, he bridges Indian and Japanese cultures. 🌏 Follow his journey through music and cultural exploration!🎶.",
         fullDescription: `

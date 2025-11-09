@@ -1,6 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useMotionValue,
+} from "framer-motion";
 import { ArrowRight, X } from "lucide-react";
 import ImageSlider from "../components/ImageSlider";
 import SectionHeading from "../components/SectionHeading";
@@ -8,20 +14,16 @@ import CardComponent from "../components/CardComponent";
 import ScrollDownIndicator from "../components/ScrollDownIndicator";
 import BackToTopButton from "../components/BackToTopButton";
 import { Button } from "../components/ui/button";
+import { foods } from "../Data/foodsData";
 
 const HomePage = () => {
-  const [mounted, setMounted] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [selectedLink, setSelectedLink] = useState<string | null>(null);
   const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
 
   const handleOpenLinkInModal = (url: string, title: string) => {
-    if (url.includes("drive.google.com")) {
-      setSelectedLink(url);
-      setSelectedTitle(title);
-    } else {
-      window.open(url, "_blank");
-    }
+    setSelectedLink(url);
+    setSelectedTitle(title);
   };
 
   const handleCloseLinkModal = () => {
@@ -29,63 +31,108 @@ const HomePage = () => {
     setSelectedTitle(null);
   };
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // Images for the slider in Hero Section with enhanced brightness and saturation
-  const heroImages = [
-    {
-      src: "Mount_Fuji.jpg",
-      alt: "Mount Fuji and Chureito Pagoda",
-      title: "Mount Fuji & Chureito Pagoda",
-    },
-    {
-      src: "Arashiyama_bamboo_forest.jpg",
-      alt: "Arashiyama Bamboo Grove, Kyoto",
-      title: "Arashiyama Bamboo Grove",
-      style: { filter: "brightness(1.3) saturate(1.4)" },
-    },
-    {
-      src: "Seigantoji_Pagoda.jpg",
-      alt: "Seigantoji Pagoda, Japan",
-      title: "Seigantoji Pagoda",
-    },
-    {
-      src: "Motonosumi_Inari_Shrine.jpg",
-      alt: "Motonosumi Inari Shrine, Japan",
-      title: "Motonosumi Inari Shrine",
-    },
-    {
-      src: "Asakusa.jpeg",
-      alt: "Asakusa, Tokyo",
-      title: "Asakusa Temple, Tokyo",
-    },
-    {
-      src: "Fukuoka_Castle.jpeg",
-      alt: "Fukuoka Castle, Japan",
-      title: "Fukuoka Castle Ruins",
-      style: { filter: "brightness(1.1) saturate(1.2)" },
-    },
-    {
-      src: "meguro_river.jpg",
-      alt: "Meguro River, Tokyo",
-      title: "Meguro River",
-      style: { filter: "brightness(1.1) saturate(1.2)" },
-    },
-    {
-      src: "Osaka_castle.jpg",
-      alt: "Shibuya Crossing, Tokyo",
-      title: "Shibuya Crossing",
-      style: { filter: "brightness(1.1) saturate(1.2)" },
-    },
-  ];
+  const heroImages = useMemo(
+    () => [
+      {
+        src: "Hanami_Fest.jpg",
+        alt: "Hanami Festival, Japan",
+        title: "Hanami Festival",
+      },
+      {
+        src: "meguro_river.jpg",
+        alt: "Meguro River, Tokyo",
+        title: "Meguro River",
+        style: { filter: "brightness(1.1) saturate(1.2)" },
+      },
+      {
+        src: "asian-woman-wearing-japanese-traditional-kimono-cherry-blossom-spring-kyoto-temple-japan.jpg",
+        alt: "Traditional Kimono & Cherry Blossoms",
+        title: "Traditional Kimono & Cherry Blossoms",
+      },
+      {
+        src: "Asakusa.jpeg",
+        alt: "Asakusa, Tokyo",
+        title: "Asakusa Temple, Tokyo",
+      },
+      {
+        src: "Fukuoka_Castle.jpeg",
+        alt: "Fukuoka Castle, Japan",
+        title: "Fukuoka Castle Ruins",
+        style: { filter: "brightness(1.1) saturate(1.2)" },
+      },
+      {
+        src: "red-pagoda-cherry-blossoms-spring-japan.jpg",
+        alt: "Red Pagoda in Asakusa",
+        title: "Red Pagoda, Asakusa",
+      },
+      {
+        src: "cherry-blossoms-castle-himeji.jpg",
+        alt: "Himeji Castle with Cherry Blossoms",
+        title: "Himeji Castle & Cherry Blossoms",
+      },
+      {
+        src: "Mount_Fuji.jpg",
+        alt: "Mount Fuji and Chureito Pagoda",
+        title: "Mount Fuji & Chureito Pagoda",
+      },
+      {
+        src: "Arashiyama_bamboo_forest.jpg",
+        alt: "Arashiyama Bamboo Grove, Kyoto",
+        title: "Arashiyama Bamboo Grove",
+        style: { filter: "brightness(1.3) saturate(1.4)" },
+      },
+      {
+        src: "Seigantoji_Pagoda.jpg",
+        alt: "Seigantoji Pagoda, Japan",
+        title: "Seigantoji Pagoda",
+      },
+      {
+        src: "Motonosumi_Inari_Shrine.jpg",
+        alt: "Motonosumi Inari Shrine, Japan",
+        title: "Motonosumi Inari Shrine",
+      },
+      {
+        src: "Shubuya_Crossing.jpg",
+        alt: "Osaka Castle, Japan",
+        title: "Shubuya Crossing",
+        style: { filter: "brightness(1.1) saturate(1.2)" },
+      },
+    ],
+    []
+  );
+
+
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
-    }, 3000);
-    return () => clearInterval(interval);
+    if (heroImages.length > 0) {
+      const links: HTMLLinkElement[] = [];
+      heroImages.slice(0, 2).forEach((image) => {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "image";
+        link.href = image.src;
+        document.head.appendChild(link);
+        links.push(link);
+      });
+
+      return () => {
+        links.forEach((link) => document.head.removeChild(link));
+      };
+    }
+  }, [heroImages]);
+
+
+
+  useEffect(() => {
+    if (heroImages.length > 0) {
+      const interval = setInterval(() => {
+        setCurrentImageIndex(
+          (prevIndex) => (prevIndex + 1) % heroImages.length
+        );
+      }, 5000);
+      return () => clearInterval(interval);
+    }
   }, [heroImages.length]);
 
   // Images for the Discover Breathtaking Japan Slider
@@ -132,8 +179,6 @@ const HomePage = () => {
     },
   ];
 
-  if (!mounted) return null;
-
   return (
     <div className="min-h-screen overflow-x-hidden">
       {/* Hero Section - Shorter height */}
@@ -144,6 +189,7 @@ const HomePage = () => {
               key={index}
               src={image.src}
               alt={image.alt}
+              loading={index < 2 ? "eager" : "lazy"}
               className="absolute inset-0 w-full h-full object-cover"
               style={image.style}
               animate={{ opacity: index === currentImageIndex ? 1 : 0 }}
@@ -151,17 +197,19 @@ const HomePage = () => {
             />
           ))}
           <div className="absolute inset-0 bg-black/0"></div>
-          <motion.div
-            key={heroImages[currentImageIndex].title}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: "circOut" }}
-            className="absolute bottom-4 left-4 rounded-full bg-white/10 backdrop-blur-lg px-2 py-1 shadow-lg"
-          >
-            <p className="text-white font-medium text-[11px] sm:text-xs tracking-wide">
-              {heroImages[currentImageIndex].title}
-            </p>
-          </motion.div>
+          {heroImages.length > 0 && (
+            <motion.div
+              key={heroImages[currentImageIndex].title}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, ease: "circOut" }}
+              className="absolute bottom-4 left-4 rounded-full bg-white/10 backdrop-blur-lg px-2 py-1 shadow-lg"
+            >
+              <p className="text-white font-medium text-[11px] sm:text-xs tracking-wide">
+                {heroImages[currentImageIndex].title}
+              </p>
+            </motion.div>
+          )}
         </div>
 
         <div className="max-w-2xl mx-auto w-full">
@@ -277,9 +325,7 @@ const HomePage = () => {
                 title="JLPT - N3"
                 description="Intermediate level to understand everyday Japanese."
                 externalLink="https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/preview"
-                onCardClick={(url, title) =>
-                  handleOpenLinkInModal(url, title)
-                }
+                onCardClick={(url, title) => handleOpenLinkInModal(url, title)}
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -293,10 +339,8 @@ const HomePage = () => {
                 image="https://i.ytimg.com/vi/uHdJn_ENpIo/hq720.jpg"
                 title="JLPT - N4"
                 description="Requires reading 300 kanji and 1,500 vocabulary words."
-                externalLink="https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/preview"
-                onCardClick={(url, title) =>
-                  handleOpenLinkInModal(url, title)
-                }
+                externalLink="https://drive.google.com/file/d/1rRQd9ZTfn8fmRYY0zPZVsySvegdG9b2l/preview"
+                onCardClick={(url, title) => handleOpenLinkInModal(url, title)}
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -310,10 +354,8 @@ const HomePage = () => {
                 image="https://www.attainj.co.jp/attain-online-japanese/material/images/jlpt-N5-en-1.jpg"
                 title="JLPT - N5"
                 description="Basic level with hiragana, katakana, and simple kanji."
-                externalLink="https://drive.google.com/file/d/1V5VB6F2aSNmrpXw2_9P-9xnoFyLswH-e/preview"
-                onCardClick={(url, title) =>
-                  handleOpenLinkInModal(url, title)
-                }
+                externalLink="https://drive.google.com/file/d/1nuJfKRP3dvMW4v4enLyJHQLXcrJzXzIU/preview"
+                onCardClick={(url, title) => handleOpenLinkInModal(url, title)}
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -347,10 +389,8 @@ const HomePage = () => {
                 image="https://ohh.okinawa/wpdir/wp-content/uploads/2019/07/2c3f1dcc6ff94338cc8d4cb470b96d97.gif"
                 title="OKINAWA (沖縄)"
                 description="Subtropical climate with stunning coral reefs."
-                externalLink="https://www.japan-guide.com/e/e7101.html"
-                onCardClick={(url, title) =>
-                  handleOpenLinkInModal(url, title)
-                }
+                externalLink="https://en.wikipedia.org/wiki/Okinawa_Prefecture"
+                onCardClick={(url, title) => handleOpenLinkInModal(url, title)}
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -364,10 +404,8 @@ const HomePage = () => {
                 image="https://66.media.tumblr.com/4f7be749b7cd3ca69becbecb39a5124b/tumblr_py403w6jU71tjxoi0o2_500.gifv"
                 title="KYOTO (京都)"
                 description="Japan's historic capital with a modern face."
-                externalLink="https://www.japan-guide.com/e/e2158.html"
-                onCardClick={(url, title) =>
-                  handleOpenLinkInModal(url, title)
-                }
+                externalLink="https://en.wikipedia.org/wiki/Kyoto"
+                onCardClick={(url, title) => handleOpenLinkInModal(url, title)}
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -381,10 +419,8 @@ const HomePage = () => {
                 image="Bullet_Train.jpg"
                 title="BULLET TRAIN (新幹線)"
                 description="High-speed rail known as the bullet train."
-                externalLink="https://www.japan-guide.com/e/e2018.html"
-                onCardClick={(url, title) =>
-                  handleOpenLinkInModal(url, title)
-                }
+                externalLink="https://en.wikipedia.org/wiki/Shinkansen"
+                onCardClick={(url, title) => handleOpenLinkInModal(url, title)}
                 className="shadow-lg hover:shadow-xl"
               />
             </motion.div>
@@ -399,6 +435,54 @@ const HomePage = () => {
                hover:scale-105 hover:border-white/40"
             >
               Discover More Places
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Cuisine Section Preview */}
+      <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <SectionHeading
+            title="Taste of Japan"
+            subtitle="From street food to fine dining, discover the flavors of Japan."
+            center
+            className="mb-12"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {foods.slice(0, 3).map((food, index) => (
+              <motion.div
+                key={food.id}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.7,
+                  ease: "easeOut",
+                  delay: index * 0.2,
+                }}
+              >
+                <Link
+                  to={`/cuisine`} /* Changed from `/cuisine/${food.id}` to `/cuisine` */
+                >
+                  <CardComponent
+                    image={food.images[0]}
+                    title={food.name}
+                    description={food.shortDescription}
+                    className="shadow-lg hover:shadow-xl h-80"
+                  />
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Link
+              to="/cuisine"
+              className="glass-button group inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full font-medium text-black relative overflow-hidden text-sm mt-2 sm:mt-0"
+            >
+              <span className="z-10">View All Cuisine</span>
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 z-10" />
+              <div className="absolute inset-0 bg-white/20 backdrop-blur-sm rounded-full z-0" />
             </Link>
           </div>
         </div>
@@ -527,13 +611,12 @@ const HomePage = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-5xl max-h-[95vh] flex flex-col relative overflow-hidden"
+              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-4xl max-h-[95vh] flex flex-col relative overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex justify-between items-center p-4 border-b bg-gray-50">
+              <div className="flex justify-between items-center px-4 py-2 border-b bg-gray-50">
                 <h3 className="font-bold text-lg text-gray-800">
-                  Content Viewer{" "}
-                  {selectedTitle ? `- ${selectedTitle}` : ""}
+                  Content Viewer {selectedTitle ? `- ${selectedTitle}` : ""}
                 </h3>
                 <Button
                   variant="ghost"
@@ -549,7 +632,7 @@ const HomePage = () => {
                   src={selectedLink}
                   className="w-full h-full border-0"
                   title="Content Viewer"
-                  sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation"
+                  sandbox="allow-scripts allow-same-origin allow-top-navigation"
                 ></iframe>
               </div>
             </motion.div>

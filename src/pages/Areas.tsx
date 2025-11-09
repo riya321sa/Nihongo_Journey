@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SectionHeading from "../components/SectionHeading";
 import BackToTopButton from "../components/BackToTopButton";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
+import { Button } from "../components/ui/button";
+import InteractiveJapanMap from "../components/InteractiveJapanMap"; // Import the new component
 
 interface RegionInfo {
   id: string;
@@ -13,6 +17,29 @@ interface RegionInfo {
 
 const AreasPage = () => {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  const [selectedLink, setSelectedLink] = useState<string | null>(null);
+  const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
+
+  const handleOpenLinkInModal = (url: string, title: string) => {
+    setSelectedLink(url);
+    setSelectedTitle(title);
+  };
+
+  const handleCloseLinkModal = () => {
+    setSelectedLink(null);
+    setSelectedTitle(null);
+  };
+
+  const handleMapSelect = (prefectureName: string) => {
+    const selectedRegionObject = regions.find(
+      (region) => region.name.toLowerCase() === prefectureName.toLowerCase()
+    );
+    if (selectedRegionObject) {
+      setSelectedRegion(selectedRegionObject.id);
+    } else {
+      setSelectedRegion(null); // Clear selection if not found
+    }
+  };
 
   const regions: RegionInfo[] = [
     {
@@ -28,8 +55,7 @@ const AreasPage = () => {
         "Niseko - Premier ski resort area",
         "Shiretoko Peninsula - UNESCO World Heritage site known for diverse wildlife",
       ],
-      image:
-        "https://images.unsplash.com/photo-1578321926907-715ae0383858?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      image: "Hokkaido.jpg",
     },
     {
       id: "tohoku",
@@ -44,8 +70,7 @@ const AreasPage = () => {
         "Yamadera - Mountain temple with stunning views",
         "Kakunodate - Well-preserved samurai district",
       ],
-      image:
-        "https://images.unsplash.com/photo-1542051841857-5f90071e7989?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      image: "Tohoku.jpg",
     },
     {
       id: "kanto",
@@ -60,8 +85,7 @@ const AreasPage = () => {
         "Nikko - UNESCO World Heritage site with elaborate shrines",
         "Mount Fuji - Japan's highest mountain (shared with Chubu region)",
       ],
-      image:
-        "https://images.unsplash.com/photo-1551641506-ee5bf4cb45f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80",
+      image: "Kanto.jpg",
     },
     {
       id: "chubu",
@@ -76,8 +100,7 @@ const AreasPage = () => {
         "Japanese Alps - Popular for hiking and skiing",
         "Matsumoto - Home to one of Japan's oldest original castles",
       ],
-      image:
-        "https://images.unsplash.com/photo-1528360983277-13d401cdc186?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      image: "Chubu.jpg",
     },
     {
       id: "kinki",
@@ -92,8 +115,7 @@ const AreasPage = () => {
         "Kobe - Cosmopolitan port city famous for its beef",
         "Mount Koya - Sacred Buddhist mountain with temple lodgings",
       ],
-      image:
-        "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      image: "Kansai.jpg",
     },
     {
       id: "chugoku",
@@ -108,8 +130,7 @@ const AreasPage = () => {
         "Tottori - Famous for its sand dunes",
         "Izumo - Site of one of Japan's most important shrines",
       ],
-      image:
-        "https://images.unsplash.com/photo-1575862922759-fe4d53901e63?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80",
+      image: "Chugoku.jpg",
     },
     {
       id: "shikoku",
@@ -124,8 +145,7 @@ const AreasPage = () => {
         "Naruto - Known for its whirlpools",
         "The 88 Temple Pilgrimage - Famous Buddhist pilgrimage route",
       ],
-      image:
-        "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      image: "Shikoku.jpeg",
     },
     {
       id: "kyushu",
@@ -140,9 +160,58 @@ const AreasPage = () => {
         "Beppu and Yufuin - Famous hot spring towns",
         "Okinawa - Tropical beaches, unique culture, and American influence",
       ],
-      image:
-        "https://images.unsplash.com/photo-1578637387939-43c525550085?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      image: "Okinawa.jpg",
     },
+  ];
+
+  const prefectures = [
+    { name: "Hokkaido", image: "/Hokkaido.jpg" },
+    { name: "Aomori", image: "/placeholder.svg" },
+    { name: "Iwate", image: "/placeholder.svg" },
+    { name: "Miyagi", image: "/placeholder.svg" },
+    { name: "Akita", image: "/placeholder.svg" },
+    { name: "Yamagata", image: "/placeholder.svg" },
+    { name: "Fukushima", image: "/placeholder.svg" },
+    { name: "Ibaraki", image: "/placeholder.svg" },
+    { name: "Tochigi", image: "/placeholder.svg" },
+    { name: "Gunma", image: "/placeholder.svg" },
+    { name: "Saitama", image: "/placeholder.svg" },
+    { name: "Chiba", image: "/placeholder.svg" },
+    { name: "Tokyo", image: "/placeholder.svg" },
+    { name: "Kanagawa", image: "/placeholder.svg" },
+    { name: "Niigata", image: "/placeholder.svg" },
+    { name: "Toyama", image: "/placeholder.svg" },
+    { name: "Ishikawa", image: "/placeholder.svg" },
+    { name: "Fukui", image: "/placeholder.svg" },
+    { name: "Yamanashi", image: "/placeholder.svg" },
+    { name: "Nagano", image: "/placeholder.svg" },
+    { name: "Gifu", image: "/placeholder.svg" },
+    { name: "Shizuoka", image: "/placeholder.svg" },
+    { name: "Aichi", image: "/placeholder.svg" },
+    { name: "Mie", image: "/placeholder.svg" },
+    { name: "Shiga", image: "/placeholder.svg" },
+    { name: "Kyoto", image: "/placeholder.svg" },
+    { name: "Osaka", image: "/placeholder.svg" },
+    { name: "Hyogo", image: "/placeholder.svg" },
+    { name: "Nara", image: "/placeholder.svg" },
+    { name: "Wakayama", image: "/placeholder.svg" },
+    { name: "Tottori", image: "/placeholder.svg" },
+    { name: "Shimane", image: "/placeholder.svg" },
+    { name: "Okayama", image: "/placeholder.svg" },
+    { name: "Hiroshima", image: "/placeholder.svg" },
+    { name: "Yamaguchi", image: "/placeholder.svg" },
+    { name: "Tokushima", image: "/placeholder.svg" },
+    { name: "Kagawa", image: "/placeholder.svg" },
+    { name: "Ehime", image: "/placeholder.svg" },
+    { name: "Kochi", image: "/placeholder.svg" },
+    { name: "Fukuoka", image: "/placeholder.svg" },
+    { name: "Saga", image: "/placeholder.svg" },
+    { name: "Nagasaki", image: "/placeholder.svg" },
+    { name: "Kumamoto", image: "/placeholder.svg" },
+    { name: "Oita", image: "/placeholder.svg" },
+    { name: "Miyazaki", image: "/placeholder.svg" },
+    { name: "Kagoshima", image: "/placeholder.svg" },
+    { name: "Okinawa", image: "/placeholder.svg" },
   ];
 
   return (
@@ -151,17 +220,16 @@ const AreasPage = () => {
       <section className="relative py-20 sm:py-24 md:py-32 px-4 flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <img
-            src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+            src="Tohoku.jpg"
             alt="Japan Regions Map"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
         </div>
-        <div className="max-w-4xl mx-auto text-center text-white">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 animate-fade-in drop-shadow-lg">
+        <div className="max-w-4xl mx-auto text-center text-white bg-black/40 backdrop-blur-md rounded-lg border border-white/20 shadow-lg p-3">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3 animate-fade-in drop-shadow-lg">
             Regions of Japan
           </h1>
-          <p className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto animate-fade-in-up drop-shadow-md">
+          <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto animate-fade-in-up drop-shadow-md">
             Explore the diverse geographical areas that make up the Land of the
             Rising Sun.
           </p>
@@ -176,7 +244,7 @@ const AreasPage = () => {
             subtitle="Japan is officially divided into eight distinct regions, each with its own culture, cuisine, and attractions."
           />
           <div className="prose prose-sm sm:prose-lg max-w-none mb-8">
-            <p>
+            <p className="text-justify">
               From the snow-covered mountains of Hokkaido in the north to the
               tropical beaches of Okinawa in the south, Japan’s regions offer
               incredible diversity in landscapes, climates, and cultural
@@ -184,11 +252,10 @@ const AreasPage = () => {
               while maintaining connections to the broader Japanese culture.
             </p>
           </div>
-          <div className="rounded-xl overflow-hidden shadow-lg">
-            <img
-              src="https://s3-ap-northeast-1.amazonaws.com/bhive-jp/media/yabai/article/2098/2098_1_map_prefectures.jpg"
-              alt="Japan Map with Prefectures"
-              className="w-full h-auto"
+          <div className="rounded-xl overflow-hidden shadow-lg sm:ml-[-50px]">
+            <InteractiveJapanMap
+              onPrefectureClick={handleMapSelect}
+              prefectures={prefectures}
             />
           </div>
         </div>
@@ -244,11 +311,10 @@ const AreasPage = () => {
                           }
                           className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                        <div className="absolute bottom-0 left-0 p-4 sm:p-6 text-white">
-                          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
+                        <div className="absolute bottom-0 left-0 p-2 text-white bg-black/40 backdrop-blur-md rounded-lg border border-white/20 shadow-lg">
+                          <h2 className="text-lg sm:text-xl md:text-2xl font-bold">
                             {regions.find((r) => r.id === selectedRegion)?.name}{" "}
-                            <span className="text-sm sm:text-lg md:text-xl">
+                            <span className="text-xs sm:text-sm md:text-base">
                               {
                                 regions.find((r) => r.id === selectedRegion)
                                   ?.japName
@@ -384,26 +450,75 @@ const AreasPage = () => {
             cultural experiences.
           </p>
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-            <a
-              href="https://www.japan-guide.com/e/e623a.html"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() =>
+                handleOpenLinkInModal(
+                  "https://en.wikipedia.org/wiki/List_of_regions_of_Japan",
+                  "Regions of Japan Guide"
+                )
+              }
               className="glass-button text-sm sm:text-base px-4 py-2 sm:px-5 sm:py-3"
             >
               Regions of Japan Guide
-            </a>
-            <a
-              href="https://matcha-jp.com/en/list/region"
-              target="_blank"
-              rel="noopener noreferrer"
+            </button>
+            <button
+              onClick={() =>
+                handleOpenLinkInModal(
+                  "https://zinglanguages.b-cdn.net/wp-content/uploads/2021/12/Map-of-Prefectures-of-Japan-1.webp",
+                  "Explore All Areas"
+                )
+              }
               className="glass-button text-sm sm:text-base px-4 py-2 sm:px-5 sm:py-3"
             >
               Explore All Areas
-            </a>
+            </button>
           </div>
         </div>
       </section>
       <BackToTopButton size="small" />
+
+      <AnimatePresence>
+        {selectedLink && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999] sm:p-4"
+            onClick={handleCloseLinkModal}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-full max-h-[95vh] flex flex-col relative overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-between items-center p-2 border-b bg-gray-50">
+                <h3 className="font-bold text-lg text-gray-800">
+                  Content Viewer {selectedTitle ? `- ${selectedTitle}` : ""}
+                </h3>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleCloseLinkModal}
+                  className="rounded-full hover:bg-gray-200"
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              <div className="flex-1 w-full h-full max-w-full bg-gray-100">
+                <iframe
+                  src={selectedLink}
+                  className="w-full h-full border-0"
+                  title="Content Viewer"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation"
+                ></iframe>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

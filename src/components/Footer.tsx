@@ -1,5 +1,12 @@
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Twitter, Linkedin, Youtube } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Linkedin,
+  Globe,
+  Youtube,
+} from "lucide-react";
 
 const Footer = () => {
   return (
@@ -37,6 +44,7 @@ const Footer = () => {
                 { to: "/travel", label: "Travel Guide" },
                 { to: "/places", label: "Famous Places" },
                 { to: "/areas", label: "Japan Areas" },
+                { to: "/cuisine", label: "Japanese Food" },
                 { to: "/contact", label: "Contact Us" },
               ].map((item) => (
                 <li key={item.to}>
@@ -59,12 +67,22 @@ const Footer = () => {
             <ul className="space-y-2">
               <li>
                 <a
+                  href="https://chat.whatsapp.com/JXg1NAqgCKe6QPlr7K5xEq?mode=wwc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
+                >
+                  WhatsApp Group 1
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://chat.whatsapp.com/JZu3yXhmwqMCoFxc9XZvKM"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
                 >
-                  WhatsApp Group
+                  WhatsApp Group 2
                 </a>
               </li>
               <li>
@@ -74,7 +92,17 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
                 >
-                  Embassy of India, Japan
+                  Embassy of India in Japan
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://x.com/JapaninIndia?t=WqjLOH1_H8Y1u0ZioPMNAQ&s=09"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
+                >
+                  Embassy of Japan in India
                 </a>
               </li>
               <li>
@@ -118,9 +146,9 @@ const Footer = () => {
                   icon: <Linkedin size={20} />,
                 },
                 {
-                  href: "https://youtube.com/@rajsoni1406?si=1RpgG_ktew93t2nX",
-                  label: "YouTube",
-                  icon: <Youtube size={20} />,
+                  href: "https://raj-soni-portfolio-site.netlify.app",
+                  label: "Portfolio Site",
+                  icon: <Globe size={20} />,
                 },
               ].map((social) => (
                 <a

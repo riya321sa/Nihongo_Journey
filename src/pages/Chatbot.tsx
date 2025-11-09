@@ -131,7 +131,7 @@ interface Suggestion {
 
 const suggestions: Suggestion[] = [
   {
-    label: "🍣 Must-Try Japanese Foods",
+    label: "Japanese Foods",
     query: "famous food in japan",
   },
   {
@@ -147,7 +147,7 @@ const suggestions: Suggestion[] = [
     query: "jlpt n3 study tips",
   },
   {
-    label: "🥦 Veg & Non-Veg Options",
+    label: "Veg & Non-Veg Options",
     query: "veg and non veg food items",
   },
   {
@@ -155,28 +155,40 @@ const suggestions: Suggestion[] = [
     query: "how to travel in japan",
   },
   {
-    label: "🗣️ Official language of Japan",
-    query: "Official language of Japan",
+    label: "Official language (Japan)",
+    query: "Official language (Japan)",
   },
   {
-    label: "📖 Learn Basic Japanese Phrases",
+    label: "Basic Japanese Phrases",
     query: "basic japanese phrases",
   },
   {
-    label: "🎌 Japanese Culture Insights",
+    label: "Japanese Culture Insights",
     query: "japanese traditions and culture",
   },
   {
-    label: "🌸 Cherry Blossom Forecast",
+    label: "Cherry Blossom Season",
     query: "cherry blossom season",
   },
   {
-    label: "🏯 Famous Temples & Shrines",
+    label: "Japan Rail Pass Info",
+    query: "japan rail pass",
+  },
+  {
+    label: "Japanese Currency",
+    query: "japanese currency",
+  },
+  {
+    label: "Famous Temples/Shrines",
     query: "famous temples and shrines in japan",
   },
   {
-    label: "🚄 Japan Rail Pass Info",
-    query: "japan rail pass",
+    label: "Bullet Train (Shinkansen)",
+    query: "bullet train in japan",
+  },
+  {
+    label: "Japan - India Relations",
+    query: "japan india relations",
   },
 ];
 
@@ -262,7 +274,7 @@ const Chatbot = () => {
       // Hide notification after 5 minutes
       const hideTimeout = setTimeout(() => {
         setShowNotification(false);
-      }, 20000);
+      }, 6000);
 
       return () => clearTimeout(hideTimeout);
     };
@@ -488,7 +500,7 @@ const Chatbot = () => {
           `Nihongo Journey assistant: ${text}`
         );
         if (aiText) {
-          botResponse = enhanceAIResponse(aiText, lowerInput);
+          botResponse = aiText;
           // AI was successful, so we reset the fail count.
           setFailCount(0);
         } else {
@@ -547,7 +559,7 @@ const Chatbot = () => {
     const responseMap = [
       {
         regex:
-          /(thank you|thanks|thankyou|thank|arigato|arigatou|sayonara|bye|domo arigato|domo|appreciate it|cheers|ta)/i,
+          /\b(thank you|thanks|thankyou|thank|arigato|arigatou|sayonara|bye|domo arigato|domo|appreciate it|cheers|ta)\b/i,
         response: "You're welcome! Let me know if you need any help. 😊",
       },
       {
@@ -568,10 +580,15 @@ const Chatbot = () => {
         ),
       },
       {
-        regex:
-          /(good|no problem|yes|yeah|yup|so|alright|fine|cool|got it|i see|sure|sounds good|will do)$/i,
+        regex: /(good|great|nice|fine|cool|done|perfect|all good|alrighty)$/i,
         response:
-          "Got it. Please let me know if you have anything more to ask! 😊",
+          "Awesome 🚀 Glad to hear that! Let me know if you need anything else. 😊",
+      },
+      {
+        regex:
+          /(no problem|yes|yeah|yup|yep|so|alright|got it|i see|sure|sounds good|ok|Okay|okay|okayyy+|okayy+|understood|roger|right|makes sense|clear)$/i,
+        response:
+          "Got it 👍 Thanks for confirming! Feel free to ask me more if needed. 🙌",
       },
       {
         regex: /(hmm+|hm+|uhm|mmm)/i,
@@ -709,7 +726,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(japan work culture|work culture|work|Office|japanese work culture|working in japan|japan jobs|japanese jobs|IT job|IT jobs|job|jobs|it jobs in japan|japanese office|japan corporate|working style in japan)/i,
+          /(japan work culture|work culture|work|Office|japanese work culture|working in japan|japan jobs|japanese jobs|japanese office|japan corporate|working style in japan)/i,
         response:
           "💼 Japanese work culture is known for its discipline, teamwork, and dedication. In IT and corporate jobs, employees often value punctuality, attention to detail, and long-term commitment, with a strong sense of responsibility toward the company. Collaboration and group harmony (wa) play an important role, while hierarchical respect is maintained in daily interactions. Although overtime has traditionally been common, modern companies are increasingly promoting work-life balance, flexible hours, and global practices. Overall, working in Japan combines professionalism, loyalty, and a culture of continuous improvement (kaizen), making it both challenging and rewarding for employees.",
       },
@@ -729,7 +746,58 @@ const Chatbot = () => {
           "🌟 These shows gave kids in India thrilling adventures, battles, and unforgettable heroes!",
       },
       {
-        regex: /(travel|trip|vacation|visit japan|plan japan trip)/i,
+        regex:
+          /(plan a trip to japan|plan|trip|schedule|japan travel plan|japan itinerary|explore japan cities|trip schedule japan|japan tour plan|days|7 days japan trip|10 days japan plan)/i,
+        response: (
+          <span>
+            ✈️ Here is a well-balanced 7-Day Japan Travel Itinerary perfect for
+            first-time travelers: <br />
+            <br />
+            <strong>Day 1 – Tokyo (Shibuya & Shinjuku)</strong> <br />• Visit
+            the famous <strong>Shibuya Crossing</strong> and Hachiko Statue 🐕
+            <br />• Explore <strong>Shinjuku</strong> nightlife and Tokyo
+            Metropolitan Govt. Building for city view. <br />
+            <br />
+            <strong>Day 2 – Tokyo (Asakusa, Akihabara & Skytree)</strong> <br />
+            • Visit <strong>Senso-ji Temple</strong> (oldest temple in Tokyo).
+            <br />• Explore <strong>Akihabara</strong> for anime, manga &
+            electronics 🎮
+            <br />• Go to <strong>Tokyo Skytree</strong> for city-wide night
+            views 🌃
+            <br />
+            <br />
+            <strong>Day 3 – Mount Fuji & Hakone</strong> <br />• Take a day trip
+            to <strong>Lake Kawaguchi</strong>. <br />
+            • Ride ropeway / scenic cable car 🚠 <br />• Relax in an
+            <strong>onsen (hot spring)</strong> ♨️
+            <br />
+            <br />
+            <strong>Day 4 – Kyoto (Shrines & Geisha District)</strong> <br />•
+            Visit <strong>Fushimi Inari Taisha</strong> (1,000 torii gates).
+            <br />• Walk through <strong>Gion</strong> — traditional Geisha
+            district. <br />
+            <br />
+            <strong>Day 5 – Kyoto (Arashiyama & Temples)</strong> <br />• Visit
+            <strong>Arashiyama Bamboo Forest</strong> 🎋
+            <br />• Explore <strong>Kiyomizu-dera</strong> and
+            <strong>Golden Pavilion</strong> temples. <br />
+            <br />
+            <strong>Day 6 – Nara (Cultural Heritage)</strong> <br />• Meet
+            friendly deer at <strong>Nara Deer Park</strong> 🦌 <br />• Visit
+            <strong>Todai-ji Temple</strong> to see the Great Buddha statue.
+            <br />
+            <br />
+            <strong>Day 7 – Osaka (Dotonbori & Castle)</strong> <br />• Visit
+            <strong>Osaka Castle</strong>. <br />• Enjoy street food & nightlife
+            at <strong>Dotonbori</strong> 🍜
+            <br />
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /\b(travel|vacation|suggest|suggestions|suggestion|must visit|visit|visit japan)\b/i,
         response:
           "Planning a Japan trip? ✈️ I can suggest must-visit places in Tokyo, Kyoto, Osaka, and beyond.",
       },
@@ -1119,7 +1187,7 @@ const Chatbot = () => {
 
       {
         regex:
-          /(famous temples and shrines in japan|temples|shrines|famous temples|famous shrines|must visit temples in japan|japanese shrines|famous shrines|best temples in japan|temples and shrines guide)/i,
+          /(famous temples and shrines in japan|shrine|temples|temple|shrines|famous temples|famous shrines|must visit temples in japan|japanese shrines|famous shrines|best temples in japan|temples and shrines guide)/i,
         response: (
           <span>
             🏯 Japan is home to thousands of breathtaking{" "}
@@ -1155,6 +1223,346 @@ const Chatbot = () => {
           </span>
         ),
         action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(capital of japan|capital|japan capital|tokyo capital|which is the capital of japan|japan main city|tokyo information|about tokyo)/i,
+        response: (
+          <span>
+            🏙️ The capital city of Japan is <strong>Tokyo</strong>. <br />
+            <br />
+            Tokyo is one of the most advanced and culturally rich cities in the
+            world. It is known for its blend of modern technology and
+            deep-rooted tradition. <br />
+            <br />
+            <strong>Highlights of Tokyo:</strong> <br />• Famous districts like{" "}
+            <strong>Shibuya</strong>, <strong>Shinjuku</strong>, and{" "}
+            <strong>Akihabara</strong>. <br />• Historic sites such as{" "}
+            <strong>Senso-ji Temple</strong> in Asakusa and the{" "}
+            <strong>Meiji Shrine</strong>. <br />
+            • Home to the Japanese Imperial Palace 🏯. <br />
+            • Known worldwide for anime culture, gaming, and fashion 🎌. <br />
+            <br />
+            <strong>Fun Fact:</strong> Although Tokyo is extremely busy, it is
+            also considered one of the
+            <em>cleanest and safest</em> major cities in the world. <br />
+            <br />
+            Whether you enjoy technology, history, food, art, or nightlife —
+            Tokyo has something for everyone ✨.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex:
+          /(how to say hello in japanese|japanese greetings|konnichiwa meaning|greetings japan|basic japanese phrases|japanese hello|learn japanese greetings)/i,
+        response: (
+          <span>
+            🙏 Basic Japanese Greetings are very important when communicating in
+            Japan, because Japanese culture places great value on politeness and
+            respect. Here are some essential everyday greetings: <br />
+            <br />• <strong>こんにちは (Konnichiwa)</strong> – Hello / Good
+            Afternoon <br />
+            Used during the daytime. Simple and friendly 😊. <br />
+            <br />• <strong>おはよう (Ohayou)</strong> – Good Morning <br />
+            More polite form:{" "}
+            <strong>おはようございます (Ohayou Gozaimasu)</strong>. <br />
+            <br />• <strong>こんばんは (Konbanwa)</strong> – Good Evening <br />
+            Used after sunset 🌙. <br />
+            <br />• <strong>ありがとう (Arigatou)</strong> – Thank you <br />
+            More polite form:{" "}
+            <strong>ありがとうございます (Arigatou Gozaimasu)</strong>. <br />
+            <br />• <strong>さようなら (Sayounara)</strong> – Goodbye <br />
+            Used when you will not see the person for some time. <br />
+            <br />
+            <strong>Tip:</strong> Adding <em>“Gozaimasu”</em> makes your
+            sentence more polite, which is appreciated in Japan 😊.
+          </span>
+        ),
+        action: () => setCurrentTopic("language"),
+      },
+      {
+        regex:
+          /(plan a trip to japan|plan|trip|schedule|japan travel plan|japan itinerary|explore japan cities|trip schedule japan|japan tour plan|7 days japan trip|10 days japan plan)/i,
+        response: (
+          <span>
+            ✈️ Here is a well-balanced 7-Day Japan Travel Itinerary perfect for
+            first-time travelers: <br />
+            <br />
+            <strong>Day 1 – Tokyo (Shibuya & Shinjuku)</strong> <br />• Visit
+            the famous <strong>Shibuya Crossing</strong> and Hachiko Statue 🐕
+            <br />• Explore <strong>Shinjuku</strong> nightlife and Tokyo
+            Metropolitan Govt. Building for city view. <br />
+            <br />
+            <strong>Day 2 – Tokyo (Asakusa, Akihabara & Skytree)</strong> <br />
+            • Visit <strong>Senso-ji Temple</strong> (oldest temple in Tokyo).{" "}
+            <br />• Explore <strong>Akihabara</strong> for anime, manga &
+            electronics 🎮
+            <br />• Go to <strong>Tokyo Skytree</strong> for city-wide night
+            views 🌃
+            <br />
+            <br />
+            <strong>Day 3 – Mount Fuji & Hakone</strong> <br />• Take a day trip
+            to <strong>Lake Kawaguchi</strong>. <br />
+            • Ride ropeway / scenic cable car 🚠 <br />• Relax in an{" "}
+            <strong>onsen (hot spring)</strong> ♨️
+            <br />
+            <br />
+            <strong>Day 4 – Kyoto (Shrines & Geisha District)</strong> <br />•
+            Visit <strong>Fushimi Inari Taisha</strong> (1,000 torii gates).{" "}
+            <br />• Walk through <strong>Gion</strong> — traditional Geisha
+            district. <br />
+            <br />
+            <strong>Day 5 – Kyoto (Arashiyama & Temples)</strong> <br />• Visit{" "}
+            <strong>Arashiyama Bamboo Forest</strong> 🎋
+            <br />• Explore <strong>Kiyomizu-dera</strong> and{" "}
+            <strong>Golden Pavilion</strong> temples. <br />
+            <br />
+            <strong>Day 6 – Nara (Cultural Heritage)</strong> <br />• Meet
+            friendly deer at <strong>Nara Deer Park</strong> 🦌 <br />• Visit{" "}
+            <strong>Todai-ji Temple</strong> to see the Great Buddha statue.{" "}
+            <br />
+            <br />
+            <strong>Day 7 – Osaka (Dotonbori & Castle)</strong> <br />• Visit{" "}
+            <strong>Osaka Castle</strong>. <br />• Enjoy street food & nightlife
+            at <strong>Dotonbori</strong> 🍜
+            <br />
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(best universities in japan|colleges|college|universities|University|top colleges in japan|study in japan|japan university|japan scholarship|japanese higher education|universities japan)/i,
+        response: (
+          <span>
+            🎓 Japan has many top-ranked universities known for research,
+            engineering, technology, and innovation. <br />
+            <br />
+            Here are the top universities in Japan: <br />
+            <br />• <strong>The University of Tokyo (東京大学)</strong> — No.1
+            in Japan, globally respected. Ideal for science, engineering,
+            politics & research. 🌏
+            <br />
+            <br />• <strong>Kyoto University</strong> — Known for Nobel
+            Prize-winning research and advanced science programs. 🎖️
+            <br />
+            <br />• <strong>Osaka University</strong> — Strong in medicine,
+            robotics, and AI. 🤖
+            <br />
+            <br />• <strong>Tokyo Institute of Technology</strong> — Best for
+            engineering, technology, and innovation. ⚙️
+            <br />
+            <br />• <strong>Tohoku University</strong> — Leading in material
+            science and space research. 🚀
+            <br />
+            <br />
+            <strong>Scholarships for International Students:</strong> <br />
+            • MEXT — Full scholarship (Tuition + Monthly Stipend + Travel) 🇯🇵
+            <br />
+            • JASSO — Support scholarship during study. <br />
+            <br />
+            Many universities offer courses in both <strong>
+              Japanese
+            </strong>{" "}
+            and <strong>English</strong>.
+          </span>
+        ),
+        action: () => setCurrentTopic("education"),
+      },
+      {
+        regex:
+          /(cost of living in japan|rent|cost|living cost|living|live in japan|live|is japan expensive|living cost japan|monthly expenses japan|rent in japan)/i,
+        response: (
+          <span>
+            💴 Cost of Living in Japan (Average Monthly Estimate): <br />
+            <br />
+            Accommodation: <br />
+            • Shared room / dorm: ¥30,000 – ¥50,000 (₹16,500 – ₹27,500) <br />
+            • Studio apartment: ¥60,000 – ¥120,000 (₹33,000 – ₹66,000) depending
+            on city <br />
+            <br />
+            Food: <br />
+            • Groceries: ¥20,000 – ¥35,000 (₹11,000 – ₹19,500) per month <br />
+            • Eating out occasionally is affordable (ramen, convenience stores)
+            🍜
+            <br />
+            <br />
+            Transport: <br />• City train pass: ¥6,000 – ¥12,000 (₹3,300 –
+            ₹6,600) per month 🚇 <br />
+            <br />
+            Total Monthly Budget Estimate: <br />
+            • Budget lifestyle: ¥70,000 – ¥120,000 (₹38,500 – ₹66,000) <br />•
+            Comfortable lifestyle: ¥120,000 – ¥200,000+ (₹66,000 – ₹110,000+){" "}
+            <br />
+            <br />
+            Tip: Tokyo is the most expensive city. Osaka, Fukuoka, Sapporo, and
+            Sendai are more affordable.
+          </span>
+        ),
+        action: () => setCurrentTopic("living"),
+      },
+      {
+        regex:
+          /(japan visa|how to get japan visa|visa|japan tourist visa|visa process japan|japan student visa)/i,
+        response: (
+          <span>
+            🛂 Japan Visa Overview: <br />
+            <br />
+            Types of visas: <br />
+            • Tourist Visa – Short-term travel <br />
+            • Student Visa – For studying in Japanese universities/language
+            schools <br />
+            • Work Visa – For full-time jobs in Japan <br />
+            <br />
+            Tourist Visa Requirements: <br />
+            • Passport, bank statement, travel itinerary, and flight/hotel
+            bookings. <br />
+            <br />
+            Student Visa Requirements: <br />
+            • Acceptance letter from school, financial proof, documents
+            verification. <br />
+            <br />
+            Work Visa Requirements: <br />• Job offer from a Japan-based company
+            (they sponsor the visa). <br />
+            <br />
+          </span>
+        ),
+        action: () => setCurrentTopic("visa"),
+      },
+      {
+        regex:
+          /(japan airport|tokyo airport|airport|haneda or narita|landing in japan|first time in japan|japan arrival guide)/i,
+        response: (
+          <span>
+            🛬 Main Airports in Japan: <br />
+            <br />• <strong>Tokyo – Narita (NRT)</strong> → International
+            flights <br />• <strong>Tokyo – Haneda (HND)</strong> → Closer to
+            city, more convenient <br />• <strong>Osaka – Kansai (KIX)</strong>{" "}
+            → For Kyoto & Osaka region <br />
+            <br />
+            Arrival Steps: <br />
+            1. Immigration & Passport Check <br />
+            2. Luggage Collection <br />
+            3. Customs Inspection <br />
+            4. Get a SIM Card / WiFi Router 📶 <br />
+            5. Purchase public transport card (Suica / ICOCA) 🚇 <br />
+            <br />
+            💡 Tip: Haneda is the easiest for first-time travelers since it's
+            closer to central Tokyo.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(IT jobs in japan|IT Jobs|IT Job|IT|Engineer|Software|Software Engineer|software jobs japan|programmer jobs japan|developer japan|engineer japan)/i,
+        response: (
+          <span>
+            👨‍💻 IT Jobs in Japan are in high demand! <br />
+            <br />
+            High-demand roles: <br />
+            • Software Developer (Frontend / Backend / Full-Stack) <br />
+            • Data Engineer / Data Scientist <br />
+            • Cloud & DevOps Engineer <br />
+            • AI / Machine Learning Engineer 🤖
+            <br />
+            <br />
+            Skills valued in Japan: <br />
+            • Python, Java, Go, React, Node.js <br />
+            • AWS / Azure / GCP <br />
+            • Docker, Kubernetes, CI/CD <br />
+            <br />
+            Japanese Language: Optional in global tech companies, recommended
+            for local companies. <br />
+            <br />
+          </span>
+        ),
+        action: () => setCurrentTopic("jobs"),
+      },
+      {
+        regex: /(work in japan|how to work in japan|japan job search)/i,
+        response: (
+          <span>
+            💼 Working in Japan: <br />
+            <br />
+            To work in Japan, you need a Work Visa, which is sponsored by an
+            employer. <br />
+            <br />
+            Where to find jobs: <br />
+            • websites: Indeed Japan, LinkedIn, Daijob, GaijinPot <br />
+            • Networking & Internal referrals help a lot 🙌 <br />
+            <br />
+            Language Requirement: <br />• Many companies prefer{" "}
+            <strong>JLPT N3 or N2</strong> knowledge. <br />
+            • But in IT, sometimes Japanese is not required. <br />
+            <br />
+          </span>
+        ),
+        action: () => setCurrentTopic("jobs"),
+      },
+      {
+        regex:
+          /(japan transport|transport|train in japan|how to use jr pass|metro japan|suica card|transport card japan)/i,
+        response: (
+          <span>
+            🚇 Japan has one of the best transportation systems in the world.{" "}
+            <br />
+            <br />
+            • Local trains & metros run frequently and are very safe. <br />
+            • Bullet trains (Shinkansen) connect major cities quickly. <br />
+            <br />
+            Useful Travel Cards: <br />• <strong>Suica / Pasmo</strong> → For
+            buses, trains & convenience stores. <br />• <strong>JR Pass</strong>{" "}
+            → Unlimited Shinkansen travel for tourists. <br />
+            <br />
+            💡 Tip: Google Maps works perfectly in Japan for train timings &
+            platform numbers.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(anime places in japan|anime|anime pilgrimage|otaku places japan|visit anime spots japan|anime fan japan trip)/i,
+        response: (
+          <span>
+            🎌 Anime Fan Must-Visit Places: <br />
+            <br />• <strong>Akihabara (Tokyo)</strong> → Anime shops, arcades &
+            merch paradise 🎮
+            <br />• <strong>Ghibli Museum</strong> (Tokyo) → A magical Studio
+            Ghibli world 🌱
+            <br />• <strong>Pokémon Center Stores</strong> → Special merch,
+            plushies & events ⚡<br />•{" "}
+            <strong>Demon Slayer / Your Name film locations</strong> →
+            Real-world pilgrimage spots! <br />
+            <br />
+          </span>
+        ),
+        action: () => setCurrentTopic("anime"),
+      },
+      {
+        regex:
+          /(what not to do in japan|japan etiquette|japan manners|taboos in japan|japan culture rules)/i,
+        response: (
+          <span>
+            🚫 Important Cultural Manners in Japan: <br />
+            <br />
+            • Don’t talk loudly on trains. Trains are quiet places 🤫
+            <br />
+            • Don’t eat while walking on the street (considered messy) 🍙
+            <br />
+            • Don’t enter homes or temples with shoes — remove them 👟➡️👣
+            <br />
+            • Don’t point at people or objects using your finger ☝️
+            <br />
+            • Don’t tip in restaurants — tipping is not part of culture 💴
+            <br />
+            <br />
+            Being polite and respectful goes a long way in Japan ✨
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
       },
 
       {
@@ -1333,7 +1741,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(politics in japan|japanese politics|prime minister of japan|president of japan|current leader of japan|japan government|political system in japan|japan parliament|japan democracy)/i,
+          /(politics in japan|Prime minister|japanese politics|prime minister of japan|president of japan|current leader of japan|japan government|political system in japan|japan parliament|japan democracy)/i,
         response: (
           <span>
             🏛️ Japan is a <strong>constitutional monarchy</strong> with a
@@ -1345,11 +1753,41 @@ const Chatbot = () => {
             <br />– Major political parties include the Liberal Democratic Party
             (LDP) and the Constitutional Democratic Party (CDP). <br />
             <br />
-            Currently, the Prime Minister is <strong>Shigeru Ishiba</strong> (as
-            of 2025).
+            Currently, the Prime Minister is <strong>Sanae Takaichi</strong> (as
+            of 2025). <br />
+            Previously, the Prime Minister was <strong>
+              Shigeru Ishiba
+            </strong>.{" "}
           </span>
         ),
         action: () => setCurrentTopic("politics"),
+      },
+      {
+        regex:
+          /(sanae takaichi|sanae|takaichi|japan first female prime minister|female leader of japan|takaichi sanae|current japanese prime minister|japan pm 2025|ldp leader sanae)/i,
+        response: (
+          <span>
+            👩‍💼 <strong>Sanae Takaichi</strong> is the{" "}
+            <strong>current Prime Minister of Japan</strong> (as of 2025),
+            making history as the country's{" "}
+            <strong>first female Prime Minister</strong>. <br />
+            <br />– She is a senior member of the{" "}
+            <strong>Liberal Democratic Party (LDP)</strong>. <br />– Elected on{" "}
+            <strong>October 21, 2025</strong>, succeeding former Prime Minister
+            <strong> Shigeru Ishiba</strong>. <br />– Known for her{" "}
+            <strong>conservative and nationalist views</strong>, she supports
+            strengthening Japan’s defense policies and revising its pacifist
+            constitution. <br />– Before becoming Prime Minister, she served as
+            the{" "}
+            <strong>Minister for Internal Affairs and Communications</strong>.{" "}
+            <br />
+            <br />
+            Her leadership marks a <strong>historic milestone</strong> for
+            Japan, symbolizing progress in gender representation within the
+            country's political system. 🇯🇵
+          </span>
+        ),
+        action: () => setCurrentTopic("sanaeTakaichi"),
       },
       {
         regex:
@@ -1596,6 +2034,22 @@ const Chatbot = () => {
       },
       {
         regex:
+          /(cuisine|eat|foods|restaurant|cuisines|ramen|sushi|dish|dishes|meal|meals|yummy|delicious|tasty|what to eat|what should i eat|Edamame|vegetable|sushi|tempura|veggies|miso|soup|tofu dishes|soba noodles|matcha|sweets)/i,
+        response: (
+          <span>
+            We have a dedicated page for Japanese cuisine. Check it out here:{" "}
+            <Link to="/cuisine" className="text-blue-500 hover:underline">
+              Cuisines
+            </Link>
+            <br /> <br />
+            Kindly click on the highlighted <strong>Cuisines</strong> link
+            above.
+          </span>
+        ),
+        action: () => setCurrentTopic("food"),
+      },
+      {
+        regex:
           /(famous food|eat|what to eat|food in japan|japanese dish|japanese food|dishes|dish|sushi|noodles|ramen|tempura|Matcha|Okonomiyaki|must try food|what to eat in japan|cuisine|japanese dishes|local delicacies|traditional food|popular dishes|food recommendations)/i,
         response: (
           <span>
@@ -1622,10 +2076,33 @@ const Chatbot = () => {
             <br />
             <br />
             Each dish reflects Japan’s unique culture of seasonal ingredients,
-            presentation, and balance of flavors.
+            presentation, and balance of flavors. To explore this further, we
+            have a dedicated page for Japanese cuisine. Check it out here:{" "}
+            <Link to="/cuisine" className="text-blue-500 hover:underline">
+              Cuisines
+            </Link>
+            <br /> <br />
+            Kindly click on the highlighted <strong>Cuisines</strong> link
+            above.
           </span>
         ),
         action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(cuisine|eat|foods|restaurant|cuisines|ramen|sushi|dish|dishes|meal|meals|yummy|delicious|tasty|what to eat|what should i eat)/i,
+        response: (
+          <span>
+            We have a dedicated page for Japanese cuisine. Check it out here:{" "}
+            <Link to="/cuisine" className="text-blue-500 hover:underline">
+              Cuisines
+            </Link>
+            <br /> <br />
+            Kindly click on the highlighted <strong>Cuisines</strong> link
+            above.
+          </span>
+        ),
+        action: () => setCurrentTopic("food"),
       },
       {
         regex: /(hmm+|hm+|huh+)/i,
@@ -1856,7 +2333,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(religion in japan|buddhism|shinto|japan religion|religions|god|gods|worship|shrines|temple|temples|shrine|beliefs in japan)/i,
+          /(religion in japan|buddhism|shinto|japan religion|religions|god|gods|worship|worships|shrines|temple|temples|shrine|beliefs in japan)/i,
         response: (
           <span>
             ⛩️ The two main religions in Japan are <strong>Shinto</strong> and{" "}
@@ -2209,6 +2686,14 @@ const Chatbot = () => {
             Japan offers a good balance of both, but make sure to check
             ingredients if you prefer <strong>pure veg</strong> food, as dashi
             (fish broth) is commonly used.
+            <br /> <br />
+            We have a dedicated page for Japanese cuisine. Check it out here:{" "}
+            <Link to="/cuisine" className="text-blue-500 hover:underline">
+              Cuisines
+            </Link>
+            <br /> <br />
+            Kindly click on the highlighted <strong>Cuisines</strong> link
+            above.
           </span>
         ),
         action: () => setCurrentTopic("travel"),
@@ -3021,7 +3506,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(beginner in japanese|guide|guide to learn|what to learn|learn|hiragana|katakana|kanji|what is hiragana|what is katakana|what is kanji|how to learn japanese|how to start|how to learn|learn japanese|japanese|beginner|beginners|japanese for beginners|how to start learning japanese|japanese for beginners|learn japanese step by step|first step to learn japanese|japanese basics|how can i learn japanese|where to start japanese|starting japanese language|japanese language beginner guide|japanese learning tips|start japanese from zero|learn nihongo|basic japanese phrases)/i,
+          /(beginner in japanese|guide|study|guide to learn|what to learn|learn|hiragana|katakana|kanji|what is hiragana|what is katakana|what is kanji|how to learn japanese|how to start|how to learn|learn japanese|japanese|beginner|beginners|japanese for beginners|how to start learning japanese|japanese for beginners|learn japanese step by step|first step to learn japanese|japanese basics|how can i learn japanese|where to start japanese|starting japanese language|japanese language beginner guide|japanese learning tips|start japanese from zero|learn nihongo|basic japanese phrases)/i,
         response: (
           <span>
             Starting Japanese 🇯🇵 as a beginner can feel exciting! Here’s a
@@ -3275,7 +3760,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(who created|creator|developer|made by|build|built by|this website|who made this|raj soni|rajsoni|founder|owner|who built this|raj anand soni)/i,
+          /(who created|creator|developer|created by|made by|build|built by|this website|who made this|raj soni|rajsoni|founder|owner|who built this|raj anand soni)/i,
         response: (
           <span>
             Nihongo Journey was created by Raj Soni 🇮🇳, he has created this
@@ -3299,6 +3784,25 @@ const Chatbot = () => {
             >
               {links.connect.portfolio.name}
             </a>
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(what is japan|tell me about japan|Japan|where is Japan|land of rising sun|about japan|japan info|japan information|japan details)/i,
+        response: (
+          <span>
+            🇯🇵 Japan is an island nation in East Asia, known for its rich
+            culture, advanced technology, and breathtaking natural landscapes.
+            It consists of four main islands (Honshu, Hokkaido, Kyushu, and
+            Shikoku) and many smaller ones. Tokyo is its capital city. Japan is
+            famous for its{" "}
+            <strong>
+              traditions like tea ceremonies, anime, sushi, samurai, and cherry
+              blossoms
+            </strong>
+            , while also being a leader in{" "}
+            <strong>modern innovation and technology</strong>.
           </span>
         ),
       },
@@ -3589,9 +4093,9 @@ const Chatbot = () => {
             x: showNotification ? 0 : 50,
           }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="absolute bottom-20 right-0 mb-2 w-56 sm:w-64 bg-white px-4 py-3 rounded-lg shadow-lg border border-gray-200"
+          className="absolute bottom-20 right-0 mb-2 w-56 sm:w-64 bg-white px-2 py-1.5 rounded-lg shadow-lg border border-gray-200"
         >
-          <p className="text-xs sm:text-sm text-gray-800 leading-relaxed">
+          <p className="text-[11px] sm:text-sm text-gray-800 leading-normal">
             Ask me anything related to Japan — language, culture, or travel.
           </p>
         </motion.div>
@@ -3626,19 +4130,19 @@ const Chatbot = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed bottom-6 right-6 md:bottom-24 md:right-6 w-[calc(100vw-4rem)] max-w-sm md:max-w-md h-[60vh] max-h-[90vh] md:h-[75vh] md:max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans"
+          className="fixed bottom-2 right-6 md:bottom-24 md:right-6 w-[calc(100vw-4rem)] max-w-md md:max-w-lg h-[60vh] max-h-[90vh] md:h-[75vh] md:max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans"
         >
           {/* Header */}
-          <div className="bg-gray-100 px-4 py-3 rounded-t-2xl flex justify-between items-center flex-shrink-0 border-b border-gray-200">
+          <div className="bg-gradient-to-br from-purple-500 to-pink-400 px-3 py-1 rounded-t-2xl flex justify-between items-center flex-shrink-0 border-b border-gray-200">
             <div className="flex items-center gap-3">
               <img src="/Bot.png" alt="Bot" className="w-8 h-8 rounded-full" />
-              <h3 className="text-gray-800 font-semibold text-base">
+              <h3 className="text-white font-semibold text-sm">
                 Nihongo Assistant
               </h3>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 text-gray-500 hover:text-gray-800 hover:bg-gray-200 rounded-full transition-colors"
+              className="p-1.5 text-white hover:text-gray-800 hover:bg-gray-200 rounded-full transition-colors"
             >
               <X size={18} />
             </button>
@@ -3667,7 +4171,7 @@ const Chatbot = () => {
                       : "bg-gray-200 text-black rounded-bl-none"
                   }`}
                 >
-                  <div className="text-xs whitespace-pre-wrap">
+                  <div className="text-xxs sm:text-xs whitespace-pre-wrap">
                     {msg.content}
                   </div>
                 </div>
@@ -3678,12 +4182,12 @@ const Chatbot = () => {
 
           {/* Input Area */}
           <div className="p-3 bg-gray-100 border-t border-gray-200 flex-shrink-0 rounded-b-2xl">
-            <div className="flex flex-wrap justify-center gap-2 mb-2.5">
+            <div className="flex flex-wrap justify-center gap-2 pb-2 mb-2.5">
               {currentSuggestions.map((suggestion, index) => (
                 <button
                   key={suggestion.label}
                   onClick={() => handleSuggestionClick(suggestion, index)}
-                  className="px-1 py-0.5 text-[9px] md:px-2 md:py-1 md:text-[10px] font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm text-wrap"
+                  className="px-1.5 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-xs font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm whitespace-nowrap"
                 >
                   {suggestion.label}
                 </button>

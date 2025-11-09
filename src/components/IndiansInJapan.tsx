@@ -174,23 +174,17 @@ const IndiansInJapan = () => {
                     )}
                   </div>
 
-                  {youtuber.id === 1 && (
-                    <div className="mb-4">
-                      <p className="text-gray-300 text-sm italic"></p>
-                    </div>
-                  )}
-
                   <p className="text-gray-300 text-sm mb-4 line-clamp-4">
                     {youtuber.extendedDescription || youtuber.shortDescription}
                   </p>
 
                   <Link
-                    to={`/youtubers/${youtuber.id}`}
-                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full text-sm font-medium hover:from-pink-600 hover:to-purple-700 transition-all duration-300 group"
+                    to={`/youtubers/${youtuber.slug}`}
+                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full text-sm font-medium hover:from-pink-600 hover:to-purple-700 transition-all duration-300 transform active:scale-95 z-10"
                   >
                     Explore Journey
                     <svg
-                      className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
+                      className="w-4 h-4 ml-2 transition-transform"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -246,10 +240,15 @@ const IndiansInJapan = () => {
         initial="hidden"
         animate={controls}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           {youtubers
             .filter((y) =>
-              ["Mayo Hitomi", "MaharaJapan", "Namaste Kohei"].includes(y.name)
+              [
+                "Mayo Hitomi",
+                "MaharaJapan",
+                "Namaste Kohei",
+                "Chai Sakura Tales",
+              ].includes(y.name)
             )
             .map((youtuber) => (
               <motion.div
@@ -289,12 +288,12 @@ const IndiansInJapan = () => {
                   </p>
 
                   <Link
-                    to={`/youtubers/${youtuber.id}`}
-                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full text-sm font-medium hover:from-pink-600 hover:to-purple-700 transition-all duration-300 group"
+                    to={`/youtubers/${youtuber.slug}`}
+                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full text-sm font-medium hover:from-pink-600 hover:to-purple-700 transition-all duration-300 transform active:scale-95 z-10"
                   >
                     Explore Journey
                     <svg
-                      className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
+                      className="w-4 h-4 ml-2 transition-transform"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"

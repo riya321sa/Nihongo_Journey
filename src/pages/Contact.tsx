@@ -6,7 +6,7 @@ import {
   Instagram,
   Twitter,
   Linkedin,
-  Youtube,
+  Globe,
   Send,
   Loader2,
 } from "lucide-react";
@@ -31,7 +31,7 @@ const ContactPage = () => {
       contactNumber,
     };
     try {
-      const response = await fetch("https://formspree.io/f/xaneodjg", {
+      const response = await fetch("https://formspree.io/xnnonand", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -115,7 +115,7 @@ const ContactPage = () => {
       </section>
 
       <section className="py-12 sm:py-16 px-4 bg-gradient-to-b from-white to-gray-50">
-        <div className="max-w-md mx-auto">
+        <div className="max-w-sm mx-auto">
           {/* Reduced width of the container */}
           {/* Centered Heading with Animated Underline */}
           <div className="text-center mb-8">
@@ -181,9 +181,10 @@ const ContactPage = () => {
               </div>
             </motion.div>
           </div>
+
           {/* Form */}
-          <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl overflow-hidden p-6 sm:p-8 md:p-10 border border-gray-200">
-            <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-glass overflow-hidden p-4 sm:p-8 md:p-10 border border-gray-200">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name */}
               <div>
                 <label
@@ -197,19 +198,19 @@ const ContactPage = () => {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-800 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                  className="w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-800 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
                   placeholder="Your full name"
                   required
                 />
               </div>
 
-              {/* Query Topic */}
+              {/* Query */}
               <div>
                 <label
                   htmlFor="query"
                   className="block text-sm font-semibold text-gray-700 mb-2"
                 >
-                  Query Topic
+                  Query
                 </label>
                 <input
                   id="query"
@@ -217,7 +218,7 @@ const ContactPage = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-800 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
-                  placeholder="Topic of your inquiry"
+                  placeholder="Enter your query topic"
                   required
                 />
               </div>
@@ -237,6 +238,7 @@ const ContactPage = () => {
                   onChange={(e) => setContactNumber(e.target.value)}
                   className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-800 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
                   placeholder="Your phone number"
+                  required
                 />
               </div>
 
@@ -252,7 +254,7 @@ const ContactPage = () => {
                   id="message"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  rows={5}
+                  rows={4}
                   className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition resize-none"
                   placeholder="Please enter your message..."
                   required
@@ -264,7 +266,7 @@ const ContactPage = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-3 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 disabled:opacity-70"
+                  className="px-6 py-2 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 disabled:opacity-70"
                 >
                   {isSubmitting ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -340,13 +342,13 @@ const ContactPage = () => {
                   <span>LinkedIn</span>
                 </a>
                 <a
-                  href="https://youtube.com/@rajsoni1406?si=1RpgG_ktew93t2nX"
+                  href="https://raj-soni-portfolio-site.netlify.app"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-1 py-1 rounded-lg hover:bg-gray-100 transition-colors text-sm"
                 >
-                  <Youtube className="text-[#FF0000] h-5 w-5" />
-                  <span>YouTube</span>
+                  <Globe className="text-[#0077B5] h-5 w-5" />
+                  <span>Portfolio Site</span>
                 </a>
               </div>
             </motion.div>
@@ -355,7 +357,7 @@ const ContactPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.8 }}
               viewport={{ once: true }}
-              className="bg-white rounded-xl shadow-lg p-6 w-11/12 mx-auto"
+              className="bg-white rounded-xl shadow-lg p-6 w-11/12 mx-auto border border-gray-200"
             >
               <h3 className="text-1xl font-semibold mb-4 text-center">
                 {"Community Groups"}
@@ -386,28 +388,38 @@ const ContactPage = () => {
                   Embassy of Japan in India
                 </a>
                 <a
+                  href="https://chat.whatsapp.com/JXg1NAqgCKe6QPlr7K5xEq?mode=wwc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-1 py-1 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-center text-sm"
+                >
+                  Join India-Japan WhatsApp Group 1
+                </a>
+                <a
                   href="https://chat.whatsapp.com/JZu3yXhmwqMCoFxc9XZvKM"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block px-1 py-1 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-center text-sm"
                 >
-                  Join India-Japan WhatsApp Group
+                  Join India-Japan WhatsApp Group 2
                 </a>
                 <a
                   href="https://wa.me/qr/MSECXIUNBVMMC1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block px-1 py-1 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-center text-sm"
+                  className="flex items-center justify-center w-full gap-2 px-5 py-2 rounded-full bg-green-500 hover:bg-green-600 text-white font-semibold shadow-lg transition-all duration-300 text-base"
+                  title="Contact via WhatsApp"
                 >
-                  Direct WhatsApp Message
-                </a>
-                <a
-                  href="https://raj-soni-portfolio-site.netlify.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block px-1 py-1 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-center text-sm"
-                >
-                  Raj Soni's Portfolio Site
+                  {/* Inline WhatsApp SVG */}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 32 32"
+                    fill="currentColor"
+                    className="w-6 h-6"
+                  >
+                    <path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.668 4.646 1.934 6.646L4 29l7.646-1.934A12.96 12.96 0 0016 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.953 0-3.857-.512-5.523-1.482l-.393-.229-4.537 1.147 1.147-4.537-.229-.393A10.96 10.96 0 016 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.507-7.507c-.301-.15-1.779-.877-2.054-.977-.275-.099-.475-.149-.675.15-.199.299-.775.977-.951 1.176-.175.199-.349.224-.649.075-.301-.15-1.271-.469-2.423-1.495-.896-.799-1.504-1.787-1.682-2.088-.175-.299-.019-.46.131-.609.134-.134.299-.349.449-.524.149-.175.199-.299.299-.498.099-.199.05-.374-.025-.524-.075-.149-.675-1.629-.924-2.229-.244-.587-.492-.507-.675-.517l-.575-.012c-.199 0-.524.075-.799.374-.274.299-1.047 1.023-1.047 2.495 0 1.472 1.072 2.897 1.221 3.096.149.199 2.112 3.229 5.117 4.393.716.309 1.274.494 1.71.632.719.229 1.374.197 1.89.119.576-.086 1.779-.726 2.031-1.427.252-.701.252-1.302.176-1.427-.075-.125-.274-.199-.575-.349z" />
+                  </svg>
+                  Contact on WhatsApp
                 </a>
               </div>
             </motion.div>
@@ -415,109 +427,147 @@ const ContactPage = () => {
         </div>
       </section>
       {/* Monetization Ideas Section */}
-      <section className="py-16 px-4 bg-gradient-to-b from-indigo-600 via-indigo-800 to-indigo-950 text-white">
+      <section className="py-16 px-4 bg-gradient-to-b from-indigo-600 via-indigo-600 to-indigo-600 text-white">
         <div className="max-w-6xl mx-auto">
           {/* Section Heading */}
           <SectionHeading
-            title="📢 Japanese Language Institutions"
-            subtitle="Partner with us to grow your Japanese learning community!"
+            title="📢 Collaboration Opportunities"
+            subtitle="Grow your reach with Nihongo Journey"
             className="mb-10 text-white text-center"
+            center={true}
           />
 
           <div className="space-y-8">
-            {/* Advertising Section */}
-            <div className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02]">
+            {/* Language Institutes Section */}
+            <div className="bg-white/5 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02] border border-white/30">
               <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                🎯 Japanese Language Institute Advertising
+                🎓 Japanese Language Institutes
               </h3>
               <p className="text-gray-200 mb-5">
-                Showcase your institute with banner ads, course listings, and
-                special promotions — all for just{" "}
+                Don’t have a website? No worries! We’ll create a{" "}
                 <span className="font-semibold text-yellow-300">
-                  ₹300/month
-                </span>
-                ! Attract students preparing for JLPT, cultural courses, and
-                immersion programs.
+                  dedicated webpage
+                </span>{" "}
+                for your institute inside Nihongo Journey. List your{" "}
+                <strong>courses, schedules, and promotions</strong> and reach
+                thousands of Japanese learners preparing for JLPT or cultural
+                programs.
               </p>
               <ul className="space-y-2 text-gray-300">
-                <li>✅ Listed in our “Language Schools” Directory Page</li>
-                <li>📍 Premium placement for maximum visibility</li>
-                <li>📞 Direct engagement with students</li>
+                <li>✅ Featured in our “Language Schools” directory</li>
+                <li>📍 SEO-optimized for better Google visibility</li>
+                <li>📞 Direct student inquiries & enrollments</li>
               </ul>
-            </div>
 
-            {/* Affiliate Marketing */}
-            <div className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02]">
-              <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                🤝 Affiliate Marketing Partnerships
-              </h3>
-              <p className="text-gray-200 mb-5">
-                Collaborate with us to promote Japan-related products and
-                services.
-              </p>
-              <ul className="space-y-2 text-gray-300">
-                <li>📚 Textbooks & learning materials</li>
-                <li>🏨 Travel bookings (flights, hotels, JR Pass)</li>
-                <li>📱 Language learning apps</li>
-                <li>🔐 VPNs for Japanese content</li>
-              </ul>
-            </div>
-
-            {/* Premium Content & Services */}
-            <div className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02]">
-              <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                💎 Premium Content & Services
-              </h3>
-              <p className="text-gray-200 mb-5">
-                Unlock exclusive resources for our premium members:
-              </p>
-              <ul className="space-y-2 text-gray-300">
-                <li>📖 JLPT Study Guides & Practice Tests</li>
-                <li>✈️ Personalized Japan Travel Itineraries</li>
-                <li>🗣️ Language Exchange with Native Speakers</li>
-                <li>🎓 Live Online Tutoring</li>
-              </ul>
-            </div>
-
-            {/* Google AdSense & Digital Products */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02]">
-                <h3 className="text-2xl font-bold mb-4">💰 Google AdSense</h3>
-                <p className="text-gray-200">
-                  Place strategic ads across the website to generate consistent
-                  passive income while maintaining a smooth user experience.
+              {/* Pricing Options */}
+              <div className="mt-6 space-y-2">
+                <p className="text-yellow-300 font-semibold">
+                  💰 Pricing Plans:
                 </p>
-              </div>
-              <div className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02]">
-                <h3 className="text-2xl font-bold mb-4">📂 Digital Products</h3>
-                <p className="text-gray-200">
-                  Offer downloadable e-books, flashcards, JLPT vocab lists, and
-                  Japan travel guides for learners and explorers.
-                </p>
+                <ul className="space-y-1 text-gray-200">
+                  <li>
+                    📅 1 Month: <span className="font-bold">₹500</span>
+                  </li>
+                  <li>
+                    📅 3 Months: <span className="line-through">₹1500</span>{" "}
+                    <span className="font-bold text-green-300">₹1300</span>
+                  </li>
+                  <li>
+                    📅 6 Months: <span className="line-through">₹3000</span>{" "}
+                    <span className="font-bold text-green-300">₹2700</span>
+                  </li>
+                  <li>
+                    📅 12 Months: <span className="line-through">₹6000</span>{" "}
+                    <span className="font-bold text-green-300">₹5000</span>
+                  </li>
+                </ul>
               </div>
             </div>
 
-            {/* Japan Tour Partnerships */}
-            <div className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02]">
+            {/* Travel Agencies Section */}
+            <div className="bg-white/5 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02] border border-white/30">
               <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                🌏 Japan Tour Partnerships
+                ✈️ Japanese Travel Agencies
               </h3>
               <p className="text-gray-200 mb-5">
-                Partner with Japan travel experts to offer immersive tour
-                packages while earning referral commissions.
+                Attract global travelers by showcasing your{" "}
+                <strong>tours, packages, and itineraries</strong> on Nihongo
+                Journey. Even if you don’t have your own site, we’ll build you a{" "}
+                <span className="font-semibold text-yellow-300">
+                  custom travel page
+                </span>{" "}
+                to boost visibility and get more bookings.
               </p>
               <ul className="space-y-2 text-gray-300">
-                <li>
-                  🎎 Cultural Tours – Tea ceremonies, calligraphy, samurai
-                  training
-                </li>
-                <li>
-                  🗾 Language Immersion Programs – Learn Japanese in Japan
-                </li>
-                <li>
-                  🍣 Specialized Tours – Anime, gastronomy, crafts, and more
-                </li>
+                <li>🏯 Showcase tours with images & details</li>
+                <li>🌐 Reach international tourists exploring Japan</li>
+                <li>📊 Performance analytics included</li>
               </ul>
+
+              {/* Pricing Options */}
+              <div className="mt-6 space-y-2">
+                <p className="text-yellow-300 font-semibold">
+                  💰 Pricing Plans:
+                </p>
+                <ul className="space-y-1 text-gray-200">
+                  <li>
+                    📅 1 Month: <span className="font-bold">₹1000</span>
+                  </li>
+                  <li>
+                    📅 3 Months: <span className="line-through">₹3000</span>{" "}
+                    <span className="font-bold text-green-300">₹2700</span>
+                  </li>
+                  <li>
+                    📅 6 Months: <span className="line-through">₹6000</span>{" "}
+                    <span className="font-bold text-green-300">₹5000</span>
+                  </li>
+                  <li>
+                    📅 12 Months: <span className="line-through">₹12000</span>{" "}
+                    <span className="font-bold text-green-300">₹10000</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Extra Services */}
+            <div className="bg-white/5 backdrop-blur-lg p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.02] border border-white/30">
+              <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                💎 Why Collaborate With Us?
+              </h3>
+              <p className="text-gray-200 mb-5">
+                Nihongo Journey is more than a website, it’s a growing{" "}
+                <strong>
+                  community hub for Japanese culture, travel, and learning
+                </strong>
+                . By partnering, you gain:
+              </p>
+              <ul className="space-y-2 text-gray-300">
+                <li>📖 Access to Japanese learners worldwide</li>
+                <li>✈️ Targeted audience of travelers & students</li>
+                <li>🗣️ Brand credibility & online presence</li>
+                <li>🚀 Affordable digital growth for your business</li>
+              </ul>
+              {/* WhatsApp Contact Button */}
+              <div className="mt-8 flex justify-center">
+                <a
+                  href="https://wa.me/qr/MSECXIUNBVMMC1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-green-500 hover:bg-green-600 text-white font-semibold shadow-lg transition-all duration-300 text-base"
+                  title="Contact via WhatsApp"
+                >
+                  {/* Inline WhatsApp SVG */}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 32 32"
+                    fill="currentColor"
+                    className="w-5 h-5"
+                  >
+                    <path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.668 4.646 1.934 6.646L4 29l7.646-1.934A12.96 12.96 0 0016 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.953 0-3.857-.512-5.523-1.482l-.393-.229-4.537 1.147 1.147-4.537-.229-.393A10.96 10.96 0 016 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.507-7.507c-.301-.15-1.779-.877-2.054-.977-.275-.099-.475-.149-.675.15-.199.299-.775.977-.951 1.176-.175.199-.349.224-.649.075-.301-.15-1.271-.469-2.423-1.495-.896-.799-1.504-1.787-1.682-2.088-.175-.299-.019-.46.131-.609.134-.134.299-.349.449-.524.149-.175.199-.299.299-.498.099-.199.05-.374-.025-.524-.075-.149-.675-1.629-.924-2.229-.244-.587-.492-.507-.675-.517l-.575-.012c-.199 0-.524.075-.799.374-.274.299-1.047 1.023-1.047 2.495 0 1.472 1.072 2.897 1.221 3.096.149.199 2.112 3.229 5.117 4.393.716.309 1.274.494 1.71.632.719.229 1.374.197 1.89.119.576-.086 1.779-.726 2.031-1.427.252-.701.252-1.302.176-1.427-.075-.125-.274-.199-.575-.349z" />
+                  </svg>
+                  Contact on WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>

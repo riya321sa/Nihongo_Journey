@@ -9,8 +9,8 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const YouTuberDetails = () => {
-  const { id } = useParams();
-  const youtuber = youtubers.find((y) => y.id === parseInt(id));
+  const { slug } = useParams();
+  const youtuber = youtubers.find((y) => y.slug === slug);
 
   if (!youtuber) {
     return (
@@ -77,6 +77,8 @@ const YouTuberDetails = () => {
         return "MaharaJapan is a YouTube channel run by Japanese students who have spent time in India. The team members, Fumiko, Ren, and Izumi, have diverse backgrounds but share a passion for cultural exchange. They developed a deep connection to Indian culture during their stay, which inspired them to share their experiences with a wider audience.";
       case 7:
         return "Kohei Takamatsu, born in Zushi, Kanagawa, Japan, began playing the violin at age three. He studied at the Tokyo College of Music. Inspired by A.R. Rahman's music in Slumdog Millionaire, he moved to India and studied Hindi at the Central Hindi Institute in Mysore.";
+      case 8:
+        return "Nana and Saurabh are an Indian-Japanese couple who met in 2021 on a language-exchange app. They are both engineering students in Japan, but specific details about their university or prior education are not publicly available.";
       default:
         return "Information not available.";
     }
@@ -85,7 +87,7 @@ const YouTuberDetails = () => {
   const getYouTubeCareer = () => {
     switch (youtuber.id) {
       case 1:
-        return "Pawan launched his YouTube channel on February 22, 2017, under the name Rom Rom Ji, a satirical take on the Hindu greeting 'Rām Rām Jī.' His channel features vlogs about daily life, camping trips, and cultural comparisons between India and Japan, reaching 617,000+ subscribers by September 10, 2025.";
+        return "Pawan launched his YouTube channel on February 22, 2017, under the name Rom Rom Ji, a satirical take on the Hindu greeting 'Rām Rām Jī.' His channel features vlogs about daily life, camping trips, and cultural comparisons between India and Japan, reaching 625,000+ subscribers by September 30, 2025.";
       case 2:
         return "Ajay began his YouTube journey in March 2011, showcasing his freelance sculpting work and thrilling motorbike adventures across Japan. With over 400,000+ subscribers, his channel has become a go-to for those interested in digital art and Japanese road culture.";
       case 3:
@@ -98,6 +100,8 @@ const YouTuberDetails = () => {
         return "MaharaJapan was launched on October 26, 2020. The channel has grown significantly, amassing over 167K subscribers and more than 52 million views. Their content primarily focuses on engaging with Indian culture, with a mix of challenges, reactions, and cultural comparisons, helping bridge the gap between Japanese and Indian communities.";
       case 7:
         return "Kohei launched his YouTube channel, Namaste Kohei, in October 2016, initially sharing violin covers of Bollywood songs. Over time, he expanded his content to include mashups, cultural reaction videos, and street interviews, often conversing in Hindi with Indian tourists in Japan. His unique blend of music and cross-cultural content garnered him over 2.6 million subscribers.";
+      case 8:
+        return "Chai Sakura Tales was launched in January 2024. The channel, run by Nana and Saurabh, gained over 22,100 subscribers with 16+ videos in its first year. Their content focuses on their life as an international couple in Japan. Details about their content strategy or monetization are not public.";
       default:
         return "Information not available.";
     }
@@ -119,6 +123,8 @@ const YouTuberDetails = () => {
         return "The content on MaharaJapan blends fun challenges, cultural exchanges, and lighthearted reactions to Indian life and traditions. The videos often feature the hosts interacting with locals, exploring cultural differences, and introducing aspects of Japanese culture to their Indian audience, making the channel relatable and entertaining for both cultures.";
       case 7:
         return "Kohei's content combines musical performances and cultural exploration. He's known for violin renditions of Hindi film songs, reaction videos to Indian culture, and street interviews. His ability to connect through music and language has made him a beloved figure in Indo-Japanese cultural exchanges.";
+      case 8:
+        return "The channel features daily life vlogs that showcase their experiences as an international couple and university students in Japan. Their content includes travel vlogs (to India and within Japan), food and culture exchanges, and personal stories about their relationship. The style is slice-of-life and focuses on cross-cultural experiences.";
       default:
         return "Information not available.";
     }
@@ -144,7 +150,7 @@ const YouTuberDetails = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <link
           rel="canonical"
-          href={`https://nihongojourney.com/youtubers/${youtuber.id}`}
+          href={`https://nihongojourney.com/youtubers/${youtuber.slug}`}
         />
         <script type="application/ld+json">
           {JSON.stringify(schemaMarkup)}
@@ -164,7 +170,7 @@ const YouTuberDetails = () => {
               {/* Home Button */}
               <div className="p-4 text-center">
                 <Link
-                  to="/"
+                  to="/indians-in-japan" // changed from "/" to "/indians-in-japan"
                   className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-full shadow-lg hover:from-cyan-600 hover:to-blue-700 transition-all duration-300 inline-flex items-center gap-2 text-sm md:text-base"
                 >
                   <svg
@@ -181,12 +187,12 @@ const YouTuberDetails = () => {
                       d="M3 12l2-2m0 0l7-7 7 7m-9 2v10a2 2 0 002 2h4a2 2 0 002-2V14m-6 0h6"
                     />
                   </svg>
-                  Nihongo Journey Home
+                  Back to previous section
                 </Link>
               </div>
               {/* Mobile Slider (shown only on mobile) */}
               <div className="md:hidden px-4 pb-4">
-                <h2 className="text-xl font-bold text-center mb-4 text-gray-800">
+                <h2 className="text-xl font-bold text-center mb-4 text-gray-800 pb-2">
                   {youtuber.name}
                 </h2>
                 <Slider {...sliderSettings}>
@@ -197,7 +203,7 @@ const YouTuberDetails = () => {
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.8 }}
                     >
-                                            <img
+                      <img
                         src={img}
                         alt={`${youtuber.name} - Image ${index + 1}`}
                         className="w-[90%] mx-auto h-[200px] md:h-[380px] rounded-[20px] object-contain"
@@ -213,7 +219,7 @@ const YouTuberDetails = () => {
               <div className="md:w-1/2">
                 {/* YouTuber Name (hidden on mobile since we show it above slider) */}
                 <motion.h1
-                  className="hidden md:block text-5xl font-extrabold text-gray-900 mb-6 text-center bg-gradient-to-r from-purple-500 to-indigo-600 bg-clip-text text-transparent"
+                  className="hidden md:block text-5xl font-extrabold text-gray-900 mb-6 text-center bg-gradient-to-r from-purple-500 to-indigo-600 bg-clip-text text-transparent pb-2"
                   initial={{ y: -50, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.8 }}
@@ -288,7 +294,7 @@ const YouTuberDetails = () => {
               </div>
               {/* Right Side: Desktop Image Slider */}
               <div className="hidden md:block md:w-1/2">
-                <h2 className="text-2xl font-bold text-center mb-4 text-gray-800">
+                <h2 className="text-2xl font-bold text-center mb-4 text-gray-800 pb-2">
                   {youtuber.name}
                 </h2>
                 <div className="md:px-4">
@@ -547,7 +553,7 @@ const YouTuberDetails = () => {
               transition={{ duration: 0.8, delay: 1.4 }}
             >
               <Link
-                to="/"
+                to="/indians-in-japan" // changed from "/" to "/indians-in-japan"
                 className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-full shadow-lg hover:from-cyan-600 hover:to-blue-700 transition-all duration-300 inline-flex items-center gap-2 text-sm md:text-base"
               >
                 <svg
@@ -564,7 +570,7 @@ const YouTuberDetails = () => {
                     d="M3 12l2-2m0 0l7-7 7 7m-9 2v10a2 2 0 002 2h4a2 2 0 002-2V14m-6 0h6"
                   />
                 </svg>
-                Back to Home
+                Back to previous section
               </Link>
             </motion.div>
           </div>

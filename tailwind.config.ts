@@ -82,6 +82,9 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontSize: {
+        xxs: ['0.625rem', { lineHeight: '0.875rem' }], // 10px
+      },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         raleway: ['Raleway', 'sans-serif'],

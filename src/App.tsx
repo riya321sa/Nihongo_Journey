@@ -8,7 +8,12 @@ import { AnimatePresence } from "framer-motion";
 
 // Components
 import Navbar from "./components/Navbar";
+import CherryBlossomsEffect from "./components/CherryBlossomsEffect";
 import Footer from "./components/Footer";
+import AuthModal from "./components/AuthModal";
+
+// Context
+import { AuthModalProvider, useAuthModal } from "./contexts/AuthModalContext";
 
 // Lazy-loaded Pages
 const HomePage = lazy(() => import("./pages/Index"));
@@ -17,12 +22,14 @@ const TravelPage = lazy(() => import("./pages/Travel"));
 const PlacesPage = lazy(() => import("./pages/Places"));
 const AreasPage = lazy(() => import("./pages/Areas"));
 const ContactPage = lazy(() => import("./pages/Contact"));
+const CuisinePage = lazy(() => import("./pages/Cuisine"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Chatbot = lazy(() => import("./pages/Chatbot"));
 
 // Lazy-loaded Components
 const IndiansInJapan = lazy(() => import("./components/IndiansInJapan"));
 const YouTuberDetails = lazy(() => import("./components/YouTuberDetails"));
+const FoodDetails = lazy(() => import("./components/FoodDetails"));
 const Language = lazy(() => import("./components/Language"));
 
 // Query Client Initialization
@@ -42,10 +49,12 @@ const AnimatedRoutes = () => {
         <Route path="/places" element={<PlacesPage />} />
         <Route path="/areas" element={<AreasPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/cuisine" element={<CuisinePage />} />
 
         {/* New Routes */}
         <Route path="/indians-in-japan" element={<IndiansInJapan />} />
-        <Route path="/youtubers/:id" element={<YouTuberDetails />} />
+        <Route path="/youtubers/:slug" element={<YouTuberDetails />} />
+        <Route path="/food/:id" element={<FoodDetails />} />
         <Route path="/learn/language-course" element={<Language />} />
 
         {/* Catch-all Route (must remain last) */}
@@ -55,35 +64,54 @@ const AnimatedRoutes = () => {
   );
 };
 
+const AppContent = () => {
+  const { isAuthModalOpen, authMode, closeModal } = useAuthModal();
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {/* Cherry Blossoms Effect */}
+      <CherryBlossomsEffect />
+
+      {/* Navbar */}
+      <Navbar />
+
+      {/* Main Content */}
+      <main className="flex-grow">
+        <Suspense fallback={<div />}>
+          <AnimatedRoutes />
+        </Suspense>
+      </main>
+
+      {/* Footer */}
+      <Footer />
+
+      {/* Chatbot */}
+      <Chatbot />
+
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={closeModal}
+        initialMode={authMode}
+      />
+    </div>
+  );
+}
+
 // App Component
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        {/* Toast Notifications */}
-        <Toaster />
-        <Sonner />
+        <AuthModalProvider>
+          {/* Toast Notifications */}
+          <Toaster />
+          <Sonner />
 
-        {/* Router Setup */}
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-          <div className="min-h-screen flex flex-col">
-            {/* Navbar */}
-            <Navbar />
-
-            {/* Main Content */}
-            <main className="flex-grow">
-              <Suspense fallback={<div />}>
-                <AnimatedRoutes />
-              </Suspense>
-            </main>
-
-            {/* Footer */}
-            <Footer />
-
-            {/* Chatbot */}
-            <Chatbot />
-          </div>
-        </BrowserRouter>
+          {/* Router Setup */}
+          <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+            <AppContent />
+          </BrowserRouter>
+        </AuthModalProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

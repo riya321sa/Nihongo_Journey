@@ -1,10 +1,26 @@
+import { useState } from "react";
 import SectionHeading from "../components/SectionHeading";
 import CardComponent from "../components/CardComponent";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
+import { Button } from "../components/ui/button";
 import Destinations from "../components/Destinations"; // Added import
 import BackToTopButton from "../components/BackToTopButton";
 
 const TravelPage = () => {
+  const [selectedLink, setSelectedLink] = useState<string | null>(null);
+  const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
+
+  const handleOpenLinkInModal = (url: string, title: string) => {
+    setSelectedLink(url);
+    setSelectedTitle(title);
+  };
+
+  const handleCloseLinkModal = () => {
+    setSelectedLink(null);
+    setSelectedTitle(null);
+  };
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -70,42 +86,42 @@ const TravelPage = () => {
                 title: "TOKYO (東京)",
                 description:
                   "Tokyo (東京) is Japan's capital and the world's most populous metropolis. It is also one of Japan's 47 prefectures, consisting of 23 central city wards, multiple cities, towns and villages west of the city center.",
-                externalLink: "https://www.japan-guide.com/e/e2164.html",
+                                externalLink: "https://en.wikipedia.org/wiki/Fukuoka",
               },
               {
                 image: "Osaka_City.jpg",
                 title: "OSAKA (大阪)",
                 description:
                   "Osaka (大阪) is Japan's second largest metropolitan area after Tokyo. It has been the economic powerhouse of the Kansai Region for many centuries. Osaka was formerly known as Naniwa.",
-                externalLink: "https://www.japan-guide.com/e/e2157.html",
+                externalLink: "https://en.wikipedia.org/wiki/Osaka",
               },
               {
                 image: "Yokohama.jpg",
                 title: "YOKOHAMA (横浜)",
                 description:
                   "Yokohama (横浜市) is the capital of Kanagawa Prefecture, Japan's largest city after Tokyo, located in the Kantō region of the main island of Honshū. It's known for its futuristic Minato Mirai waterfront district and harbor area.",
-                externalLink: "https://www.japan-guide.com/e/e2156.html",
+                                externalLink: "https://en.wikipedia.org/wiki/Osaka",
               },
               {
                 image: "https://wallpaperaccess.com/full/1611493.jpg",
                 title: "NAGOYA (名古屋)",
                 description:
                   "Nagoya (名古屋) is Japan's fourth most populated city after Tokyo, Yokohama and Osaka. It is the capital of Aichi Prefecture and the principal city of the Nobi plain, one of Honshu's three large plains and metropolitan centers.",
-                externalLink: "https://www.japan-guide.com/e/e2155.html",
+                                externalLink: "https://en.wikipedia.org/wiki/Yokohama",
               },
               {
                 image: "https://wallpaperaccess.com/full/1946131.jpg",
                 title: "SAPPORO (札幌)",
                 description:
                   "Sapporo (札幌) is the capital of Hokkaido and Japan's fifth largest city. Sapporo is also one of the nation's youngest major cities. Sapporo became world famous in 1972 when the Olympic Winter Games were held there.",
-                externalLink: "https://www.japan-guide.com/e/e2163.html",
+                                externalLink: "https://en.wikipedia.org/wiki/Nagoya",
               },
               {
                 image: "https://wallpaperaccess.com/full/1634914.jpg",
                 title: "FUKUOKA (福岡)",
                 description:
                   "Fukuoka (福岡) is Kyushu's largest and one of Japan's ten most populated cities. Fukuoka has been an important harbor city for centuries and was chosen by the Mongol invasion forces as their landing point in the 13th century.",
-                externalLink: "https://www.japan-guide.com/e/e2161.html",
+                                externalLink: "https://en.wikipedia.org/wiki/Sapporo",
               },
             ].map((city, index) => (
               <motion.div
@@ -118,7 +134,10 @@ const TravelPage = () => {
                   boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.1)",
                 }}
               >
-                <CardComponent {...city} />
+                <CardComponent
+                {...city}
+                onCardClick={(url, title) => handleOpenLinkInModal(url, title)}
+              />
               </motion.div>
             ))}
           </div>
@@ -163,14 +182,12 @@ const TravelPage = () => {
                   one of the best deals for international visitors planning to
                   explore multiple regions.
                 </p>
-                <a
-                  href="https://www.japan-guide.com/e/e2361.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={() => handleOpenLinkInModal('https://en.wikipedia.org/wiki/Japan_Rail_Pass', 'Japan Rail Pass')}
                   className="text-indigo-600 font-medium hover:underline"
                 >
                   Learn more about the Japan Rail Pass →
-                </a>
+                </button>
               </div>
             </div>
 
@@ -192,14 +209,12 @@ const TravelPage = () => {
                   exiting stations. These cards can also be used for purchases
                   at convenience stores and vending machines.
                 </p>
-                <a
-                  href="https://www.japan-guide.com/e/e2359_003.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={() => handleOpenLinkInModal('https://en.wikipedia.org/wiki/IC_card', 'IC Cards')}
                   className="text-indigo-600 font-medium hover:underline"
                 >
                   Learn more about IC Cards →
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -214,14 +229,12 @@ const TravelPage = () => {
                 trains reaching speeds up to 320 km/h (200 mph). The shinkansen
                 is known for its punctuality, comfort, and efficiency.
               </p>
-              <a
-                href="https://www.japan-guide.com/e/e2018.html"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                                  onClick={() => handleOpenLinkInModal('https://en.wikipedia.org/wiki/Shinkansen', 'Shinkansen Guide')}
                 className="text-indigo-600 font-medium hover:underline"
               >
                 Shinkansen Guide →
-              </a>
+              </button>
             </div>
 
             <div className="bg-white rounded-xl shadow-md p-6">
@@ -233,14 +246,12 @@ const TravelPage = () => {
                 makes getting around cities and regions convenient. Major cities
                 have comprehensive subway networks with English signage.
               </p>
-              <a
-                href="https://www.japan-guide.com/e/e2019.html"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                                  onClick={() => handleOpenLinkInModal('https://en.wikipedia.org/wiki/Public_transport_in_Japan', 'Local Transportation Guide')}
                 className="text-indigo-600 font-medium hover:underline"
               >
                 Local Transportation Guide →
-              </a>
+              </button>
             </div>
 
             <div className="bg-white rounded-xl shadow-md p-6">
@@ -250,14 +261,12 @@ const TravelPage = () => {
                 local buses serve areas not covered by trains. Ferries connect
                 Japan's many islands and can be a scenic travel option.
               </p>
-              <a
-                href="https://www.japan-guide.com/e/e2022.html"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                                  onClick={() => handleOpenLinkInModal('https://en.wikipedia.org/wiki/Bus_transport_in_Japan', 'Bus Travel Guide')}
                 className="text-indigo-600 font-medium hover:underline"
               >
                 Bus Travel Guide →
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -318,23 +327,19 @@ const TravelPage = () => {
                 transportation.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a
-                  href="https://www.japan-guide.com/e/e2279.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={() => handleOpenLinkInModal('https://en.wikipedia.org/wiki/Internet_in_Japan', 'Internet Access Guide')}
                   className="inline-flex items-center text-indigo-600 hover:underline"
                 >
                   Internet Access Guide
-                </a>
+                </button>
                 <span className="text-gray-400">|</span>
-                <a
-                  href="https://www.japan-guide.com/e/e2355.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={() => handleOpenLinkInModal('https://en.wikipedia.org/wiki/Communication_in_Japan', 'Communication Tips')}
                   className="inline-flex items-center text-indigo-600 hover:underline"
                 >
                   Communication Tips
-                </a>
+                </button>
               </div>
             </div>
 
@@ -346,14 +351,12 @@ const TravelPage = () => {
                 cards are increasingly accepted in tourist areas, hotels, and
                 larger establishments.
               </p>
-              <a
-                href="https://www.japan-guide.com/e/e2208.html"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                                  onClick={() => handleOpenLinkInModal('https://en.wikipedia.org/wiki/Japanese_yen', 'Currency & Money Guide')}
                 className="inline-flex items-center text-indigo-600 hover:underline"
               >
                 Currency & Money Guide
-              </a>
+              </button>
             </div>
           </div>
 
@@ -380,6 +383,50 @@ const TravelPage = () => {
         </div>
       </section>
       <BackToTopButton size="small" />
+
+      <AnimatePresence>
+        {selectedLink && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/80 flex items-center justify-center z-[999] p-4"
+            onClick={handleCloseLinkModal}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-full max-h-[95vh] flex flex-col relative overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-between items-center px-4 py-2 border-b bg-gray-50">
+                <h3 className="font-bold text-lg text-gray-800">
+                  Content Viewer{" "}
+                  {selectedTitle ? `- ${selectedTitle}` : ""}
+                </h3>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleCloseLinkModal}
+                  className="rounded-full hover:bg-gray-200"
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              <div className="flex-1 w-full h-full bg-gray-100">
+                <iframe
+                  src={selectedLink}
+                  className="w-full h-full border-0"
+                  title="Content Viewer"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation"
+                ></iframe>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

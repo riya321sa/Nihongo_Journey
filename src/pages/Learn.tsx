@@ -97,7 +97,10 @@ const LearnPage = () => {
             {["jlpt", "beginners", "resources", "language"].map((tab) => (
               <div key={tab} className="relative">
                 <Button
-                  onClick={() => setActiveTab(tab)}
+                  onClick={() => {
+                    setActiveTab(tab);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
                   className={`relative z-10 px-2 py-0 sm:px-3 sm:py-1 text-[9px] sm:text-xs rounded-full transition-colors duration-300 border whitespace-nowrap
                   ${
                     activeTab === tab
@@ -163,14 +166,14 @@ const LearnPage = () => {
                   className="w-full max-w-full h-auto"
                 />
                 <div className="p-6">
-                  <p className="mb-4">
+                  <p className="mb-4 text-justify">
                     N4 and N5 measure the level of understanding of basic
                     Japanese mainly learned in class. N1 and N2 measure the
                     level of understanding of Japanese used in a broad range of
                     scenes in actual everyday life. N3 is a bridging level
                     between N1/N2 and N4/N5.
                   </p>
-                  <p>
+                  <p className="text-justify">
                     Linguistic competence required for the JLPT is expressed in
                     terms of language activities, such as Reading and Listening,
                     as shown in the table below.
@@ -212,7 +215,7 @@ const LearnPage = () => {
                     description:
                       "Requires reading 300 kanji and knowing about 1,500 vocabulary words.",
                     externalLink:
-                      "https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/preview",
+                      "https://drive.google.com/file/d/1rRQd9ZTfn8fmRYY0zPZVsySvegdG9b2l/preview",
                   },
                   {
                     image:
@@ -258,16 +261,22 @@ const LearnPage = () => {
                     Visit the official JLPT website for test dates and sample
                     questions.
                   </p>
-                  <motion.a
-                    href="https://www.jlpt.jp/e/index.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button-primary"
+                  <motion.div
                     whileHover={{ scale: 1.1 }}
                     transition={{ duration: 0.3 }}
                   >
-                    Visit Official JLPT Site
-                  </motion.a>
+                    <Button
+                      onClick={() =>
+                        handleOpenJlptLinkInModal(
+                          "https://www.jlpt.jp/e/index.cgi",
+                          "Official JLPT Site"
+                        )
+                      }
+                      className="button-primary"
+                    >
+                      Visit Official JLPT Site
+                    </Button>
+                  </motion.div>
                 </motion.div>
               </div>
             </div>
@@ -309,7 +318,7 @@ const LearnPage = () => {
                   description:
                     "Comprehensive guide for absolute beginners with basic phrases and vocabulary.",
                   externalLink:
-                    "https://drive.google.com/file/d/1V5VB6F2aSNmrpXw2_9P-9xnoFyLswH-e/preview",
+                    "https://drive.google.com/file/d/1nuJfKRP3dvMW4v4enLyJHQLXcrJzXzIU/preview",
                 },
                 {
                   image: "https://i.ytimg.com/vi/nha3pLrmvjI/hq720.jpg",
@@ -371,6 +380,20 @@ const LearnPage = () => {
                 ))}
               </ul>
             </motion.div>
+          </div>
+        </motion.section>
+      )}
+
+      {/* Language Course Content */}
+      {activeTab === "language" && (
+        <motion.section
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="py-16 px-4 bg-gradient-to-b from-white to-gray-50"
+        >
+          <div className="max-w-7xl mx-auto">
+            <Language />
           </div>
         </motion.section>
       )}
@@ -576,7 +599,7 @@ const LearnPage = () => {
                     asChild
                   >
                     <a
-                      href="https://chat.whatsapp.com/JZu3yXhmwqMCoFxc9XZvKM"
+                      href="https://chat.whatsapp.com/JXg1NAqgCKe6QPlr7K5xEq?mode=wwc"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -586,20 +609,6 @@ const LearnPage = () => {
                 </motion.div>
               </div>
             </motion.div>
-          </div>
-        </motion.section>
-      )}
-
-      {/* Language Course Content */}
-      {activeTab === "language" && (
-        <motion.section
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="py-16 px-4 bg-gradient-to-b from-white to-gray-50"
-        >
-          <div className="max-w-7xl mx-auto">
-            <Language />
           </div>
         </motion.section>
       )}
@@ -739,10 +748,10 @@ const LearnPage = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-5xl max-h-[95vh] flex flex-col relative overflow-hidden"
+              className="bg-white rounded-xl shadow-2xl w-full h-full max-w-4xl max-h-[95vh] flex flex-col relative overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex justify-between items-center p-4 border-b bg-gray-50">
+              <div className="flex justify-between items-center py-2 px-4 border-b bg-gray-50">
                 <h3 className="font-bold text-lg text-gray-800">
                   JLPT Course Viewer
                 </h3>
@@ -752,10 +761,10 @@ const LearnPage = () => {
                   onClick={handleCloseJlptLinkModal}
                   className="rounded-full hover:bg-gray-200"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-6 h-6" />
                 </Button>
               </div>
-              <div className="flex-1 w-full h-full bg-gray-100">
+              <div className="flex-1 w-full h-full bg-gray-100 overflow-x-hidden">
                 <iframe
                   src={selectedJlptLink}
                   className="w-full h-full border-0"

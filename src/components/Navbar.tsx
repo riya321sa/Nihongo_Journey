@@ -11,10 +11,8 @@ import {
   MapPin,
   Mail,
   Search,
-  GraduationCap,
-  BookCopy,
-  Globe,
-  Building,
+  LogOut,
+  Utensils,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
@@ -22,230 +20,50 @@ import {
   NavigationMenu,
   NavigationMenuList,
   NavigationMenuItem,
-  NavigationMenuTrigger,
-  NavigationMenuContent,
   NavigationMenuLink,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { auth } from "@/lib/firebase";
+import { onAuthStateChanged, signOut, User } from "firebase/auth";
+import { useAuthModal } from "../contexts/AuthModalContext";
 
-// Data structure for destinations by region
-const regions = [
-  {
-    name: "Hokkaido",
-    destinations: [
-      { name: "Sapporo", url: "https://www.japan-guide.com/e/e2163.html" },
-    ],
-  },
-  {
-    name: "Tohoku",
-    destinations: [
-      { name: "Sendai", url: "https://www.japan-guide.com/e/e5150.html" },
-    ],
-  },
-  {
-    name: "Kanto",
-    destinations: [
-      { name: "Tokyo", url: "https://www.japan-guide.com/e/e2164.html" },
-      { name: "Yokohama", url: "https://www.japan-guide.com/e/e2156.html" },
-      { name: "Saitama", url: "https://en.japantravel.com/saitama" },
-    ],
-  },
-  {
-    name: "Kansai",
-    destinations: [
-      { name: "Osaka", url: "https://www.japan-guide.com/e/e2157.html" },
-      { name: "Kyoto", url: "https://www.japan-guide.com/e/e2158.html" },
-      { name: "Nara", url: "https://www.japan-guide.com/e/e2165.html" },
-    ],
-  },
-  {
-    name: "Chugoku",
-    destinations: [
-      { name: "Hiroshima", url: "https://www.japan-guide.com/e/e2160.html" },
-    ],
-  },
-  {
-    name: "Kyushu",
-    destinations: [
-      { name: "Nagasaki", url: "https://www.japan-guide.com/e/e2162.html" },
-    ],
-  },
-];
+interface SearchableItem {
+  regex: RegExp;
+  internalPath: string;
+}
 
-const searchableItems = [
-  // Most specific first
-  // Courses
-  {
-    regex: /n1|jlpt 1|jlpt n1/i,
-    url: "https://drive.google.com/file/d/1Xhu7BJV7Iur5MFTCR7icvQnQRzaY2NQ_/view?usp=sharing",
-    internalPath: "/learn",
-  },
-  {
-    regex: /n2|jlpt 2|jlpt n2/i,
-    url: "https://drive.google.com/file/d/1Xq3abGiV4yR0ZMk6pII1UN_46xxQbPAJ/view?usp=drive_link",
-    internalPath: "/learn",
-  },
-  {
-    regex: /n3|jlpt 3|jlpt n3/i,
-    url: "https://drive.google.com/file/d/1ZpJrnG593XgiUcqtu7VMwWgZAtybzlOQ/view?usp=sharing",
-    internalPath: "/learn",
-  },
-  {
-    regex: /n4|jlpt 4|jlpt n4/i,
-    url: "https://drive.google.com/file/d/1UJYOGGcGOTv8_N7Slk0D8EEfW94Vf5dw/view?usp=drivesdk",
-    internalPath: "/learn",
-  },
-  {
-    regex: /n5|jlpt 5|jlpt n5/i,
-    url: "https://drive.google.com/file/d/1VKWTSLRO441fbNuicU8OkVYoU_htGBYZ/view?usp=drivesdk",
-    internalPath: "/learn",
-  },
-  {
-    regex: /beginner|newbie|from scratch/i,
-    url: "https://drive.google.com/file/d/1VNqheM7AI1TYL-Mow3mCHcCXPL_mk-nw/view?usp=sharing",
-    internalPath: "/learn",
-  },
-  {
-    regex: /alphabet|hiragana|katakana|kanji|writing/i,
-    url: "https://drive.google.com/file/d/1_FgeXtrY8S-JRY7rhC3uIxyKxQGHYeVK/view?usp=sharing",
-    internalPath: "/learn",
-  },
-
-  // Destinations
-  {
-    regex: /tokyo/i,
-    url: "https://www.japan-guide.com/e/e2164.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /osaka/i,
-    url: "https://www.japan-guide.com/e/e2157.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /yokohama/i,
-    url: "https://www.japan-guide.com/e/e2156.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /kyoto/i,
-    url: "https://www.japan-guide.com/e/e2158.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /saitama/i,
-    url: "https://en.japantravel.com/saitama",
-    internalPath: "/travel",
-  },
-  {
-    regex: /hiroshima/i,
-    url: "https://www.japan-guide.com/e/e2160.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /sendai/i,
-    url: "https://www.japan-guide.com/e/e5150.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /sapporo/i,
-    url: "https://www.japan-guide.com/e/e2163.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /nagasaki/i,
-    url: "https://www.japan-guide.com/e/e2162.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /nara/i,
-    url: "https://www.japan-guide.com/e/e2165.html",
-    internalPath: "/travel",
-  },
-
-  // Interests
-  {
-    regex: /accommodation|hotel|stay|ryokan/i,
-    url: "https://www.japan-guide.com/e/e2025.html",
-    internalPath: "/travel",
-  },
-  {
-    regex: /food|eat|restaurant|cuisine|ramen|sushi/i,
-    url: "https://www.worldtravelguide.net/guides/asia/japan/food-and-drink/",
-    internalPath: "/travel",
-  },
-  {
-    regex: /things to do|activities|attractions|what to do/i,
-    url: "https://traveltriangle.com/blog/things-to-do-in-japan/",
-    internalPath: "/travel",
-  },
-  {
-    regex: /culture|tradition|etiquette|festival|matsuri/i,
-    url: "https://www.insidejapantours.com/japanese-culture/",
-    internalPath: "/travel",
-  },
-
-  // General Pages (less specific, so they go last)
-  { regex: /learn|study|course|lesson|jlpt|language/i, internalPath: "/learn" },
-  {
-    regex: /travel|trip|destination|city|cities|guide|tour/i,
-    internalPath: "/travel",
-  },
-  {
-    regex: /place|places|iconic|landmark|spot|location/i,
-    internalPath: "/places",
-  },
-  {
-    regex: /area|areas|region|hokkaido|kanto|kansai|prefecture/i,
-    internalPath: "/areas",
-  },
-  {
-    regex: /contact|connect|community|whatsapp|social|help/i,
-    internalPath: "/contact",
-  },
-  { regex: /home|main|index/i, internalPath: "/" },
-];
-
-const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
-  return (
-    <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className
-          )}
-          {...props}
-        >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
-        </a>
-      </NavigationMenuLink>
-    </li>
-  );
-});
-ListItem.displayName = "ListItem";
-
-const Navbar = () => {
+const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [user, setUser] = useState<User | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const { openModal } = useAuthModal();
 
-  const normalizedPathname = location.pathname.endsWith('/') && location.pathname !== '/'
-    ? location.pathname.slice(0, -1)
-    : location.pathname;
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
 
-  // Disable the browser's default scroll restoration to ensure the page
-  // always loads at the top.
+  const handleLogout = () => {
+    signOut(auth).catch((error) => console.error("Logout Error:", error));
+  };
+
+  const normalizedPathname =
+    location.pathname.endsWith("/") && location.pathname !== "/"
+      ? location.pathname.slice(0, -1)
+      : location.pathname;
+
   useEffect(() => {
     if (window.history.scrollRestoration) {
       window.history.scrollRestoration = "manual";
@@ -253,38 +71,64 @@ const Navbar = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  // Scroll to the top whenever the location changes
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
-  // Close mobile menu when changing routes
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  // Function to close the mobile menu
   const closeMenu = () => setIsOpen(false);
 
-  // Handle search input
-  const handleSearch = (e) => {
+  const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
 
     const query = searchQuery.toLowerCase();
 
+    const searchableItems: SearchableItem[] = [
+      { regex: /home/i, internalPath: "/" },
+      {
+        regex:
+          /learn|teach|courses|course|study|jlpt|N5|N4|N3|N2|N1|learning|/i,
+        internalPath: "/learn",
+      },
+      { regex: /language/i, internalPath: "/learn/language-course" },
+      { regex: /course/i, internalPath: "/learn/language-course" },
+      {
+        regex:
+          /travel|cities|city|tokyo|Yokohama|sapporo|nagoya|Fukuoka|destinations|destination|Transportation Guide|Transportation|prefectures|subway/i,
+        internalPath: "/travel",
+      },
+      {
+        regex:
+          /places|bullet train|train|okinawa|kyoto|mount fuji|FUSHIMI INARI SHRINE|Osaka|Nara|Tokyo Skytree|Dotonbori/i,
+        internalPath: "/places",
+      },
+      { regex: /areas|area/i, internalPath: "/areas" },
+      { regex: /cuisine/i, internalPath: "/cuisine" },
+      {
+        regex: /food|fooding|foods|eat|eating|eatables/i,
+        internalPath: "/cuisine",
+      },
+      {
+        regex:
+          /contact|whatsapp|connect|collabrate|collaboration|call|Social Media|community/i,
+        internalPath: "/contact",
+      },
+      { regex: /indians|india/i, internalPath: "/indians-in-japan" },
+      { regex: /japan/i, internalPath: "/travel" },
+    ];
+
     for (const item of searchableItems) {
       if (item.regex.test(query)) {
-        if (item.url) {
-          window.open(item.url, "_blank");
-        }
         navigate(item.internalPath);
         setSearchQuery("");
         return;
       }
     }
 
-    // Fallback if no match
     alert(`Please try to take help from the Assistant`);
     setSearchQuery("");
   };
@@ -295,10 +139,9 @@ const Navbar = () => {
   return (
     <header className="relative z-50">
       <nav className="fixed top-0 left-0 z-40 w-full h-14 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="w-full max-w-7xl mx-auto px-3">
           <div className="flex items-center justify-between h-14">
-            {/* Logo */}
-            <div className="flex-shrink-0 flex items-center">
+            <div className="flex-shrink-0 flex items-center mr-12">
               <Link
                 to="/"
                 className="flex items-center gap-1"
@@ -315,113 +158,168 @@ const Navbar = () => {
               </Link>
             </div>
 
-            {/* Desktop navigation */}
-            <div className="hidden md:flex items-center gap-4">
-              <NavigationMenu>
-                <NavigationMenuList>
-                  <NavigationMenuItem>
-                    <Link
-                      to="/"
-                      className={cn(
-                        navigationMenuTriggerStyle(),
-                        "rounded-full",
-                        normalizedPathname === "/"
-                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                          : ""
-                      )}
-                      
-                    >
-                      Home
-                    </Link>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <Link
-                      to="/learn"
-                      className={cn(
-                        navigationMenuTriggerStyle(),
-                        "rounded-full",
-                        normalizedPathname === "/learn"
-                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                          : ""
-                      )}
-                      
-                    >
-                      Learn
-                    </Link>
-                  </NavigationMenuItem>
+            <div className="hidden md:flex flex-grow items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <NavigationMenu>
+                  <NavigationMenuList>
+                    <NavigationMenuItem>
+                      <Link
+                        to="/"
+                        className={cn(
+                          navigationMenuTriggerStyle(),
+                          "rounded-full",
+                          normalizedPathname === "/"
+                            ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                            : ""
+                        )}
+                      >
+                        Home
+                      </Link>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem>
+                      <Link
+                        to="/learn"
+                        className={cn(
+                          navigationMenuTriggerStyle(),
+                          "rounded-full",
+                          normalizedPathname === "/learn"
+                            ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                            : ""
+                        )}
+                      >
+                        Learn
+                      </Link>
+                    </NavigationMenuItem>
 
-                  <NavigationMenuItem>
-                    <Link
-                      to="/places"
-                      className={cn(
-                        navigationMenuTriggerStyle(),
-                        "rounded-full",
-                        normalizedPathname === "/places"
-                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                          : ""
-                      )}
-                      
-                    >
-                      Places
-                    </Link>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <Link
-                      to="/areas"
-                      className={cn(
-                        navigationMenuTriggerStyle(),
-                        "rounded-full",
-                        normalizedPathname === "/areas"
-                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                          : ""
-                      )}
-                      
-                    >
-                      Areas
-                    </Link>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <Link
-                      to="/contact"
-                      className={cn(
-                        navigationMenuTriggerStyle(),
-                        "rounded-full",
-                        normalizedPathname === "/contact"
-                          ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                          : ""
-                      )}
-                      
-                    >
-                      Contact
-                    </Link>
-                  </NavigationMenuItem>
-                </NavigationMenuList>
-              </NavigationMenu>
-              <br />
-              <form
-                onSubmit={handleSearch}
-                className="relative flex w-full items-center"
-              >
-                <Input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search..."
-                  className="w-full rounded-full border border-gray-300 bg-slate-100 py-2 pl-10 pr-16 text-gray-800 shadow-sm placeholder:text-gray-400 transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
-                />
-                <div className="absolute left-3 text-gray-500">
-                  <Search size={18} />
-                </div>
-                <Button
-                  type="submit"
-                  className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:scale-105 hover:shadow-lg"
+                    <NavigationMenuItem>
+                      <Link
+                        to="/places"
+                        className={cn(
+                          navigationMenuTriggerStyle(),
+                          "rounded-full",
+                          normalizedPathname === "/places"
+                            ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                            : ""
+                        )}
+                      >
+                        Places
+                      </Link>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem>
+                      <Link
+                        to="/areas"
+                        className={cn(
+                          navigationMenuTriggerStyle(),
+                          "rounded-full",
+                          normalizedPathname === "/areas"
+                            ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                            : ""
+                        )}
+                      >
+                        Areas
+                      </Link>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem>
+                      <Link
+                        to="/cuisine"
+                        className={cn(
+                          navigationMenuTriggerStyle(),
+                          "rounded-full",
+                          normalizedPathname === "/cuisine"
+                            ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                            : ""
+                        )}
+                      >
+                        Cuisine
+                      </Link>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem>
+                      <Link
+                        to="/contact"
+                        className={cn(
+                          navigationMenuTriggerStyle(),
+                          "rounded-full",
+                          normalizedPathname === "/contact"
+                            ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                            : ""
+                        )}
+                      >
+                        Contact
+                      </Link>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+                <form
+                  onSubmit={handleSearch}
+                  className="relative flex w-full items-center"
                 >
-                  Go
-                </Button>
-              </form>
+                  <Input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search..."
+                    className="w-full rounded-full border border-gray-300 bg-slate-100 py-2 pl-10 pr-16 text-gray-800 shadow-sm placeholder:text-gray-400 transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-400"
+                  />
+                  <div className="absolute left-3 text-gray-500">
+                    <Search size={18} />
+                  </div>
+                  <Button
+                    type="submit"
+                    className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:scale-105 hover:shadow-lg"
+                  >
+                    Go
+                  </Button>
+                </form>
+              </div>
+              <div className="flex items-center gap-2 ml-auto">
+                {user ? (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        className="flex items-center gap-2 rounded-full"
+                      >
+                        <img
+                          src={user.photoURL || "/placeholder.svg"}
+                          alt={user.displayName || "User"}
+                          className="w-8 h-8 rounded-full"
+                        />
+                        <span className="hidden sm:inline">
+                          {user.displayName || "User"}
+                        </span>
+                        <ChevronDown className="w-4 h-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem
+                        onClick={handleLogout}
+                        className="text-black hover:text-black focus:text-black"
+                      >
+                        <LogOut className="mr-2 h-4 w-4" />
+                        <span>Logout</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : (
+                  <>
+                    <Button
+                      onClick={() => openModal("login")}
+                      variant="outline"
+                      className="rounded-full"
+                    >
+                      Login
+                    </Button>
+                    <Button
+                      onClick={() => openModal("signup")}
+                      className="rounded-full"
+                    >
+                      Sign Up
+                    </Button>
+                  </>
+                )}
+              </div>
             </div>
 
-            {/* Mobile menu button */}
             <div className="md:hidden">
               <button
                 onClick={() => setIsOpen(!isOpen)}
@@ -438,7 +336,6 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -456,7 +353,7 @@ const Navbar = () => {
                 transition: { ease: "easeIn", duration: 0.25 },
               }}
               transition={{ type: "spring", stiffness: 260, damping: 30 }}
-              className="fixed top-0 right-0 h-full w-full max-w-[200px] bg-white dark:bg-gray-900 shadow-2xl"
+              className="fixed top-0 right-0 h-full w-full max-w-[250px] bg-white dark:bg-gray-900 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex justify-between items-center px-3 py-4 border-b dark:border-gray-700">
@@ -469,7 +366,7 @@ const Navbar = () => {
                 <nav className="flex flex-col gap-2">
                   <Link
                     to="/"
-                    onClick={() => { closeMenu(); }}
+                    onClick={closeMenu}
                     className={cn(
                       mobileNavLinkStyle,
                       normalizedPathname === "/"
@@ -482,7 +379,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     to="/learn"
-                    onClick={() => { closeMenu(); }}
+                    onClick={closeMenu}
                     className={cn(
                       mobileNavLinkStyle,
                       normalizedPathname === "/learn"
@@ -495,7 +392,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     to="/travel"
-                    onClick={() => { closeMenu(); }}
+                    onClick={closeMenu}
                     className={cn(
                       mobileNavLinkStyle,
                       normalizedPathname === "/travel"
@@ -508,7 +405,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     to="/places"
-                    onClick={() => { closeMenu(); }}
+                    onClick={closeMenu}
                     className={cn(
                       mobileNavLinkStyle,
                       normalizedPathname === "/places"
@@ -521,7 +418,7 @@ const Navbar = () => {
                   </Link>
                   <Link
                     to="/areas"
-                    onClick={() => { closeMenu(); }}
+                    onClick={closeMenu}
                     className={cn(
                       mobileNavLinkStyle,
                       normalizedPathname === "/areas"
@@ -533,8 +430,21 @@ const Navbar = () => {
                     <span>Areas</span>
                   </Link>
                   <Link
+                    to="/cuisine"
+                    onClick={closeMenu}
+                    className={cn(
+                      mobileNavLinkStyle,
+                      normalizedPathname === "/cuisine"
+                        ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
+                        : ""
+                    )}
+                  >
+                    <Utensils className="mr-3 h-5 w-5 flex-shrink-0" />
+                    <span>Cuisine</span>
+                  </Link>
+                  <Link
                     to="/contact"
-                    onClick={() => { closeMenu(); }}
+                    onClick={closeMenu}
                     className={cn(
                       mobileNavLinkStyle,
                       normalizedPathname === "/contact"
@@ -545,6 +455,43 @@ const Navbar = () => {
                     <Mail className="mr-3 h-5 w-5 flex-shrink-0" />
                     <span>Contact</span>
                   </Link>
+                  <div className="flex items-center gap-2 pt-4">
+                    {user ? (
+                      <Button
+                        onClick={() => {
+                          handleLogout();
+                          closeMenu();
+                        }}
+                        variant="outline"
+                        className="w-full"
+                      >
+                        <LogOut className="mr-2 h-4 w-4" />
+                        Logout
+                      </Button>
+                    ) : (
+                      <>
+                        <Button
+                          onClick={() => {
+                            openModal("login");
+                            closeMenu();
+                          }}
+                          variant="outline"
+                          className="w-full"
+                        >
+                          Login
+                        </Button>
+                        <Button
+                          onClick={() => {
+                            openModal("signup");
+                            closeMenu();
+                          }}
+                          className="w-full"
+                        >
+                          Sign Up
+                        </Button>
+                      </>
+                    )}
+                  </div>
                 </nav>
               </div>
             </motion.div>
@@ -552,7 +499,6 @@ const Navbar = () => {
         )}
       </AnimatePresence>
 
-      {/* Responsive spacer for fixed navbars */}
       <div className="h-14"></div>
     </header>
   );
