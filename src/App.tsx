@@ -11,6 +11,7 @@ import Navbar from "./components/Navbar";
 import CherryBlossomsEffect from "./components/CherryBlossomsEffect";
 import Footer from "./components/Footer";
 import AuthModal from "./components/AuthModal";
+import AIBot from "./components/AIBot";
 
 // Context
 import { AuthModalProvider, useAuthModal } from "./contexts/AuthModalContext";
@@ -87,6 +88,7 @@ const AppContent = () => {
 
       {/* Chatbot */}
       <Chatbot />
+      {/* <AIBot /> */}
 
       <AuthModal
         isOpen={isAuthModalOpen}
@@ -95,7 +97,7 @@ const AppContent = () => {
       />
     </div>
   );
-}
+};
 
 // App Component
 const App = () => {
@@ -108,7 +110,9 @@ const App = () => {
           <Sonner />
 
           {/* Router Setup */}
-          <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <BrowserRouter
+            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+          >
             <AppContent />
           </BrowserRouter>
         </AuthModalProvider>

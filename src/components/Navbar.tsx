@@ -91,34 +91,35 @@ const Navbar: React.FC = () => {
       { regex: /home/i, internalPath: "/" },
       {
         regex:
-          /learn|teach|courses|course|study|jlpt|N5|N4|N3|N2|N1|learning|/i,
+          /learn|teach|courses|course|study|jlpt|N5|N4|N3|N2|N1|learning|language/i,
         internalPath: "/learn",
       },
-      { regex: /language/i, internalPath: "/learn/language-course" },
-      { regex: /course/i, internalPath: "/learn/language-course" },
+      { regex: /language course/i, internalPath: "/learn/language-course" },
       {
         regex:
-          /travel|cities|city|tokyo|Yokohama|sapporo|nagoya|Fukuoka|destinations|destination|Transportation Guide|Transportation|prefectures|subway/i,
+          /travel|cities|city|tokyo|yokohama|sapporo|nagoya|fukuoka|destinations|destination|transportation guide|transportation|prefectures|subway|japan/i,
         internalPath: "/travel",
       },
       {
         regex:
-          /places|bullet train|train|okinawa|kyoto|mount fuji|FUSHIMI INARI SHRINE|Osaka|Nara|Tokyo Skytree|Dotonbori/i,
+          /places|places|bullet train|train|okinawa|kyoto|mount fuji|fushimi inari shrine|osaka|nara|tokyo skytree|dotonbori|hokkaido|chubu|chugoku|kansai|kanto|shikoku|tohoku/i,
         internalPath: "/places",
       },
       { regex: /areas|area/i, internalPath: "/areas" },
-      { regex: /cuisine/i, internalPath: "/cuisine" },
       {
-        regex: /food|fooding|foods|eat|eating|eatables/i,
+        regex:
+          /cuisine|food|fooding|foods|eat|eating|eatables|ramen|sushi|tempura|udon|soba|yakitori|sashimi|gyoza|tonkatsu|kare raisu|okonomiyaki|shabu-shabu|sukiyaki|miso soup|onigiri|takoyaki|unagi|yakisoba/i,
         internalPath: "/cuisine",
       },
       {
         regex:
-          /contact|whatsapp|connect|collabrate|collaboration|call|Social Media|community/i,
+          /contact|whatsapp|connect|collabrate|collaboration|call|social media|community/i,
         internalPath: "/contact",
       },
-      { regex: /indians|india/i, internalPath: "/indians-in-japan" },
-      { regex: /japan/i, internalPath: "/travel" },
+      {
+        regex: /indians|india|indians in japan/i,
+        internalPath: "/indians-in-japan",
+      },
     ];
 
     for (const item of searchableItems) {

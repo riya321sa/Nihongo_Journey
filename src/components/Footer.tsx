@@ -172,7 +172,7 @@ const Footer = () => {
             © {new Date().getFullYear()} Nihongo Journey. All Rights Reserved.
           </p>
           <p className="text-xs sm:text-sm text-white mt-2">
-            Made with ❤️ in India by Raj Soni
+            Made with ❤️ in India by Raj Soni and Riya Saini
           </p>
         </div>
       </div>

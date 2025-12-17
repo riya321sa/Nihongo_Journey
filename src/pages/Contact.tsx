@@ -339,7 +339,16 @@ const ContactPage = () => {
                   className="flex items-center justify-center gap-2 px-1 py-1 rounded-lg hover:bg-gray-100 transition-colors text-sm"
                 >
                   <Linkedin className="text-[#0077B5] h-5 w-5" />
-                  <span>LinkedIn</span>
+                  <span>Raj Soni - LinkedIn</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/riya-saini-5096b9236/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-1 py-1 rounded-lg hover:bg-gray-100 transition-colors text-sm"
+                >
+                  <Linkedin className="text-[#0077B5] h-5 w-5" />
+                  <span>Riya Saini - LinkedIn</span>
                 </a>
                 <a
                   href="https://raj-soni-portfolio-site.netlify.app"

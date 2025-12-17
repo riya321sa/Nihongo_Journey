@@ -102,8 +102,6 @@ const HomePage = () => {
     []
   );
 
-
-
   useEffect(() => {
     if (heroImages.length > 0) {
       const links: HTMLLinkElement[] = [];
@@ -121,8 +119,6 @@ const HomePage = () => {
       };
     }
   }, [heroImages]);
-
-
 
   useEffect(() => {
     if (heroImages.length > 0) {
@@ -478,7 +474,7 @@ const HomePage = () => {
           <div className="mt-12 text-center">
             <Link
               to="/cuisine"
-              className="glass-button group inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full font-medium text-black relative overflow-hidden text-sm mt-2 sm:mt-0"
+              className="glass-button group inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full font-medium text-black relative overflow-hidden text-sm mt-2 sm:mt-0 shadow-xl hover:shadow-2xl transition-shadow duration-300 ease-in-out"
             >
               <span className="z-10">View All Cuisine</span>
               <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 z-10" />
@@ -592,6 +588,33 @@ const HomePage = () => {
 .glass-button:hover {
   transform: scale(1.05);
   background: rgba(255, 255, 255, 0.25);
+}
+
+/* --- Bot image: prefer /AI_Bot.png and hide duplicate /AI_Bot_Image.png --- */
+/* If your markup accidentally includes both filenames, this makes only /AI_Bot.png visible. */
+/* Hide alternate filename completely to avoid duplicate visuals */
+img[src="/AI_Bot_Image.png"] {
+  display: none !important;
+}
+
+/* Style the single visible bot image without increasing the button layout size */
+img[src="/AI_Bot.png"] {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: center center;
+  transform: scale(1.20); /* tweak the zoom level as needed (e.g. 1.15, 1.25) */
+  transition: transform 200ms ease-in-out;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Ensure common button containers crop the zoomed image (prevent layout growth) */
+button img[src="/AI_Bot.png"],
+.aibot-button img[src="/AI_Bot.png"] {
+  display: block;
+  overflow: hidden;
 }
 `}</style>
         </div>

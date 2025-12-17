@@ -1456,7 +1456,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(IT jobs in japan|IT Jobs|IT Job|IT|Engineer|Software|Software Engineer|software jobs japan|programmer jobs japan|developer japan|engineer japan)/i,
+          /(IT jobs in japan|IT Jobs|IT|Engineer|Software|IT Job|Job in japan|Jobs in japan|Software Engineer|software jobs japan|programmer jobs japan|developer japan|engineer japan)/i,
         response: (
           <span>
             👨‍💻 IT Jobs in Japan are in high demand! <br />
@@ -1481,7 +1481,8 @@ const Chatbot = () => {
         action: () => setCurrentTopic("jobs"),
       },
       {
-        regex: /(work in japan|how to work in japan|japan job search)/i,
+        regex:
+          /(work in japan|how to work in japan|find jos|japan job search)/i,
         response: (
           <span>
             💼 Working in Japan: <br />
@@ -1711,7 +1712,7 @@ const Chatbot = () => {
       // Work culture in Japan
       {
         regex:
-          /(work culture in japan|jobs in japan|working in japan|office life japan)/i,
+          /(work culture in japan|company|companies|work|working in japan|office life japan)/i,
         response: (
           <span>
             💼 Japan’s work culture is known for{" "}
@@ -2394,7 +2395,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(working in japan|japan work culture|work culture|japan's work culture|jobs in japan|japanese offices)/i,
+          /(working in japan|japan work culture|work culture|japan's work culture|japanese offices)/i,
         response: (
           <span>
             Japan is famous for its <strong>work culture</strong> 💼 —
@@ -4137,7 +4138,7 @@ const Chatbot = () => {
             <div className="flex items-center gap-3">
               <img src="/Bot.png" alt="Bot" className="w-8 h-8 rounded-full" />
               <h3 className="text-white font-semibold text-sm">
-                Nihongo Assistant
+                Nihongo Assistant (FAQ Bot)
               </h3>
             </div>
             <button
