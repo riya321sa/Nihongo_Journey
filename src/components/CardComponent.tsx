@@ -48,7 +48,7 @@ const CardComponent = ({
 
   return onCardClick && externalLink ? ( // If onCardClick is provided and there's an externalLink
     <div
-      onClick={() => onCardClick(externalLink)}
+      onClick={() => onCardClick(externalLink, title)}
       className={wrapperClassName + " cursor-pointer"} // Add cursor-pointer for visual feedback
     >
       {cardContent}

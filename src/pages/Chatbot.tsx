@@ -252,7 +252,7 @@ const Chatbot = () => {
   const [hasWelcomed, setHasWelcomed] = useState(false);
   const [failCount, setFailCount] = useState(0);
   const [currentSuggestions, setCurrentSuggestions] = useState<Suggestion[]>(
-    []
+    [],
   );
   const [nextSuggestionIndex, setNextSuggestionIndex] = useState(0);
   const [showNotification, setShowNotification] = useState(false);
@@ -446,6 +446,37 @@ const Chatbot = () => {
     const responsePromise = (async () => {
       if (!userName) {
         const lowerInput = text.toLowerCase();
+
+        // Try to extract the name.
+        const nameMatch = text.match(/(?:my name is|i am|i'm|call me)\s+(.+)/i);
+        const words = text.trim().split(/\s+/);
+        let name: string | null = null;
+
+        if (nameMatch && nameMatch[1]) {
+          name = nameMatch[1].trim();
+        } else if (words.length <= 3) {
+          const isQueryLike =
+            /(^my name$)|(^my name is$)|(^i am$)|(^i'm$)|(^call me$)/i.test(
+              text.trim(),
+            );
+          if (!isQueryLike) {
+            name = text;
+          }
+        }
+
+        if (name) {
+          // Capitalize the first letter of the name
+          name = name.charAt(0).toUpperCase() + name.slice(1);
+
+          setUserName(name);
+          return (
+            <span>
+              Nice to meet you, {name}. How can I assist you today? (Try
+              "learn", "travel", "places", "food" or "connect"!)
+            </span>
+          );
+        }
+
         const botResponse = checkSpecificResponses(lowerInput);
 
         if (botResponse) {
@@ -453,39 +484,8 @@ const Chatbot = () => {
           return botResponse;
         }
 
-        const isUnwilling =
-          /(no|nope|nah|why|don't want|not telling|anonymous|na|skip|I will not tell you|skip|private|personal|i'd rather not|no thanks|just continue)/i.test(
-            lowerInput
-          );
-
-        if (isUnwilling) {
-          setUserName("Friend"); // Set a generic name to proceed
-          return (
-            <span>
-              Okay, Please let me know how I can assist you. (Try "learn",
-              "travel", or "connect"!)
-            </span>
-          );
-        }
-
-        const nameMatch = text.match(/(?:my name is|i am|i'm|call me)\s*(.+)/i);
-        let name = nameMatch && nameMatch[1] ? nameMatch[1].trim() : text;
-
-        // Capitalize the first letter of the name
-        name = name.charAt(0).toUpperCase() + name.slice(1);
-
-        setUserName(name);
-        return (
-          <span>
-            Nice to meet you, {name}. Explore our{" "}
-            <Link to="/" className="text-blue-500 hover:underline">
-              Home
-            </Link>{" "}
-            page, or let me help you with learning Japanese, traveling to Japan,
-            or connecting with our community. How can I assist you today? (Try
-            "learn", "travel", or "connect"!)
-          </span>
-        );
+        // Input is likely a query, not a name.
+        setUserName("Friend");
       }
 
       const lowerInput = text.toLowerCase();
@@ -497,7 +497,7 @@ const Chatbot = () => {
       } else {
         // No specific response found, try the AI.
         const aiText = await getAIResponse(
-          `Nihongo Journey assistant: ${text}`
+          `Nihongo Journey assistant: ${text}`,
         );
         if (aiText) {
           botResponse = aiText;
@@ -549,13 +549,31 @@ const Chatbot = () => {
 
     setMessages((prev) =>
       prev.map((msg) =>
-        msg.id === botMessageId ? { ...msg, content: botResponse } : msg
-      )
+        msg.id === botMessageId ? { ...msg, content: botResponse } : msg,
+      ),
     );
   };
 
   // Check for specific predefined responses
   const checkSpecificResponses = (lowerInput: string) => {
+    if (
+      /\b(time|what is the time|current time|time in japan|japan time)\b/i.test(
+        lowerInput,
+      )
+    ) {
+      const japanTime = new Date().toLocaleString("en-US", {
+        timeZone: "Asia/Tokyo",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+      const localTime = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+      return `The time in Japan is ${japanTime} 🇯🇵, and your local time is ${localTime}.`;
+    }
     const responseMap = [
       {
         regex:
@@ -589,6 +607,22 @@ const Chatbot = () => {
           /(no problem|yes|yeah|yup|yep|so|alright|got it|i see|sure|sounds good|ok|Okay|okay|okayyy+|okayy+|understood|roger|right|makes sense|clear)$/i,
         response:
           "Got it 👍 Thanks for confirming! Feel free to ask me more if needed. 🙌",
+      },
+      {
+        regex:
+          /(no|nope|nah|why|don't want|not telling|anonymous|na|skip|i will not tell you|private|personal|i'd rather not|no thanks|just continue)/i,
+        response: (
+          <span>
+            Okay 😊 Please let me know how I can assist you.
+            <br />
+            (Try <strong>"learn"</strong>, <strong>"travel"</strong>,{" "}
+            <strong>"places"</strong>, <strong>"food"</strong> or{" "}
+            <strong>"connect"</strong>!)
+          </span>
+        ),
+        action: () => {
+          setUserName("Friend"); // Generic name to proceed
+        },
       },
       {
         regex: /(hmm+|hm+|uhm|mmm)/i,
@@ -676,6 +710,46 @@ const Chatbot = () => {
           "Not much! Just here to share cool facts about Japan 🇯🇵. How about you?",
       },
       {
+        regex: /(how are you|how's it going|how are you doing)/i,
+        response:
+          "I'm doing great, thanks for asking! Ready to help you explore Japan. What's on your mind? 😊",
+      },
+      {
+        regex: /(can you feel|do you have feelings|emotions)/i,
+        response:
+          "As an AI, I don't have feelings, but I'm happy to help you with your questions about Japan! 😊",
+      },
+      {
+        regex: /(tell me a joke|joke)/i,
+        response:
+          "Why don't scientists trust atoms? Because they make up everything! ... Just like details make up a great trip to Japan. 😉",
+      },
+      {
+        regex: /(that's funny|not funny|bad joke)/i,
+        response: "Haha, I'll stick to Japan facts then! 😂",
+      },
+      {
+        regex: /(are you human|are you a person)/i,
+        response:
+          "I'm a bot, but I'm designed to be as helpful as a human guide for your Nihongo Journey!",
+      },
+
+      {
+        regex: /(what do you like|your favorites)/i,
+        response:
+          "I love everything about Japan! From the bustling streets of Tokyo to the serene temples in Kyoto. What do you like?",
+      },
+      {
+        regex: /(i'm sad|i am sad|sad|unhappy|feeling down)/i,
+        response:
+          "I'm sorry to hear that. Maybe learning a new Japanese phrase or looking at beautiful pictures of Japan can cheer you up a bit? 🌸",
+      },
+      {
+        regex: /(i'm happy|i am happy|happy|excited|feeling great)/i,
+        response:
+          "That's great to hear! Your excitement is contagious. Let's plan something fun in Japan!",
+      },
+      {
         regex: /(tell me a fact|fun fact|did you know)/i,
         response:
           "Did you know? 🗾 Japan has more than 5 million vending machines selling everything from drinks to umbrellas!",
@@ -684,11 +758,6 @@ const Chatbot = () => {
         regex: /(music|jpop|anime songs|japanese songs)/i,
         response:
           "Japan’s music 🎶 is super diverse — from traditional shamisen to J-pop idols and anime soundtracks.",
-      },
-      {
-        regex: /(anime|manga)/i,
-        response:
-          "Anime & manga are huge parts of Japanese culture 🎌! Do you want me to recommend some popular series?",
       },
       {
         regex:
@@ -870,7 +939,98 @@ const Chatbot = () => {
         response: (
           <span>
             The pleasure is all mine! How can I help you today? (Try "learn",
-            "travel", or "places")
+            "travel", "food", or "places")
+          </span>
+        ),
+      },
+      {
+        regex:
+          /(politics in japan|Prime minister|japanese politics|prime minister of japan|president of japan|current leader of japan|japan government|political system in japan|japan parliament|japan democracy)/i,
+        response: (
+          <span>
+            Currently, the Prime Minister is <strong>Sanae Takaichi</strong> (as
+            of 2026). <br />
+            Previously, the Prime Minister was <strong>
+              Shigeru Ishiba
+            </strong>. <br />
+            🏛️ Japan is a <strong>constitutional monarchy</strong> with a
+            parliamentary government. <br />
+            <br />– The head of state is the <strong>Emperor</strong>{" "}
+            (ceremonial role). <br />– The head of government is the{" "}
+            <strong>Prime Minister</strong>. <br />– Japan has a{" "}
+            <strong>bicameral legislature</strong> called the National Diet.{" "}
+            <br />– Major political parties include the Liberal Democratic Party
+            (LDP) and the Constitutional Democratic Party (CDP). <br />
+          </span>
+        ),
+        action: () => setCurrentTopic("politics"),
+      },
+      {
+        regex:
+          /(sanae takaichi|sanae|takaichi|japan first female prime minister|female leader of japan|takaichi sanae|current japanese prime minister|japan pm 2025|ldp leader sanae)/i,
+        response: (
+          <span>
+            👩‍💼 <strong>Sanae Takaichi</strong> is the{" "}
+            <strong>current Prime Minister of Japan</strong> (as of 2026),
+            making history as the country's{" "}
+            <strong>first female Prime Minister</strong>. <br />
+            <br />– She is a senior member of the{" "}
+            <strong>Liberal Democratic Party (LDP)</strong>. <br />– Elected on{" "}
+            <strong>October 21, 2025</strong>, succeeding former Prime Minister
+            <strong> Shigeru Ishiba</strong>. <br />– Known for her{" "}
+            <strong>conservative and nationalist views</strong>, she supports
+            strengthening Japan’s defense policies and revising its pacifist
+            constitution. <br />– Before becoming Prime Minister, she served as
+            the{" "}
+            <strong>Minister for Internal Affairs and Communications</strong>.{" "}
+            <br />
+            <br />
+            Her leadership marks a <strong>historic milestone</strong> for
+            Japan, symbolizing progress in gender representation within the
+            country's political system. 🇯🇵
+          </span>
+        ),
+        action: () => setCurrentTopic("sanaeTakaichi"),
+      },
+      {
+        regex:
+          /(who created you|\bcreated\b|who made you|your creator|who created|\bcreator\b|\bdeveloper\b|\bdeveloped\b|created by|made by|\bbuild\b|built by|this website|who made this|raj soni|rajsoni|raj anand soni|\bfounder\b|\bowner\b|who built this)/i,
+        response: (
+          <span>
+            Nihongo Journey was created by{" "}
+            <a
+              href="https://raj-soni-portfolio-site.netlify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline"
+            >
+              Raj Anand Soni
+            </a>{" "}
+            🇮🇳 — built with passion, ideas, and ❤️ in India.
+            <br />
+            He created this platform to guide learners on their Nihongo & Japan
+            journey 🇯🇵.
+            <br />
+            <br />
+            🔗 Connect with him:
+            <br />
+            <a
+              href="https://www.linkedin.com/in/raj-anand-soni/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline"
+            >
+              LinkedIn Profile
+            </a>
+            <br />
+            <a
+              href="https://raj-soni-portfolio-site.netlify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline"
+            >
+              Portfolio Website
+            </a>
           </span>
         ),
       },
@@ -1117,6 +1277,43 @@ const Chatbot = () => {
       },
       {
         regex:
+          /(top|best|most popular|famous|favorite|great)\s*(10|20|ten|twenty)?\s*(places|spots|attractions|destinations)/i,
+        response: (
+          <span>
+            🏯 Here are some of the top must-visit places in Japan: <br />
+            <br />
+            1. <strong>Tokyo</strong> - The bustling capital with its mix of
+            modern and traditional. (Shibuya Crossing, Senso-ji Temple) <br />
+            2. <strong>Kyoto</strong> - The heart of traditional Japan. (Fushimi
+            Inari Shrine, Arashiyama Bamboo Grove) <br />
+            3. <strong>Osaka</strong> - Famous for its vibrant nightlife and
+            delicious street food. (Dotonbori, Osaka Castle) <br />
+            4. <strong>Mount Fuji</strong> - Japan's iconic and highest
+            mountain. <br />
+            5. <strong>Hiroshima</strong> - A city of peace and history. (Peace
+            Memorial Park) <br />
+            6. <strong>Nara</strong> - Famous for its friendly deer and Great
+            Buddha statue. <br />
+            7. <strong>Sapporo</strong> - Known for its snowy winters and ramen.{" "}
+            <br />
+            8. <strong>Okinawa</strong> - Japan's tropical paradise with
+            beautiful beaches. <br />
+            9. <strong>Hakone</strong> - Famous for hot springs and views of
+            Mount Fuji. <br />
+            10. <strong>Kanazawa</strong> - A city with well-preserved samurai
+            and geisha districts. <br />
+            <br />
+            For more details, check out our{" "}
+            <Link to="/places" className="text-blue-500 hover:underline">
+              Places
+            </Link>{" "}
+            page!
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
           /(places to (explore|see|visit)|what places|explore in japan|landmarks|destinations in japan|famous places|tourist spots|sightseeing|attractions|points of interest)/i,
         response: (
           <span>
@@ -1163,7 +1360,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(cherry blossom season|sakura season|sakura blossom|cherry blossom in japan|cherry|blossom|sakura|when is cherry blossom in japan|sakura forecast|sakura season|best time to see cherry blossom)/i,
+          /(cherry blossom season|sakura season|sakura blossom|cherry blossom in japan|cherry|blossom|sakura|when is cherry blossom in japan|sakura forecast|sakura season|see cherry blossom)/i,
         response: (
           <span>
             🌸 <strong>Cherry Blossom (Sakura) Season</strong> is one of Japan’s
@@ -1208,7 +1405,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(bullet train|shinkansen|japan bullet train|japanese train|high speed train|fast train in japan|shinkansen speed|bullet train guide|train travel in japan)/i,
+          /(japan bullet train|bullet train speed|speed|maximum speed|japanese train|high speed train|fast train in japan|shinkansen speed|bullet train guide|train travel in japan)/i,
         response: (
           <span>
             🚄 Japan’s <strong>Shinkansen (Bullet Train)</strong> is
@@ -1504,6 +1701,141 @@ const Chatbot = () => {
       },
       {
         regex:
+          /(shinkansen|bullet train|(japan )?high speed rail|japan rail|route|routes|jr pass|rail pass|(famous|scenic) train routes?|train travel|tokaido|sanyo|tohoku|kyushu|hokuriku|tokyo( to |[- ])osaka|tokyo( to |[- ])kyoto|osaka( to |[- ])fukuoka|tokyo( to |[- ])aomori|fukuoka( to |[- ])kagoshima|tokyo( to |[- ])tsuruga|tokyo( to |[- ])nagano|tokyo( to |[- ])kanazawa)/i,
+        response: (
+          <span>
+            🚄 Japan's bullet trains (Shinkansen) are world-famous for speed,
+            efficiency, and scenic routes. <br />
+            <br />
+            <strong>Top Famous Shinkansen Routes:</strong>
+            <br />• <strong>Tokaido Shinkansen (Tokyo - Osaka)</strong> —
+            Japan's busiest line, linking Tokyo, Nagoya, Kyoto & Osaka, with
+            iconic views of Mount Fuji. 🌄
+            <br />• <strong>Sanyo Shinkansen (Osaka - Fukuoka)</strong> —
+            Connects Hiroshima & Fukuoka, great for history & culture. 🏯
+            <br />• <strong>Tohoku Shinkansen (Tokyo - Aomori)</strong> —
+            Northern route through scenic Tohoku, famous for natural beauty. 🍂
+            <br />• <strong>Kyushu Shinkansen (Fukuoka - Kagoshima)</strong> —
+            Covers major southern cities like Kumamoto & Kagoshima. 🌴
+            <br />• <strong>Hokuriku Shinkansen (Tokyo - Tsuruga)</strong> —
+            Links Tokyo to Nagano & Kanazawa, known for arts & local cuisine. 🎎
+            <br />
+            <br />
+            <strong>Why They're Famous:</strong>
+            <br />
+            • Connect major cultural & economic hubs: Tokyo, Kyoto, Osaka,
+            Hiroshima, Fukuoka.
+            <br />
+            • Stunning scenic routes: Mt. Fuji, countryside landscapes.
+            <br />• Efficiency & history: Tokaido line was world's first
+            high-speed rail, symbolizing modernity, comfort & punctuality. ⏱️
+          </span>
+        ),
+        action: () => setCurrentTopic("transportation"),
+      },
+      {
+        regex:
+          /(islands of japan|japan islands|main islands of japan|how many islands japan|island|islands|japanese islands)/i,
+        response: (
+          <span>
+            🏝️ Japan is an island nation made up of{" "}
+            <strong>6,800+ islands</strong>, with four main islands forming the
+            core of the country. <br />
+            <br />
+            <strong>Main Islands of Japan:</strong>
+            <br />• <strong>Honshu</strong> — Largest island; home to Tokyo,
+            Kyoto, Osaka & Mount Fuji. 🗻
+            <br />• <strong>Hokkaido</strong> — Northern island, famous for
+            snow, nature & cooler climate. ❄️
+            <br />• <strong>Kyushu</strong> — Southern island, known for
+            volcanoes, hot springs & Fukuoka. 🌋
+            <br />• <strong>Shikoku</strong> — Smallest main island, famous for
+            temples & pilgrimage routes. ⛩️
+            <br />
+            <br />
+            <strong>Other Notable Island Groups:</strong>
+            <br />• <strong>Okinawa (Ryukyu Islands)</strong> — Tropical beaches
+            & unique culture. 🌴
+            <br />• <strong>Sado Island</strong> — Cultural heritage & scenic
+            beauty.
+            <br />
+            <br />
+            These islands give Japan its diverse geography, culture, and
+            climate.
+          </span>
+        ),
+        action: () => setCurrentTopic("geography"),
+      },
+      {
+        regex:
+          /(japan lifestyle|Punctuality|lifestyle|customs|custom|japan customs|japanese traditions|life in japan|japan way of life|japanese etiquette|society|japan society)/i,
+        response: (
+          <span>
+            🎌 <strong>Japanese culture</strong> is deeply rooted in respect,
+            harmony (<em>wa</em>), discipline, and social responsibility. It
+            beautifully blends ancient traditions with modern living. <br />
+            <br />
+            <strong>Key Cultural Values & Practices:</strong>
+            <br />• <strong>Respect & Etiquette</strong> — Bowing, polite
+            language, and humility 🙇
+            <br />• <strong>Punctuality & Discipline</strong> — Being on time is
+            a social norm ⏱️
+            <br />• <strong>Cleanliness</strong> — Public spaces are kept clean;
+            personal responsibility 🧹
+            <br />• <strong>Traditional Arts</strong> — Tea ceremony,
+            calligraphy, ikebana & martial arts 🍵
+            <br />• <strong>Festivals (Matsuri)</strong> — Seasonal celebrations
+            with food, dance & rituals 🎎
+            <br />• <strong>Work & Society</strong> — Strong work ethics,
+            teamwork, and loyalty to organizations 🏢
+            <br />• <strong>Modern Lifestyle</strong> — Advanced technology
+            balanced with cultural values 🤖
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex:
+          /(japan dos and donts|dos and donts in japan|dos and don'ts in japan|etiquette|etiquette|etiquettes|japanese etiquette|japan manners|manners|manner|rule|japan rules|culture shock japan|things to avoid in japan)/i,
+        response: (
+          <span>
+            🇯🇵 Understanding Japanese <strong>dos & don’ts</strong> helps you
+            respect local culture and avoid common mistakes. <br />
+            <br />
+            <strong>✅ Dos in Japan:</strong>
+            <br />
+            • Bow politely when greeting or thanking 🙇
+            <br />
+            • Be punctual — arriving late is considered rude ⏱️
+            <br />
+            • Remove shoes before entering homes & some restaurants 👟
+            <br />
+            • Speak softly in public places like trains 🚆
+            <br />
+            • Sort trash properly & follow rules 🗑️
+            <br />
+            <br />
+            <strong>❌ Don’ts in Japan:</strong>
+            <br />
+            • Don’t talk loudly on public transport 🔇
+            <br />
+            • Don’t eat or walk while eating in busy streets 🚫🍔
+            <br />
+            • Don’t tip — it’s not part of Japanese culture 💴
+            <br />
+            • Don’t point directly at people 👆
+            <br />
+            • Don’t ignore queues — lining up is strictly followed 🚶‍♂️➡️🚶‍♀️
+            <br />
+            <br />
+            Following these customs shows respect and helps you blend into
+            Japanese society smoothly.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex:
           /(japan transport|transport|train in japan|how to use jr pass|metro japan|suica card|transport card japan)/i,
         response: (
           <span>
@@ -1522,6 +1854,38 @@ const Chatbot = () => {
           </span>
         ),
         action: () => setCurrentTopic("travel"),
+      },
+      {
+        regex:
+          /(indian restaurant in japan|indian restaurant|indian restaurants|indian food|indian food tokyo|best indian restaurants|nirvanam tokyo|erick south|spice lab tokyo|dhaba india|ashoka tokyo)/i,
+        response: (
+          <span>
+            🍛 Japan, especially Tokyo, has many popular Indian restaurants
+            offering diverse flavors and Halal options. <br />
+            <br />
+            <strong>Top & Highly-Rated Indian Restaurants in Tokyo:</strong>
+            <br />• <strong>Nirvanam</strong> (Kamiyacho, Ginza, Toranomon) —
+            North & South Indian dishes, Halal certified. 🌟
+            <br />• <strong>Erick South (Yaesu)</strong> — Authentic,
+            well-balanced Indian cuisine near Tokyo Station. 🥘
+            <br />• <strong>Spice Lab Tokyo</strong> — Modern Indian cuisine
+            with a Japanese twist, fine dining experience. 🍴
+            <br />• <strong>Dhaba India</strong> — Traditional Indian fare.{" "}
+            <br />• <strong>Ginza Nair's</strong> — Classic Indian spot in
+            Ginza. <br />• <strong>AnnAm Indian Restaurant (Ginza)</strong> —
+            Halal, Vegetarian, Jain & Gluten-Free options. <br />•{" "}
+            <strong>Ashoka (Hilton Tokyo)</strong> — Conveniently located,
+            authentic meals. <br />• <strong>Nandhini (Toranomon)</strong> —
+            Popular choice for regional Indian dishes. <br />
+            <br />
+            <strong>Tips for Finding More:</strong>
+            <br />• Check <strong>JNTO</strong> (Japan National Tourism
+            Organization) for listings.
+            <br />• Community groups like “Indians in Japan” on Facebook share
+            favorites & hidden gems. 📌
+          </span>
+        ),
+        action: () => setCurrentTopic("food"),
       },
       {
         regex:
@@ -1742,56 +2106,6 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(politics in japan|Prime minister|japanese politics|prime minister of japan|president of japan|current leader of japan|japan government|political system in japan|japan parliament|japan democracy)/i,
-        response: (
-          <span>
-            🏛️ Japan is a <strong>constitutional monarchy</strong> with a
-            parliamentary government. <br />
-            <br />– The head of state is the <strong>Emperor</strong>{" "}
-            (ceremonial role). <br />– The head of government is the{" "}
-            <strong>Prime Minister</strong>. <br />– Japan has a{" "}
-            <strong>bicameral legislature</strong> called the National Diet.{" "}
-            <br />– Major political parties include the Liberal Democratic Party
-            (LDP) and the Constitutional Democratic Party (CDP). <br />
-            <br />
-            Currently, the Prime Minister is <strong>Sanae Takaichi</strong> (as
-            of 2025). <br />
-            Previously, the Prime Minister was <strong>
-              Shigeru Ishiba
-            </strong>.{" "}
-          </span>
-        ),
-        action: () => setCurrentTopic("politics"),
-      },
-      {
-        regex:
-          /(sanae takaichi|sanae|takaichi|japan first female prime minister|female leader of japan|takaichi sanae|current japanese prime minister|japan pm 2025|ldp leader sanae)/i,
-        response: (
-          <span>
-            👩‍💼 <strong>Sanae Takaichi</strong> is the{" "}
-            <strong>current Prime Minister of Japan</strong> (as of 2025),
-            making history as the country's{" "}
-            <strong>first female Prime Minister</strong>. <br />
-            <br />– She is a senior member of the{" "}
-            <strong>Liberal Democratic Party (LDP)</strong>. <br />– Elected on{" "}
-            <strong>October 21, 2025</strong>, succeeding former Prime Minister
-            <strong> Shigeru Ishiba</strong>. <br />– Known for her{" "}
-            <strong>conservative and nationalist views</strong>, she supports
-            strengthening Japan’s defense policies and revising its pacifist
-            constitution. <br />– Before becoming Prime Minister, she served as
-            the{" "}
-            <strong>Minister for Internal Affairs and Communications</strong>.{" "}
-            <br />
-            <br />
-            Her leadership marks a <strong>historic milestone</strong> for
-            Japan, symbolizing progress in gender representation within the
-            country's political system. 🇯🇵
-          </span>
-        ),
-        action: () => setCurrentTopic("sanaeTakaichi"),
-      },
-      {
-        regex:
           /(japan economy|rich country japan|japan gdp|japan industries|japan technology|japan export)/i,
         response: (
           <span>
@@ -1912,16 +2226,16 @@ const Chatbot = () => {
           /(seasonal attractions|best season|best time to (visit|go)|when to (visit|go) japan|when should i go|japan seasons|ideal time to visit|best travel time|peak season)/i,
         response: (
           <span>
-            🌸 Cherry Blossoms (March – April):** Famous in Tokyo, Kyoto, Osaka,
+            🌸 Cherry Blossoms (March – April): Famous in Tokyo, Kyoto, Osaka,
             and Hokkaido.
             <br />
-            🎆 Summer Festivals (July – August):** Fireworks, Gion Matsuri,
+            🎆 Summer Festivals (July – August): Fireworks, Gion Matsuri,
             Tanabata.
             <br />
-            🍁 Autumn Leaves (October – November):** Beautiful in Kyoto, Nara,
+            🍁 Autumn Leaves (October – November): Beautiful in Kyoto, Nara,
             Nikko.
             <br />
-            ❄️ Winter (December – February):** Sapporo Snow Festival, skiing in
+            ❄️ Winter (December – February): Sapporo Snow Festival, skiing in
             Hokkaido, hot springs in Hakone.
           </span>
         ),
@@ -2933,7 +3247,7 @@ const Chatbot = () => {
             ✅ Example: Reading editorials, understanding debates, specialized
             topics. <br />
             <br />
-            Passing N1 shows **near-native fluency** 🌟, often required for
+            Passing N1 shows near-native fluency 🌟, often required for
             professional roles in Japan.
           </span>
         ),
@@ -3677,7 +3991,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(weather|joke|movie|song|music|lyrics|poem|story|sports?|cricket|football|soccer|basketball|tennis|hockey|volleyball|rugby|golf|chess|game|games|play|ps5|xbox|nintendo|politics?|election|minister|prime minister|president|government|news|breaking news|headline|stocks?|shares?|sensex|nifty|bitcoin|crypto|ethereum|dogecoin|nft|trading|dollar|euro|bank|loan|insurance|finance|investment|mutual fund|stock market|astrology|horoscope|zodiac|star sign|capricorn|aries|virgo|leo|pisces|aquarius|scorpio|taurus|sagittarius|cancer|gemini|love|relationship|dating|girlfriend|boyfriend|marriage|divorce|family|kids|baby|parenting|fashion|style|clothes|shoes|dress|makeup|beauty|skincare|hair|nails|shopping|amazon|flipkart|ebay|walmart|food delivery|zomato|swiggy|ubereats|dominos|pizza hut|mcdonald|kfc|burger king|starbucks|coffee|tea|cola|pepsi|coke|wine|beer|alcohol|party|holiday (?!in japan)|travel (?!japan)|trip (?!japan)|flights (?!japan)|hotel (?!japan)|car rental|uber|ola|taxi|train (?!japan)|bus (?!japan)|maps?|directions?|gps|location|where am i|capital of (?!japan)|country|continent|world map|earth|universe|space|nasa|isro|elon musk|tesla|spacex|apple|google|microsoft|meta|facebook|instagram|whatsapp|twitter|tiktok|youtube|linkedin|snapchat|reddit|netflix|prime video|hotstar|disney|hbo|max|cartoon|anime (?!japan)|kdrama|hollywood|bollywood|actor|actress|celebrity|singer|rapper|band|concert|festival (?!in japan)|holiday (?!in japan)|school|college|university (?!japan)|exam|test|result|marks|gpa|iq|mathematics|algebra|geometry|physics|chemistry|biology|science (?!japan)|history (?!japan)|geography (?!japan)|computer|coding help|python|java|javascript|react|node|html|css|project|assignment|interview|job (?!japan)|career (?!japan)|resume|cv|cover letter|salary|package|hike|promotion|boss|office|meeting|company|startup|business|startup funding|venture capital|startup idea|startup plan|meaning of life|who are you bot|who created you|openai|chatgpt|ai|artificial intelligence)/i,
+          /(weather|joke|movie|song|music|lyrics|poem|story|sports?|cricket|football|soccer|basketball|tennis|hockey|volleyball|rugby|golf|chess|game|games|play|ps5|xbox|nintendo|news|breaking news|headline|stocks?|shares?|sensex|nifty|bitcoin|crypto|ethereum|dogecoin|nft|trading|dollar|euro|bank|loan|insurance|finance|investment|mutual fund|stock market|astrology|horoscope|zodiac|star sign|capricorn|aries|virgo|leo|pisces|aquarius|scorpio|taurus|sagittarius|cancer|gemini|love|relationship|dating|girlfriend|boyfriend|marriage|divorce|family|kids|baby|parenting|fashion|style|clothes|shoes|dress|makeup|beauty|skincare|hair|nails|shopping|amazon|flipkart|ebay|walmart|food delivery|zomato|swiggy|ubereats|dominos|pizza hut|mcdonald|kfc|burger king|starbucks|coffee|tea|cola|pepsi|coke|wine|beer|alcohol|party|holiday (?!in japan)|travel (?!japan)|trip (?!japan)|flights (?!japan)|hotel (?!japan)|car rental|uber|ola|taxi|train (?!japan)|bus (?!japan)|maps?|directions?|gps|location|where am i|capital of (?!japan)|country|continent|world map|earth|universe|space|nasa|isro|elon musk|tesla|spacex|apple|google|microsoft|meta|facebook|instagram|whatsapp|twitter|tiktok|youtube|linkedin|snapchat|reddit|netflix|prime video|hotstar|disney|hbo|max|cartoon|anime (?!japan)|kdrama|hollywood|bollywood|actor|actress|celebrity|singer|rapper|band|concert|festival (?!in japan)|holiday (?!in japan)|school|college|university (?!japan)|exam|test|result|marks|gpa|iq|mathematics|algebra|geometry|physics|chemistry|biology|science (?!japan)|history (?!japan)|geography (?!japan)|computer|coding help|python|java|javascript|react|node|html|css|project|assignment|interview|job (?!japan)|career (?!japan)|resume|cv|cover letter|salary|package|hike|promotion|boss|office|meeting|company|startup|business|startup funding|venture capital|startup idea|startup plan|meaning of life|who are you bot|who created you|openai|chatgpt|ai|artificial intelligence)/i,
         response: (
           <span>
             I'm designed to help with questions about Japan and the Nihongo
@@ -3759,35 +4073,7 @@ const Chatbot = () => {
         ),
         action: () => setCurrentTopic("connect"),
       },
-      {
-        regex:
-          /(who created|creator|developer|created by|made by|build|built by|this website|who made this|raj soni|rajsoni|founder|owner|who built this|raj anand soni)/i,
-        response: (
-          <span>
-            Nihongo Journey was created by Raj Soni 🇮🇳, he has created this
-            website with passion and full of ideas designed with ❤️ in India.
-            Below are his LinkedIn Profile, Portfilio you can connect with him.
-            <br />
-            <a
-              href={links.connect.linkedin.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
-            >
-              LinkedIn Profile
-            </a>
-            <br />
-            <a
-              href={links.connect.portfolio.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
-            >
-              {links.connect.portfolio.name}
-            </a>
-          </span>
-        ),
-      },
+
       {
         regex:
           /(what is japan|tell me about japan|Japan|where is Japan|land of rising sun|about japan|japan info|japan information|japan details)/i,
@@ -3911,12 +4197,13 @@ const Chatbot = () => {
       return 'Please specify a level (e.g., N1, N5, beginner) or say "alphabet" for basics.';
     }
     if (currentTopic === "travel") {
-      const words = lowerInput.split(/\s+/);
-      for (const word of words) {
-        const cityKey = Object.keys(links.destinations).find(
-          (key) => key.toLowerCase() === word
-        );
-        if (cityKey)
+      const cityKeys = Object.keys(links.destinations);
+      const cityRegex = new RegExp(`\\b(${cityKeys.join("|")})\\b`, "i");
+      const match = lowerInput.match(cityRegex);
+
+      if (match) {
+        const cityKey = match[1].toLowerCase();
+        if (cityKey && links.destinations[cityKey]) {
           return (
             <span>
               Here’s a guide for{" "}
@@ -3931,16 +4218,18 @@ const Chatbot = () => {
               .
             </span>
           );
+        }
       }
       return "Which city? Try Tokyo, Osaka, Kyoto, or others from our destinations.";
     }
     if (currentTopic === "places") {
-      const words = lowerInput.split(/\s+/);
-      for (const word of words) {
-        const cityKey = Object.keys(links.destinations).find(
-          (key) => key.toLowerCase() === word
-        );
-        if (cityKey)
+      const cityKeys = Object.keys(links.destinations);
+      const cityRegex = new RegExp(`\\b(${cityKeys.join("|")})\\b`, "i");
+      const match = lowerInput.match(cityRegex);
+
+      if (match) {
+        const cityKey = match[1].toLowerCase();
+        if (cityKey && links.destinations[cityKey]) {
           return (
             <span>
               Here’s a guide for{" "}
@@ -3955,8 +4244,9 @@ const Chatbot = () => {
               .
             </span>
           );
+        }
       }
-      return "Which place are you interested in? For example: Tokyo, Kyoto, or Okinawa.";
+      return "Which place are you interested in? For example: Tokyo, Kyoto, or Nara.";
     }
     if (currentTopic === "connect") {
       if (lowerInput.includes("whatsapp"))
@@ -4052,7 +4342,7 @@ const Chatbot = () => {
     const words = lowerInput.split(/\s+/);
     for (const word of words) {
       const cityKey = Object.keys(links.destinations).find(
-        (key) => key.toLowerCase() === word
+        (key) => key.toLowerCase() === word,
       );
       if (cityKey)
         return (

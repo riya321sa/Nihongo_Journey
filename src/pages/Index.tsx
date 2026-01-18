@@ -105,9 +105,9 @@ const HomePage = () => {
   useEffect(() => {
     if (heroImages.length > 0) {
       const links: HTMLLinkElement[] = [];
-      heroImages.slice(0, 2).forEach((image) => {
+      heroImages.forEach((image) => {
         const link = document.createElement("link");
-        link.rel = "preload";
+        link.rel = "prefetch";
         link.as = "image";
         link.href = image.src;
         document.head.appendChild(link);
@@ -185,7 +185,6 @@ const HomePage = () => {
               key={index}
               src={image.src}
               alt={image.alt}
-              loading={index < 2 ? "eager" : "lazy"}
               className="absolute inset-0 w-full h-full object-cover"
               style={image.style}
               animate={{ opacity: index === currentImageIndex ? 1 : 0 }}

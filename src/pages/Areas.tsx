@@ -429,9 +429,9 @@ const AreasPage = () => {
               </div>
               <div className="relative h-64 sm:h-80 lg:h-full min-h-[300px]">
                 <img
-                  src="https://www.researchgate.net/publication/351106013/figure/fig2/AS:1017070426812417@1619499894313/Map-of-Japanese-prefectures-The-Japanese-prefectures-were-divided-into-nine-regions-in_Q320.jpg"
+                  src="https://as2.ftcdn.net/jpg/01/92/11/73/1000_F_192117399_JW7WZTlfmstKWDkXc9HKRy3xNOgHvfe5.jpg"
                   alt="Japan Prefectures Map"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-contain"
                 />
               </div>
             </div>

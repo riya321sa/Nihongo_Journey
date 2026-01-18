@@ -172,7 +172,24 @@ const Footer = () => {
             © {new Date().getFullYear()} Nihongo Journey. All Rights Reserved.
           </p>
           <p className="text-xs sm:text-sm text-white mt-2">
-            Made with ❤️ in India by Raj Soni and Riya Saini
+            Made with ❤️ in India by{" "}
+            <a
+              href="https://www.linkedin.com/in/raj-anand-soni-037541212"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline hover:text-gray-300"
+            >
+              Raj Soni
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://www.linkedin.com/in/riya-saini-5096b9236/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline hover:text-gray-300"
+            >
+              Riya Saini
+            </a>
           </p>
         </div>
       </div>

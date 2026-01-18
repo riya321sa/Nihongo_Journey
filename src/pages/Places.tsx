@@ -294,7 +294,7 @@ const PlacesPage = () => {
             <div className="glass-card p-0 overflow-hidden">
               <div className="relative h-64">
                 <img
-                  src="https://voyeglobal.com/wp-content/uploads/2025/02/thumbnail-c882a9af-23fa-46be-80d4-f8e87022f315.jpg"
+                  src="https://assets.cntraveller.in/photos/60b9f49adb1b6a2d639cedaa/16:9/w_1024%2Cc_limit/Japan-Cherry-Blossoms%25252C-123rf.jpg"
                   alt="Cherry Blossoms in Spring"
                   className="w-full h-full object-cover"
                 />
