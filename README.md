@@ -4,7 +4,7 @@
 
 Nihongo Journey is your ultimate destination for exploring Japan’s vibrant culture, breathtaking travel destinations, and immersive language learning resources. Whether you're planning a trip, studying for the **Japanese Language Proficiency Test (JLPT)**, or simply fascinated by Japan, this platform offers everything you need in one place.
 
-<img width="1895" height="859" alt="image" src="https://github.com/user-attachments/assets/b3bc6d39-7390-47db-8889-1434741cc11c" />
+<img width="1892" height="908" alt="image" src="https://github.com/user-attachments/assets/3addd330-5c67-4975-b5c4-a9df19705a91" />
 
 ## 📋 Features
 
