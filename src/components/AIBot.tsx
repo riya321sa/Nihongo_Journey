@@ -98,7 +98,7 @@ const AIBot = () => {
       {isOpen ? (
         <div
           ref={chatWindowRef}
-          className="w-[90vw] max-w-md sm:w-96 h-[58vh] sm:h-[32rem] bg-white rounded-2xl shadow-2xl flex flex-col font-sans"
+          className="w-[95vw] max-w-md sm:w-96 h-[58vh] sm:h-[32rem] bg-white rounded-2xl shadow-2xl flex flex-col font-sans"
         >
           {/* Header */}
           <div className="bg-gradient-to-br from-blue-500 to-purple-600 text-white p-2 flex justify-between items-center rounded-t-2xl shadow-md">

@@ -82,50 +82,66 @@ const Destinations = () => {
     setOpenRegion(openRegion === regionName ? null : regionName);
   };
 
+  const gradient = 'from-cyan-500 to-blue-500';
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
-      {regions.map((region) => (
-        <div
-          key={region.name}
-          className="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl"
-        >
-          <button
-            className="w-full p-4 text-left font-semibold text-lg bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700 transition-all duration-300 flex justify-between items-center"
-            onClick={() => toggleRegion(region.name)}
-          >
-            {region.name}
-            <span className="ml-2">
-              {openRegion === region.name ? '−' : '+'}
-            </span>
-          </button>
-          <AnimatePresence>
-            {openRegion === region.name && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="overflow-hidden"
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 p-2 sm:p-4 [perspective:1000px]">
+      {regions.map((region, index) => (
+            <motion.div
+              key={region.name}
+              initial={{ opacity: 0, y: 50, rotateX: -10 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="group w-full"
+            >
+              <div
+                key={region.name}
+                className="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-blue-200/50 border-gray-200/80 [transform-style:preserve-3d] group-hover:[transform:translateZ(30px)_rotateX(-8deg)]"
               >
-                <ul className="p-4 space-y-2 bg-gray-50">
-                  {region.destinations.map((dest) => (
-                    <li key={dest.name}>
-                      <a
-                        href={dest.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:text-blue-800 hover:underline transition-colors duration-200"
-                      >
-                        {dest.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      ))}
+                <button
+                  className={`w-full p-4 sm:p-5 text-left font-bold text-base sm:text-lg bg-gradient-to-r ${gradient} text-white shadow-md hover:shadow-lg transition-all duration-300 flex justify-between items-center hover:brightness-110`}
+                  onClick={() => toggleRegion(region.name)}
+                >
+                  {region.name}
+                  <motion.span
+                    animate={{ rotate: openRegion === region.name ? 135 : 0 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="ml-2 text-xl sm:text-2xl font-light"
+                  >
+                    +
+                  </motion.span>
+                </button>
+                <AnimatePresence>
+                  {openRegion === region.name && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.4, ease: 'easeInOut' }}
+                      className="overflow-hidden"
+                    >
+                      <ul className="p-3 sm:p-4 space-y-1 sm:space-y-2 bg-slate-50 border-t border-gray-200/80">
+                        {region.destinations.map((dest) => (
+                          <li key={dest.name}>
+                            <a
+                              // href={dest.url}
+                              // target="_blank"
+                              // rel="noopener noreferrer"
+                              className="text-gray-600 hover:text-indigo-600 font-medium hover:underline text-sm sm:text-base transition-colors"
+                            >
+                              - {dest.name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+        )
+      )}
     </div>
   );
 };

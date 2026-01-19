@@ -456,7 +456,7 @@ const Chatbot = () => {
           name = nameMatch[1].trim();
         } else if (words.length <= 3) {
           const isQueryLike =
-            /(^my name$)|(^my name is$)|(^i am$)|(^i'm$)|(^call me$)/i.test(
+            /(^my name$)|(^my name is$)|(^i am$)|(^i'm$)|(^call me$)|(no|nope|nah|why|don't want|not telling|anonymous|na|skip|i will not tell you|private|personal|i'd rather not|no thanks|just continue)/i.test(
               text.trim(),
             );
           if (!isQueryLike) {
@@ -4421,7 +4421,7 @@ const Chatbot = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed bottom-2 right-6 md:bottom-24 md:right-6 w-[calc(100vw-4rem)] max-w-md md:max-w-lg h-[60vh] max-h-[90vh] md:h-[75vh] md:max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans"
+          className="fixed bottom-1 right-4 md:bottom-24 md:right-6 w-[calc(100vw-2rem)] max-w-md md:max-w-lg h-[60vh] max-h-[90vh] md:h-[75vh] md:max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans"
         >
           {/* Header */}
           <div className="bg-gradient-to-br from-purple-500 to-pink-400 px-3 py-1 rounded-t-2xl flex justify-between items-center flex-shrink-0 border-b border-gray-200">
@@ -4439,46 +4439,48 @@ const Chatbot = () => {
             </button>
           </div>
 
-          {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex items-end gap-2.5 ${
-                  msg.sender === "user" ? "justify-end" : "justify-start"
-                }`}
-              >
-                {msg.sender === "bot" && (
-                  <img
-                    src="/Bot.png"
-                    alt="Bot"
-                    className="w-6 h-6 rounded-full self-start"
-                  />
-                )}
+          {/* Messages */}
+          <div className="flex-1 px-1 py-4 overflow-y-auto">
+            <div className="space-y-2">
+              {messages.map((msg) => (
                 <div
-                  className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 ${
-                    msg.sender === "user"
-                      ? "bg-blue-500 text-white rounded-br-none"
-                      : "bg-gray-200 text-black rounded-bl-none"
+                  key={msg.id}
+                  className={`flex items-end gap-2.5 ${
+                    msg.sender === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
-                  <div className="text-xxs sm:text-xs whitespace-pre-wrap">
-                    {msg.content}
+                  {msg.sender === "bot" && (
+                    <img
+                      src="/Bot.png"
+                      alt="Bot"
+                      className="w-6 h-6 rounded-full self-start"
+                    />
+                  )}
+                  <div
+                    className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 ${
+                      msg.sender === "user"
+                        ? "bg-blue-500 text-white rounded-br-none"
+                        : "bg-gray-200 text-black rounded-bl-none"
+                    }`}
+                  >
+                    <div className="text-xxs sm:text-xs whitespace-pre-wrap">
+                      {msg.content}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-            <div ref={messagesEndRef} />
+              ))}
+              <div ref={messagesEndRef} />
+            </div>
           </div>
 
           {/* Input Area */}
           <div className="p-3 bg-gray-100 border-t border-gray-200 flex-shrink-0 rounded-b-2xl">
-            <div className="flex flex-wrap justify-center gap-2 pb-2 mb-2.5">
+            <div className="flex flex-wrap justify-center gap-2 pb-1 mb-1.5">
               {currentSuggestions.map((suggestion, index) => (
                 <button
                   key={suggestion.label}
                   onClick={() => handleSuggestionClick(suggestion, index)}
-                  className="px-1.5 py-0.5 sm:px-2 sm:py-1 text-[10px] sm:text-xs font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm whitespace-nowrap"
+                  className="px-1.5 sm:px-2 text-[10px] sm:text-xs font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm whitespace-nowrap"
                 >
                   {suggestion.label}
                 </button>

@@ -44,7 +44,7 @@ const CardComponent = ({
   );
 
   const wrapperClassName =
-    "group h-full block transform transition-all duration-500 hover:-translate-y-2";
+    "group h-full block";
 
   return onCardClick && externalLink ? ( // If onCardClick is provided and there's an externalLink
     <div

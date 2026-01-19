@@ -7,6 +7,7 @@ interface SectionHeadingProps {
   center?: boolean;
   className?: string;
   underline?: boolean;
+  subtitleClassName?: string;
 }
 
 const SectionHeading = ({
@@ -15,6 +16,7 @@ const SectionHeading = ({
   center = false,
   className,
   underline = true,
+  subtitleClassName,
 }: SectionHeadingProps) => {
   return (
     <div className={cn("mb-8 w-full", center && "text-center", className)}>
@@ -40,7 +42,8 @@ const SectionHeading = ({
             center && "mx-auto",
             className?.includes("text-white")
               ? "text-white/90"
-              : "text-muted-foreground"
+              : "text-muted-foreground",
+            subtitleClassName
           )}
         >
           {subtitle}
