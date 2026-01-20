@@ -867,8 +867,23 @@ const Chatbot = () => {
       {
         regex:
           /\b(travel|vacation|suggest|suggestions|suggestion|must visit|visit|visit japan)\b/i,
-        response:
-          "Planning a Japan trip? ✈️ I can suggest must-visit places in Tokyo, Kyoto, Osaka, and beyond.",
+        response: (
+          <span>
+            Planning a trip to Japan? ✈️ I can help you with travel tips,
+            itineraries, and must-visit destinations. <br />
+            <br />
+            Click on the highlighted link to go to the{" "}
+            <Link
+              to={links.main.travel.path}
+              className="text-blue-500 hover:underline"
+            >
+              <strong>{links.main.travel.name}</strong>
+            </Link>{" "}
+            page. You can also ask me about traveling to cities like Tokyo,
+            Kyoto, Osaka, or Hokkaido.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
       },
       {
         regex: /(festival|matsuri|celebration|events)/i,
@@ -1569,38 +1584,6 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(cost of living in japan|rent|cost|living cost|living|live in japan|live|is japan expensive|living cost japan|monthly expenses japan|rent in japan)/i,
-        response: (
-          <span>
-            💴 Cost of Living in Japan (Average Monthly Estimate): <br />
-            <br />
-            Accommodation: <br />
-            • Shared room / dorm: ¥30,000 – ¥50,000 (₹16,500 – ₹27,500) <br />
-            • Studio apartment: ¥60,000 – ¥120,000 (₹33,000 – ₹66,000) depending
-            on city <br />
-            <br />
-            Food: <br />
-            • Groceries: ¥20,000 – ¥35,000 (₹11,000 – ₹19,500) per month <br />
-            • Eating out occasionally is affordable (ramen, convenience stores)
-            🍜
-            <br />
-            <br />
-            Transport: <br />• City train pass: ¥6,000 – ¥12,000 (₹3,300 –
-            ₹6,600) per month 🚇 <br />
-            <br />
-            Total Monthly Budget Estimate: <br />
-            • Budget lifestyle: ¥70,000 – ¥120,000 (₹38,500 – ₹66,000) <br />•
-            Comfortable lifestyle: ¥120,000 – ¥200,000+ (₹66,000 – ₹110,000+){" "}
-            <br />
-            <br />
-            Tip: Tokyo is the most expensive city. Osaka, Fukuoka, Sapporo, and
-            Sendai are more affordable.
-          </span>
-        ),
-        action: () => setCurrentTopic("living"),
-      },
-      {
-        regex:
           /(japan visa|how to get japan visa|visa|japan tourist visa|visa process japan|japan student visa)/i,
         response: (
           <span>
@@ -1653,7 +1636,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(IT jobs in japan|IT Jobs|IT|Engineer|Software|IT Job|Job in japan|Jobs in japan|Software Engineer|software jobs japan|programmer jobs japan|developer japan|engineer japan)/i,
+          /\b(IT jobs in japan|IT Jobs|IT|Engineer|Software|IT Job|Job in japan|Jobs|Software Engineer|software jobs|programmer jobs|developer|engineer)\b/i,
         response: (
           <span>
             👨‍💻 IT Jobs in Japan are in high demand! <br />
@@ -1679,7 +1662,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(work in japan|how to work in japan|find jos|japan job search)/i,
+          /(work in japan|how to work in japan|find jos|find job|get a job|japan job search)/i,
         response: (
           <span>
             💼 Working in Japan: <br />
@@ -1983,6 +1966,29 @@ const Chatbot = () => {
           </span>
         ),
         action: () => setCurrentTopic("geography"),
+      },
+      {
+        regex:
+          /\b(japan india relations|india japan relations|japan and india relations)\b/i,
+        response: (
+          <span>
+            🇮🇳🇯🇵 Japan and India have a strong and friendly relationship, dating
+            back to the establishment of diplomatic relations in 1952. Key
+            aspects include:
+            <br />
+            <br />- <strong>Economic Ties:</strong> Japan is a major investor in
+            India, especially in infrastructure projects like the
+            Mumbai-Ahmedabad bullet train.
+            <br />- <strong>Cultural Exchange:</strong> There is a growing
+            interest in each other's cultures, with Japanese anime and cuisine
+            popular in India, and Indian films and yoga gaining traction in
+            Japan.
+            <br />- <strong>Strategic Partnership:</strong> Both countries are
+            part of the Quad (along with the US and Australia) and share common
+            interests in maritime security and a free and open Indo-Pacific.
+          </span>
+        ),
+        action: () => setCurrentTopic("relations"),
       },
 
       // Population of Japan
@@ -2779,7 +2785,7 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(japanese houses|living in japan|homes in japan|traditional japanese house)/i,
+          /(japanese houses|tatami|fusuma|genkan|house|houses|homes in japan|traditional japanese house)/i,
         response: (
           <span>
             Traditional Japanese houses 🏠 often feature{" "}
@@ -3012,22 +3018,6 @@ const Chatbot = () => {
           </span>
         ),
         action: () => setCurrentTopic("travel"),
-      },
-      {
-        regex:
-          /(japan india relations|india japan relations|india japan|india|relationship with india|bilateral ties with india|indian|india|bharat)/i,
-        response: (
-          <span>
-            🇯🇵🤝🇮🇳 <b>Japan–India Relations</b>
-            <br />
-            🌏 Strong ties in <b>trade, technology, and security</b>. 🚄 Japan
-            is helping India build the <b>bullet train (Mumbai–Ahmedabad)</b>.
-            🏭 Japanese companies invest in IT, manufacturing, and startups in
-            India. 🎌 Cultural exchanges like anime, language, and tourism are
-            also growing.
-          </span>
-        ),
-        action: () => setCurrentTopic("relations"),
       },
       {
         regex:
@@ -3898,21 +3888,69 @@ const Chatbot = () => {
       },
       {
         regex:
-          /(indians in japan|indian living in japan|life of indians in japan|indian expats|indians working in japan|indian students in japan|indian culture in japan|indian community stories|experiences of indians)/i,
+          /(indians in japan|Indian in japan|Indian who are living in japan|japanese in india|Indians in|Indian living|indian living in japan|life of indians in japan|indian expats|indians working in japan|indian students in japan|indian culture in japan|indian community stories|experiences of indians|living|live in japan|live)/i,
         response: (
           <span>
             We have a special section dedicated to the stories and experiences
-            of Indians living in Japan. You can find it here:{" "}
+            of Indians in Japan and Japanese in India. You can find it here:{" "}
             <Link
               to="/indians-in-japan"
               className="text-blue-500 hover:underline"
             >
-              Indians in Japan
+              <b>Indians in Japan & Japanese in India</b>
             </Link>
             .
           </span>
         ),
         action: () => setCurrentTopic("connect"),
+      },
+      {
+        regex:
+          /(japan india relations|india japan relations|india japan|india|relationship with india|bilateral ties with india|indian|india|bharat)/i,
+        response: (
+          <span>
+            🇯🇵🤝🇮🇳 <b>Japan–India Relations</b>
+            <br />
+            🌏 Strong ties in <b>trade, technology, and security</b>. 🚄 Japan
+            is helping India build the <b>bullet train (Mumbai–Ahmedabad)</b>.
+            🏭 Japanese companies invest in IT, manufacturing, and startups in
+            India. 🎌 Cultural exchanges like anime, language, and tourism are
+            also growing.
+          </span>
+        ),
+        action: () => setCurrentTopic("relations"),
+      },
+      {
+        regex:
+          /(cost of|rent|cost|living cost|living|live in japan|live|is japan expensive|living cost japan|monthly expenses japan|rent in japan)/i,
+        response: (
+          <span>
+            💴 Cost of Living in Japan (Average Monthly Estimate): <br />
+            <br />
+            Accommodation: <br />
+            • Shared room / dorm: ¥30,000 – ¥50,000 (₹16,500 – ₹27,500) <br />
+            • Studio apartment: ¥60,000 – ¥120,000 (₹33,000 – ₹66,000) depending
+            on city <br />
+            <br />
+            Food: <br />
+            • Groceries: ¥20,000 – ¥35,000 (₹11,000 – ₹19,500) per month <br />
+            • Eating out occasionally is affordable (ramen, convenience stores)
+            🍜
+            <br />
+            <br />
+            Transport: <br />• City train pass: ¥6,000 – ¥12,000 (₹3,300 –
+            ₹6,600) per month 🚇 <br />
+            <br />
+            Total Monthly Budget Estimate: <br />
+            • Budget lifestyle: ¥70,000 – ¥120,000 (₹38,500 – ₹66,000) <br />•
+            Comfortable lifestyle: ¥120,000 – ¥200,000+ (₹66,000 – ₹110,000+){" "}
+            <br />
+            <br />
+            Tip: Tokyo is the most expensive city. Osaka, Fukuoka, Sapporo, and
+            Sendai are more affordable.
+          </span>
+        ),
+        action: () => setCurrentTopic("living"),
       },
       {
         regex:
@@ -4034,7 +4072,7 @@ const Chatbot = () => {
         action: () => setCurrentTopic("travel"),
       },
       {
-        regex: /places|areas/i,
+        regex: /places|place|area|areas/i,
         response: (
           <span>
             Looking for famous places or areas in Japan? Check out our{" "}
@@ -4042,14 +4080,14 @@ const Chatbot = () => {
               to={links.main.places.path}
               className="text-blue-500 hover:underline"
             >
-              {links.main.places.name}
+              <strong>{links.main.places.name}</strong>
             </Link>{" "}
             and{" "}
             <Link
               to={links.main.areas.path}
               className="text-blue-500 hover:underline"
             >
-              {links.main.areas.name}
+              <strong>{links.main.areas.name}</strong>
             </Link>{" "}
             pages. You can also ask me about a specific city like Tokyo or
             Kyoto.
