@@ -68,16 +68,18 @@ const YouTuberDetails = () => {
       case 2:
         return "Ajay Pandey grew up in India with a passion for art and technology. While specific details of his early education are not widely shared, his skills as a digital sculptor and character artist suggest a strong background in creative arts, likely honed through self-study and professional experience.";
       case 3:
-        return "Taba Yam Ana hails from Arunachal Pradesh, India, where she initially pursued a law degree. Her passion for travel and storytelling led her to pivot from a legal career to becoming a full-time content creator, exploring cultures across Asia and beyond.";
+        return "Anushka completed her B.Tech in Computer Science from Amity University, Lucknow. Her first year of college was entirely online due to COVID-19. Instead of slowing down, she used this time to explore freelancing and skill development alongside academics.";
       case 4:
-        return "Ankit Purohit hails from Maharashtra, India. He earned a Bachelor's degree in Computer Engineering from Nagpur University, followed by a Master's in Mechatronics from Savitribai Phule Pune University. Currently, he is pursuing an MBA in Analytics at the Indian Institute of Management Kashipur.";
+        return "Taba Yam Ana hails from Arunachal Pradesh, India, where she initially pursued a law degree. Her passion for travel and storytelling led her to pivot from a legal career to becoming a full-time content creator, exploring cultures across Asia and beyond.";
       case 5:
-        return "Born near Fukuoka, Japan, Mayo Hitomi developed an interest in Hindi inspired by her father, Goro Hitomi, a Himalayan climber who frequently visited India. She pursued Hindi studies at Osaka University and spent a year at Kendriya Hindi Sansthan in India to deepen her language skills.";
+        return "Ankit Purohit hails from Maharashtra, India. He earned a Bachelor's degree in Computer Engineering from Nagpur University, followed by a Master's in Mechatronics from Savitribai Phule Pune University. Currently, he is pursuing an MBA in Analytics at the Indian Institute of Management Kashipur.";
       case 6:
-        return "MaharaJapan is a YouTube channel run by Japanese students who have spent time in India. The team members, Fumiko, Ren, and Izumi, have diverse backgrounds but share a passion for cultural exchange. They developed a deep connection to Indian culture during their stay, which inspired them to share their experiences with a wider audience.";
+        return "Born near Fukuoka, Japan, Mayo Hitomi developed an interest in Hindi inspired by her father, Goro Hitomi, a Himalayan climber who frequently visited India. She pursued Hindi studies at Osaka University and spent a year at Kendriya Hindi Sansthan in India to deepen her language skills.";
       case 7:
-        return "Kohei Takamatsu, born in Zushi, Kanagawa, Japan, began playing the violin at age three. He studied at the Tokyo College of Music. Inspired by A.R. Rahman's music in Slumdog Millionaire, he moved to India and studied Hindi at the Central Hindi Institute in Mysore.";
+        return "MaharaJapan is a YouTube channel run by Japanese students who have spent time in India. The team members, Fumiko, Ren, and Izumi, have diverse backgrounds but share a passion for cultural exchange. They developed a deep connection to Indian culture during their stay, which inspired them to share their experiences with a wider audience.";
       case 8:
+        return "Kohei Takamatsu, born in Zushi, Kanagawa, Japan, began playing the violin at age three. He studied at the Tokyo College of Music. Inspired by A.R. Rahman's music in Slumdog Millionaire, he moved to India and studied Hindi at the Central Hindi Institute in Mysore.";
+      case 9:
         return "Nana and Saurabh are an Indian-Japanese couple who met in 2021 on a language-exchange app. They are both engineering students in Japan, but specific details about their university or prior education are not publicly available.";
       default:
         return "Information not available.";
@@ -91,16 +93,18 @@ const YouTuberDetails = () => {
       case 2:
         return "Ajay began his YouTube journey in March 2011, showcasing his freelance sculpting work and thrilling motorbike adventures across Japan. With over 400,000+ subscribers, his channel has become a go-to for those interested in digital art and Japanese road culture.";
       case 3:
-        return "Taba Yam Ana started her YouTube channel to document her travels across ten countries, including South Korea, Japan, and the Philippines. Her channel inspires viewers to explore the world as curious adventurers, building a community of like-minded travelers.";
+        return "During her early college years, Anushka began freelancing in video and audio editing on platforms like Freelancer.com and Fiverr, where she became a Level-1 Seller. She faced placement rejections from companies like Genpact and Yamaha due to bond requirements but stayed firm on her values. Later, she cleared multiple interview rounds for a Japanese company, including a final offline interview in Delhi. After a one-month internship in Japan in July 2024, she completed 5–6 months of Japanese language training and moved to Japan in April 2025 for a full-time role in mobility/app development.";
       case 4:
-        return "Ankit launched his YouTube channel, @ankitpurohitvlogs, on October 7, 2018. His content focuses on travel vlogs, fitness routines, and cultural experiences in Japan and other countries. As of December 2024, he has over 83,000 subscribers and continues to grow his audience by sharing engaging and motivational content.";
+        return "Taba Yam Ana started her YouTube channel to document her travels across ten countries, including South Korea, Japan, and the Philippines. Her channel inspires viewers to explore the world as curious adventurers, building a community of like-minded travelers.";
       case 5:
-        return "Mayo started her YouTube journey teaching Hindi to Japanese audiences but shifted to creating Japanese language tutorials and cultural vlogs in Hindi for Indian viewers. Her viral Holi festival video in Nishikasai, Japan, gained her over 50,000 subscribers overnight, leading to over 3.7 million subscribers today.";
+        return "Ankit launched his YouTube channel, @ankitpurohitvlogs, on October 7, 2018. His content focuses on travel vlogs, fitness routines, and cultural experiences in Japan and other countries. As of December 2024, he has over 83,000 subscribers and continues to grow his audience by sharing engaging and motivational content.";
       case 6:
-        return "MaharaJapan was launched on October 26, 2020. The channel has grown significantly, amassing over 167K subscribers and more than 52 million views. Their content primarily focuses on engaging with Indian culture, with a mix of challenges, reactions, and cultural comparisons, helping bridge the gap between Japanese and Indian communities.";
+        return "Mayo started her YouTube journey teaching Hindi to Japanese audiences but shifted to creating Japanese language tutorials and cultural vlogs in Hindi for Indian viewers. Her viral Holi festival video in Nishikasai, Japan, gained her over 50,000 subscribers overnight, leading to over 3.7 million subscribers today.";
       case 7:
-        return "Kohei launched his YouTube channel, Namaste Kohei, in October 2016, initially sharing violin covers of Bollywood songs. Over time, he expanded his content to include mashups, cultural reaction videos, and street interviews, often conversing in Hindi with Indian tourists in Japan. His unique blend of music and cross-cultural content garnered him over 2.6 million subscribers.";
+        return "MaharaJapan was launched on October 26, 2020. The channel has grown significantly, amassing over 167K subscribers and more than 52 million views. Their content primarily focuses on engaging with Indian culture, with a mix of challenges, reactions, and cultural comparisons, helping bridge the gap between Japanese and Indian communities.";
       case 8:
+        return "Kohei launched his YouTube channel, Namaste Kohei, in October 2016, initially sharing violin covers of Bollywood songs. Over time, he expanded his content to include mashups, cultural reaction videos, and street interviews, often conversing in Hindi with Indian tourists in Japan. His unique blend of music and cross-cultural content garnered him over 2.6 million subscribers.";
+      case 9:
         return "Chai Sakura Tales was launched in January 2024. The channel, run by Nana and Saurabh, gained over 22,100 subscribers with 16+ videos in its first year. Their content focuses on their life as an international couple in Japan. Details about their content strategy or monetization are not public.";
       default:
         return "Information not available.";
@@ -114,16 +118,18 @@ const YouTuberDetails = () => {
       case 2:
         return "Ajay’s content style merges digital artistry with real-world exploration, featuring his sculpting projects alongside motorbike travel vlogs. His storytelling and authentic content inspire aspiring artists and travel enthusiasts.";
       case 3:
-        return "Ana’s content style focuses on curated travel itineraries, cultural experiences, and practical travel tips. She uses high-quality equipment like the DJI Pocket 3 and iPhone 16 Pro Max to create vibrant vlogs, emphasizing authentic cultural connections.";
+        return "Anushka documents her daily life in Japan, waking up early, preparing vegetarian meals, cycling to work, and exploring local parks. She shares how Japanese people follow a health-conscious lifestyle, preferring exercise and healthy snacks. Being vegetarian, she often cooks Indian food at home and appreciates how her company ensures vegan and vegetarian meals, even during training sessions and official lunches.";
       case 4:
-        return "Ankit's content style is a blend of travel, fitness, and cultural exploration. He offers viewers an authentic look into life in Japan, shares his fitness journey, and provides motivational insights, all aimed at inspiring a healthier and more adventurous lifestyle.";
+        return "Ana’s content style focuses on curated travel itineraries, cultural experiences, and practical travel tips. She uses high-quality equipment like the DJI Pocket 3 and iPhone 16 Pro Max to create vibrant vlogs, emphasizing authentic cultural connections.";
       case 5:
-        return "Mayo’s content blends language education, cultural vlogs, and dance videos, bridging Japanese and Indian cultures. She also promotes Japanese brands and runs the Ani Mayo Channel to introduce anime to Indian audiences.";
+        return "Ankit's content style is a blend of travel, fitness, and cultural exploration. He offers viewers an authentic look into life in Japan, shares his fitness journey, and provides motivational insights, all aimed at inspiring a healthier and more adventurous lifestyle.";
       case 6:
-        return "The content on MaharaJapan blends fun challenges, cultural exchanges, and lighthearted reactions to Indian life and traditions. The videos often feature the hosts interacting with locals, exploring cultural differences, and introducing aspects of Japanese culture to their Indian audience, making the channel relatable and entertaining for both cultures.";
+        return "Mayo’s content blends language education, cultural vlogs, and dance videos, bridging Japanese and Indian cultures. She also promotes Japanese brands and runs the Ani Mayo Channel to introduce anime to Indian audiences.";
       case 7:
-        return "Kohei's content combines musical performances and cultural exploration. He's known for violin renditions of Hindi film songs, reaction videos to Indian culture, and street interviews. His ability to connect through music and language has made him a beloved figure in Indo-Japanese cultural exchanges.";
+        return "The content on MaharaJapan blends fun challenges, cultural exchanges, and lighthearted reactions to Indian life and traditions. The videos often feature the hosts interacting with locals, exploring cultural differences, and introducing aspects of Japanese culture to their Indian audience, making the channel relatable and entertaining for both cultures.";
       case 8:
+        return "Kohei's content combines musical performances and cultural exploration. He's known for violin renditions of Hindi film songs, reaction videos to Indian culture, and street interviews. His ability to connect through music and language has made him a beloved figure in Indo-Japanese cultural exchanges.";
+      case 9:
         return "The channel features daily life vlogs that showcase their experiences as an international couple and university students in Japan. Their content includes travel vlogs (to India and within Japan), food and culture exchanges, and personal stories about their relationship. The style is slice-of-life and focuses on cross-cultural experiences.";
       default:
         return "Information not available.";
@@ -158,7 +164,7 @@ const YouTuberDetails = () => {
       </Helmet>
       <div>
         <motion.div
-          className="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-purple-900 py-8 px-4 md:px-6 overflow-x-hidden"
+          className="youtuber-details min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-purple-900 py-8 px-4 md:px-6 overflow-x-hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1 }}
@@ -281,7 +287,7 @@ const YouTuberDetails = () => {
                     {getEarlyLifeAndEducation()}
                   </p>
                   <h3 className="text-base font-semibold mb-2 text-gray-800">
-                    YouTube Career
+                    Career Highlights
                   </h3>
                   <p className="text-gray-700 text-sm mb-4 text-justify">
                     {getYouTubeCareer()}
@@ -289,7 +295,9 @@ const YouTuberDetails = () => {
                   <h3 className="text-base font-semibold mb-2 text-gray-800">
                     Content Style
                   </h3>
-                  <p className="text-gray-700 text-sm">{getContentStyle()}</p>
+                  <p className="text-gray-700 text-sm text-justify">
+                    {getContentStyle()}
+                  </p>
                 </motion.div>
               </div>
               {/* Right Side: Desktop Image Slider */}
@@ -329,7 +337,7 @@ const YouTuberDetails = () => {
                     {getEarlyLifeAndEducation()}
                   </p>
                   <h3 className="text-lg font-semibold mb-2 text-gray-800">
-                    YouTube Career
+                    Career Highlights
                   </h3>
                   <p className="text-gray-700 text-sm mb-4 text-justify">
                     {getYouTubeCareer()}
@@ -337,7 +345,9 @@ const YouTuberDetails = () => {
                   <h3 className="text-lg font-semibold mb-2 text-gray-800">
                     Content Style
                   </h3>
-                  <p className="text-gray-700 text-sm">{getContentStyle()}</p>
+                  <p className="text-gray-700 text-sm text-justify">
+                    {getContentStyle()}
+                  </p>
                 </motion.div>
               </div>
             </div>
@@ -381,7 +391,7 @@ const YouTuberDetails = () => {
                 href={youtuber.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-4 py-2 rounded-full shadow-md hover:from-purple-600 hover:to-indigo-700 transition-all duration-300 text-xs sm:text-sm md:text-base inline-flex items-center justify-center"
+                className="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-4 py-2 rounded-full shadow-md hover:from-purple-600 hover:to-indigo-700 transition-all duration-300 text-xs sm:text-sm md:text-base inline-flex items-center justify-center select-none"
               >
                 Visit YouTube Channel
               </a>
@@ -389,7 +399,7 @@ const YouTuberDetails = () => {
                 href={youtuber.rrjAcademyLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gradient-to-r from-teal-500 to-cyan-600 text-white px-4 py-2 rounded-full shadow-md hover:from-teal-600 hover:to-cyan-700 transition-all duration-300 text-xs sm:text-sm md:text-base inline-flex items-center justify-center"
+                className="bg-gradient-to-r from-teal-500 to-cyan-600 text-white px-4 py-2 rounded-full shadow-md hover:from-teal-600 hover:to-cyan-700 transition-all duration-300 text-xs sm:text-sm md:text-base inline-flex items-center justify-center select-none"
               >
                 Explore Courses
               </a>
@@ -397,19 +407,19 @@ const YouTuberDetails = () => {
 
             <style>
               {`
-  /* Default Styles */
-  a {
+  /* Scoped Styles for YouTuber Details only */
+  .youtuber-details a {
     padding: 0.5em 1em; /* Dynamic padding based on text size */
-    white-space: nowrap; /* Prevent text wrapping */
+    white-space: nowrap; /* Prevent text wrapping for buttons inside details */
     font-size: clamp(0.75rem, 2vw, 1rem); /* Responsive font size */
   }
 
-  /* Media Queries for Responsive Design */
+  /* Media Queries for Responsive Design (scoped) */
   @media (max-width: 640px) {
     .motion-div {
       padding: 1rem; /* Reduce padding on small screens */
     }
-    a {
+    .youtuber-details a {
       font-size: 0.75rem; /* Smaller font size for buttons */
       padding: 0.5em 1em; /* Reduced padding for buttons */
     }
@@ -419,7 +429,7 @@ const YouTuberDetails = () => {
     .motion-div {
       padding: 1.5rem; /* Slightly larger padding for medium screens */
     }
-    a {
+    .youtuber-details a {
       font-size: 0.875rem; /* Medium font size for buttons */
       padding: 0.6em 1.2em; /* Adjusted padding for buttons */
     }
@@ -429,7 +439,7 @@ const YouTuberDetails = () => {
     .motion-div {
       padding: 2rem; /* Default padding for larger screens */
     }
-    a {
+    .youtuber-details a {
       font-size: 1rem; /* Default font size for buttons */
       padding: 0.75em 1.5em; /* Default padding for buttons */
     }

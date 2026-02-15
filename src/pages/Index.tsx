@@ -235,7 +235,7 @@ const HomePage = () => {
                   to="/learn"
                   className="inline-flex items-center group rounded-full bg-white/20 hover:bg-white/30 border border-white/30 backdrop-blur-sm px-4 py-2 text-white font-bold text-sm sm:text-base shadow-lg transition-all duration-300"
                 >
-                  Start Now
+                  <span className="select-none">Start Now</span>
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </motion.div>
@@ -357,7 +357,7 @@ const HomePage = () => {
           </div>
           <div className="mt-12 text-center">
             <Link to="/learn" className="button-primary">
-              Explore All JLPT Levels
+              <span className="select-none">Explore All JLPT Levels</span>
             </Link>
           </div>
         </div>
@@ -429,7 +429,7 @@ const HomePage = () => {
                transition-all duration-300 
                hover:scale-105 hover:border-white/40"
             >
-              Discover More Places
+              <span className="select-none">Discover More Places</span>
             </Link>
           </div>
         </div>
@@ -475,7 +475,7 @@ const HomePage = () => {
               to="/cuisine"
               className="glass-button group inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full font-medium text-black relative overflow-hidden text-sm mt-2 sm:mt-0 shadow-xl hover:shadow-2xl transition-shadow duration-300 ease-in-out"
             >
-              <span className="z-10">View All Cuisine</span>
+              <span className="z-10 select-none">View All Cuisine</span>
               <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 z-10" />
               <div className="absolute inset-0 bg-white/20 backdrop-blur-sm rounded-full z-0" />
             </Link>
@@ -509,7 +509,7 @@ const HomePage = () => {
            text-white text-xs sm:text-sm font-medium shadow-md 
            hover:bg-white/20 hover:scale-105 active:scale-95 transition-all text-center"
               >
-                Start Learning
+                <span className="select-none">Start Learning</span>
               </Link>
 
               <Link
@@ -518,7 +518,7 @@ const HomePage = () => {
            text-white text-xs sm:text-sm font-medium shadow-md 
            hover:bg-white/20 hover:scale-105 active:scale-95 transition-all text-center"
               >
-                Travel Guides
+                <span className="select-none">Travel Guides</span>
               </Link>
             </div>
 
@@ -527,7 +527,7 @@ const HomePage = () => {
               to="/indians-in-japan"
               className="glass-button group inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full font-medium text-white relative overflow-hidden text-sm mt-2 sm:mt-0"
             >
-              <span className="z-10">Indians in Japan</span>
+              <span className="z-10 select-none">Indians in Japan</span>
               <svg
                 className="w-4 h-4 text-white z-10 transition-transform duration-300 ease-in-out animate-bounce-right"
                 fill="none"

@@ -10,7 +10,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-b from-japan-navy to-black text-white pt-14 pb-8">
+    <footer className="bg-gradient-to-b from-japan-navy to-black text-white pt-14 pb-8 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Grid Layout */}
         <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 mb-12">
@@ -70,7 +70,7 @@ const Footer = () => {
                   href="https://chat.whatsapp.com/JXg1NAqgCKe6QPlr7K5xEq?mode=wwc"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
+                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200 select-none"
                 >
                   WhatsApp Group 1
                 </a>
@@ -80,7 +80,7 @@ const Footer = () => {
                   href="https://chat.whatsapp.com/JZu3yXhmwqMCoFxc9XZvKM"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
+                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200 select-none"
                 >
                   WhatsApp Group 2
                 </a>
@@ -90,7 +90,7 @@ const Footer = () => {
                   href="https://twitter.com/IndianEmbTokyo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
+                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200 select-none"
                 >
                   Embassy of India in Japan
                 </a>
@@ -100,7 +100,7 @@ const Footer = () => {
                   href="https://x.com/JapaninIndia?t=WqjLOH1_H8Y1u0ZioPMNAQ&s=09"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
+                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200 select-none"
                 >
                   Embassy of Japan in India
                 </a>
@@ -110,7 +110,7 @@ const Footer = () => {
                   href="https://raj-soni-portfolio-site.netlify.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200"
+                  className="text-gray-400 hover:text-japan-sakura transition-colors duration-200 select-none"
                 >
                   Developer's Portfolio
                 </a>
@@ -157,7 +157,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="text-gray-400 hover:text-white hover:scale-110 transition-all duration-200"
+                  className="text-gray-400 hover:text-white hover:scale-110 transition-all duration-200 select-none"
                 >
                   {social.icon}
                 </a>
@@ -177,7 +177,7 @@ const Footer = () => {
               href="https://www.linkedin.com/in/raj-anand-soni-037541212"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:underline hover:text-gray-300"
+              className="hover:underline hover:text-gray-300 select-none"
             >
               Raj Soni
             </a>{" "}
@@ -186,7 +186,7 @@ const Footer = () => {
               href="https://www.linkedin.com/in/riya-saini-5096b9236/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:underline hover:text-gray-300"
+              className="hover:underline hover:text-gray-300 select-none"
             >
               Riya Saini
             </a>

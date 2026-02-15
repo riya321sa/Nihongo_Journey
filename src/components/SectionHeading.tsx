@@ -7,6 +7,7 @@ interface SectionHeadingProps {
   center?: boolean;
   className?: string;
   underline?: boolean;
+  titleClassName?: string;
   subtitleClassName?: string;
 }
 
@@ -16,11 +17,17 @@ const SectionHeading = ({
   center = false,
   className,
   underline = true,
+  titleClassName,
   subtitleClassName,
 }: SectionHeadingProps) => {
   return (
     <div className={cn("mb-8 w-full", center && "text-center", className)}>
-      <h2 className="font-bold text-lg sm:text-2xl md:text-3xl">
+      <h2
+        className={cn(
+          "font-bold text-sm sm:text-base md:text-xl",
+          titleClassName,
+        )}
+      >
         <span className={cn("inline-block", underline && "relative pb-2")}>
           {title}
           {underline && (
@@ -43,7 +50,7 @@ const SectionHeading = ({
             className?.includes("text-white")
               ? "text-white/90"
               : "text-muted-foreground",
-            subtitleClassName
+            subtitleClassName,
           )}
         >
           {subtitle}

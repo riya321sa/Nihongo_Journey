@@ -1,17 +1,38 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, X } from "lucide-react";
+import { CheckCircle, X, BookOpen, Star, Zap, Film } from "lucide-react";
 import BackToTopButton from "../components/BackToTopButton";
 import SectionHeading from "../components/SectionHeading";
 import Language from "../components/Language";
 import CardComponent from "../components/CardComponent";
 
+// A reusable component for section animations
+const AnimatedSection = ({ children, delay = 0 }) => (
+  <motion.section
+    initial={{ opacity: 0, y: 50 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8, ease: "easeOut", delay }}
+    className="py-8 sm:py-12 px-2"
+  >
+    {children}
+  </motion.section>
+);
+
+const SectionCard = ({ children, className = "" }) => (
+  <div
+    className={`bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200/50 p-3 sm:p-6 md:p-8 ${className}`}
+  >
+    {children}
+  </div>
+);
+
 const LearnPage = () => {
   const [activeTab, setActiveTab] = useState("jlpt");
   const [selectedJlptLink, setSelectedJlptLink] = useState<string | null>(null);
   const [selectedJlptTitle, setSelectedJlptTitle] = useState<string | null>(
-    null
+    null,
   ); // New state for title
 
   const handleOpenJlptLinkInModal = (url: string, title: string) => {
@@ -47,8 +68,8 @@ const LearnPage = () => {
             />
           )}
         </div>
-        <div className="p-6 flex-grow flex flex-col">
-          <h3 className="text-xl font-bold mb-3 text-gray-800">{title}</h3>
+        <div className="p-4 flex-grow flex flex-col">
+          <h3 className="text-lg font-bold mb-3 text-gray-800">{title}</h3>
           <div className="text-gray-600 text-sm">{description}</div>
         </div>
       </div>
@@ -58,7 +79,7 @@ const LearnPage = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section with enhanced animations */}
-      <section className="relative py-16 px-4 flex items-center justify-center overflow-hidden">
+      <section className="relative py-16 px-2 flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <img
             src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
@@ -111,10 +132,10 @@ const LearnPage = () => {
                   {tab === "jlpt"
                     ? "JLPT Levels"
                     : tab === "beginners"
-                    ? "For Beginners"
-                    : tab === "resources"
-                    ? "Additional Resources"
-                    : "Language Course"}
+                      ? "For Beginners"
+                      : tab === "resources"
+                        ? "Additional Resources"
+                        : "Language Course"}
                 </Button>
                 {activeTab === tab && (
                   <motion.div
@@ -134,54 +155,618 @@ const LearnPage = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="py-16 px-4 bg-gradient-to-b from-white to-gray-50"
+          className="py-8 sm:py-16 px-2 bg-gradient-to-b from-white to-gray-50"
         >
           <div className="max-w-7xl mx-auto">
-            <SectionHeading
-              title="JLPT - Levels"
-              subtitle="The Japanese Language Proficiency Test has five levels, with N5 being the easiest and N1 the most difficult."
-              center
-              underline={false}
-              className="mb-12"
-            />
+            <div className="space-y-16">
+              {/* 1. Start From Zero */}
+              <AnimatedSection>
+                <SectionHeading
+                  title="① Start From Zero: What is Japanese Language?"
+                  center
+                  className="mb-8"
+                />
+                <SectionCard>
+                  <p className="text-sm sm:text-lg text-gray-700 mb-6">
+                    Japanese uses <strong>3 writing systems</strong>:
+                  </p>
+                  <div className="grid md:grid-cols-3 gap-6 text-center">
+                    <div className="bg-rose-50 p-3 rounded-lg">
+                      <h3 className="text-base sm:text-xl font-bold text-rose-600 mb-2">
+                        ✅ Hiragana (ひらがな)
+                      </h3>
+                      <p className="text-sm">
+                        Used for native Japanese words and grammar.
+                      </p>
+                      <p className="mt-2 text-gray-500 text-sm">
+                        Example: こんにちは (Hello)
+                      </p>
+                    </div>
+                    <div className="bg-sky-50 p-3 rounded-lg">
+                      <h3 className="text-base sm:text-xl font-bold text-sky-600 mb-2">
+                        ✅ Katakana (カタカナ)
+                      </h3>
+                      <p className="text-sm">
+                        Used for foreign words and names.
+                      </p>
+                      <p className="mt-2 text-gray-500 text-sm">
+                        Example: コンピュータ (Computer)
+                      </p>
+                    </div>
+                    <div className="bg-amber-50 p-3 rounded-lg">
+                      <h3 className="text-base sm:text-xl font-bold text-amber-600 mb-2">
+                        ✅ Kanji (漢字)
+                      </h3>
+                      <p className="text-sm">
+                        Chinese characters used in Japanese.
+                      </p>
+                      <p className="mt-2 text-gray-500 text-sm">
+                        Example: 学 (study), 人 (person)
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    className="mt-6 text-center bg-indigo-100 text-indigo-800 
+                p-3 sm:p-4 rounded-lg"
+                  >
+                    <p className="font-semibold text-xs sm:text-sm md:text-base">
+                      👉 Beginner Goal: Learn Hiragana & Katakana first, then
+                      start basic Kanji slowly.
+                    </p>
+                  </div>
+                </SectionCard>
+              </AnimatedSection>
 
-            {/* 3D Wrapper for JLPT Content */}
-            <div className="jlpt-3d-wrapper">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-                className="bg-white shadow-md rounded-xl overflow-hidden mb-12"
-              >
-                <img
-                  src="https://www.jlpt.jp/e/about/img/levelsummary_h1.gif"
-                  alt="N1-N5: Summary of Linguistic Competence"
-                  className="w-full max-w-full h-auto"
+              {/* Hiragana & Katakana Chart Cards (inserted) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <CardComponent
+                    image="/hiragana-chart-pic.jpg"
+                    title="Hiragana Chart"
+                    description="Hiragana chart for beginners."
+                    externalLink="https://drive.google.com/file/d/1dfBKzG3YPln-C3tTdnT7D1PdGRcIOZTS/preview"
+                    imageFit="contain"
+                    imageOnly
+                    imageTitleAlign="left"
+                    imageOnlyTitleClass="text-xs sm:text-sm px-2 py-0.5 sm:px-3 sm:py-1"
+                    onCardClick={handleOpenJlptLinkInModal}
+                    className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                >
+                  <CardComponent
+                    image="/katakana-chart-pic.jpg"
+                    title="Katakana Chart"
+                    description="Katakana chart for beginners."
+                    externalLink="https://drive.google.com/file/d/1YOlH_NKOHRMJsjQxl6WRKHBO-D-o-bYW/preview"
+                    imageFit="contain"
+                    imageOnly
+                    imageTitleAlign="left"
+                    imageOnlyTitleClass="text-xs sm:text-sm px-2 py-0.5 sm:px-3 sm:py-1"
+                    onCardClick={handleOpenJlptLinkInModal}
+                    className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                  />
+                </motion.div>
+              </div>
+
+              {/* 2. Step 1: Alphabets */}
+              <AnimatedSection>
+                <SectionHeading
+                  title="② Step 1: Learn Japanese Alphabets (Scripts)"
+                  center
+                  className="mb-8"
                 />
-                <img
-                  src="https://www.jlpt.jp/e/about/img/levelsummary_lvlbar.gif"
-                  width="665"
-                  height="52"
-                  alt="N1 difficult ←→ easy N5"
-                  className="w-full max-w-full h-auto"
+                <SectionCard>
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold mb-4 flex items-center gap-2">
+                        📌 What you should learn first:
+                      </h3>
+                      <ul className="space-y-2 text-sm text-gray-700">
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="text-green-500" />
+                          Hiragana (46 characters)
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="text-green-500" />
+                          Katakana (46 characters)
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="text-green-500" />
+                          Pronunciation rules
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="text-green-500" />
+                          Basic sounds (あ, い, う, え, お)
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold mb-4 flex items-center gap-2">
+                        📚 Recommended Resources:
+                      </h3>
+                      <ul className="space-y-2 text-sm text-gray-700">
+                        <li>✅ Book: Genki I, Minna no Nihongo I</li>
+                        <li>✅ Website: Nihongo Journey / Tofugu</li>
+                        <li>✅ Apps: Duolingo / Busuu / Bunpo</li>
+                        <li>✅ Practice: Daily writing & reading</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p className="mt-6 text-center text-xs sm:text-sm font-semibold bg-gray-100 p-2 sm:p-3 rounded-md">
+                    🎯 Target Time: 2–3 weeks
+                  </p>
+                </SectionCard>
+              </AnimatedSection>
+
+              {/* Books for Beginners: improved mobile typography */}
+              <div className="mt-2 sm:mt-4">
+                <SectionHeading
+                  title="Books for Beginners"
+                  subtitle="Open the books and study — recommended order"
+                  center
+                  underline={true}
+                  className="mb-0 sm:mb-4"
                 />
-                <div className="p-6">
-                  <p className="mb-4 text-justify">
-                    N4 and N5 measure the level of understanding of basic
-                    Japanese mainly learned in class. N1 and N2 measure the
-                    level of understanding of Japanese used in a broad range of
-                    scenes in actual everyday life. N3 is a bridging level
-                    between N1/N2 and N4/N5.
-                  </p>
-                  <p className="text-justify">
-                    Linguistic competence required for the JLPT is expressed in
-                    terms of language activities, such as Reading and Listening,
-                    as shown in the table below.
-                  </p>
+
+                <p className="mx-auto max-w-2xl px-4 mt-3 text-justify text-sm sm:text-lg leading-7 text-gray-800 select-none">
+                  These books are arranged to guide a new learner step-by-step.
+                  Read slowly, do the exercises, and review the scripts
+                  (Hiragana, Katakana) before moving to grammar sections. Treat
+                  each chapter like a short lesson from a beginner's textbook.
+                </p>
+              </div>
+
+              {/* Books for Beginners (mobile-optimized list with captions) */}
+              <div className="mt-6 mb-12 px-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.05 }}
+                  >
+                    <div>
+                      <CardComponent
+                        image="/Japanese_from_zero_pic.jpg"
+                        title="Japanese From Zero 1"
+                        imageFit="contain"
+                        imageContainerHeight="h-[18rem] sm:h-[22rem]"
+                        externalLink="https://drive.google.com/file/d/1gWjBFesA0qZPa37tZq6oxvdeEVzhQLQ3/preview"
+                        onCardClick={handleOpenJlptLinkInModal}
+                        className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                      />
+                      <div className="mt-3 px-4 pb-4 text-justify text-sm sm:text-base leading-6 text-gray-800 select-none">
+                        Japanese From Zero! 1 is a beginner-friendly textbook
+                        that introduces Japanese step by step, covering
+                        hiragana, essential grammar, and 800+ core vocabulary
+                        words.
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                  >
+                    <div>
+                      <CardComponent
+                        image="/Minna_no_Nihongo_Pic.jpg"
+                        title="Minna no Nihongo I"
+                        imageFit="contain"
+                        imageContainerHeight="h-[18rem] sm:h-[22rem]"
+                        externalLink="https://drive.google.com/file/d/1SeFsHhRUl78hp1GzV2_hRtDTHJGjseCm/preview"
+                        onCardClick={handleOpenJlptLinkInModal}
+                        className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                      />
+                      <div className="mt-3 px-4 pb-4 text-justify text-sm sm:text-base leading-6 text-gray-800 select-none">
+                        Minna no Nihongo is a widely used, comprehensive
+                        textbook series for learning Japanese, ideal for
+                        structured classroom learning and disciplined
+                        self-study.
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.15 }}
+                  >
+                    <div>
+                      <CardComponent
+                        image="/Genki_1_Pic.jpg"
+                        title="Genki I"
+                        imageFit="contain"
+                        imageContainerHeight="h-[18rem] sm:h-[22rem]"
+                        externalLink="https://drive.google.com/file/d/1F3ZgEou6nG44Q8hRRKh1M_N40k_NRbKa/preview"
+                        onCardClick={handleOpenJlptLinkInModal}
+                        className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                      />
+                      <div className="mt-3 px-4 pb-4 text-justify text-sm sm:text-base leading-6 text-gray-800 select-none">
+                        Genki 1 is a comprehensive beginner-level Japanese
+                        textbook that combines multiple learning tools to help
+                        learners quickly and effectively build a strong
+                        foundation.
+                      </div>
+                    </div>
+                  </motion.div>
                 </div>
-              </motion.div>
+              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              {/* 3. Step 2: Grammar & Words */}
+              <AnimatedSection>
+                <SectionHeading
+                  title="③ Step 2: Basic Japanese Grammar & Words"
+                  center
+                  className="mb-8"
+                />
+                <SectionCard>
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold mb-4">
+                        📌 Learn:
+                      </h3>
+                      <ul className="space-y-3 text-sm text-gray-800">
+                        <li>
+                          <p className="font-semibold text-sm">
+                            Basic greetings
+                          </p>
+                          <p className="text-gray-600 text-sm ml-4">
+                            こんにちは (Konnichiwa – Hello)
+                            <br />
+                            ありがとう (Arigatō – Thank you)
+                            <br />
+                            さようなら (Sayōnara – Goodbye)
+                            <br />
+                            おはよう (Ohayō – Good morning)
+                            <br />
+                          </p>
+                        </li>
+                        <li>
+                          <p className="font-semibold text-sm">
+                            Sentence structure
+                          </p>
+                          <p className="text-gray-600 text-sm ml-4">
+                            Japanese order: Subject → Object → Verb
+                          </p>
+                        </li>
+                        <li>
+                          <p className="font-semibold text-sm">
+                            Particles: は, が, を, に, で
+                          </p>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold mb-4 flex items-center gap-2">
+                        <BookOpen className="text-blue-500" /> Recommended
+                        Books:
+                      </h3>
+                      <ul className="space-y-2 text-sm text-gray-800">
+                        <li>📘 Genki I (Best for beginners)</li>
+                        <li>📘 Genki II (Advanced)</li>
+                        <li>📘 Minna no Nihongo I</li>
+                        <li>📘 Minna no Nihongo II</li>
+                        <li>📘 Japanese from zero</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p className="mt-6 text-center text-xs sm:text-sm font-semibold bg-gray-100 p-2 sm:p-3 rounded-md">
+                    🎯 Target Time: 1–2 months
+                  </p>
+                </SectionCard>
+              </AnimatedSection>
+
+              {/* 4. Step 3: JLPT Journey */}
+              <AnimatedSection>
+                <div className="max-w-7xl mx-auto">
+                  <SectionHeading
+                    title="JLPT - Levels"
+                    subtitle="The Japanese Language Proficiency Test has five levels, with N5 being the easiest and N1 the most difficult."
+                    center
+                    underline={false}
+                    className="mb-12"
+                  />
+                  {/* 3D Wrapper for JLPT Content */}
+                  <div className="jlpt-3d-wrapper">
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.5 }}
+                      className="bg-white shadow-md rounded-xl overflow-hidden mb-12"
+                    >
+                      <img
+                        src="https://www.jlpt.jp/e/about/img/levelsummary_h1.gif"
+                        alt="N1-N5: Summary of Linguistic Competence"
+                        className="w-full max-w-full h-auto"
+                      />
+                      <img
+                        src="https://www.jlpt.jp/e/about/img/levelsummary_lvlbar.gif"
+                        width="665"
+                        height="52"
+                        alt="N1 difficult ←→ easy N5"
+                        className="w-full max-w-full h-auto"
+                      />
+                      <div className="p-6">
+                        <p className="mx-auto max-w-2xl px-4 mt-3 text-justify text-sm sm:text-lg leading-7 text-gray-900">
+                          N4 and N5 measure the level of understanding of basic
+                          Japanese mainly learned in class. N1 and N2 measure
+                          the level of understanding of Japanese used in a broad
+                          range of scenes in actual everyday life. N3 is a
+                          bridging level between N1/N2 and N4/N5.
+                        </p>
+                        <p className="mx-auto max-w-2xl px-4 mt-3 text-justify text-sm sm:text-lg leading-7 text-gray-900">
+                          Linguistic competence required for the JLPT is
+                          expressed in terms of language activities, such as
+                          Reading and Listening, as shown in the table below.
+                        </p>
+                      </div>
+                    </motion.div>
+                  </div>
+                </div>
+                <SectionHeading
+                  title="④ Step 3: Start JLPT Journey (Beginner Levels)"
+                  subtitle="Now you are ready for JLPT 👇"
+                  center
+                  className="mb-8"
+                />
+                <div className="space-y-8">
+                  <SectionCard className="border-l-4 border-green-500">
+                    <h3 className="text-lg sm:text-xl font-bold text-green-700 mb-4">
+                      🟢 JLPT N5 — Beginner Level
+                    </h3>
+                    <ul className="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-green-500" size={20} />{" "}
+                        Hiragana & Katakana
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-green-500" size={20} />{" "}
+                        Basic grammar
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-green-500" size={20} />{" "}
+                        100–150 Kanji
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-green-500" size={20} /> 800
+                        vocabulary words
+                      </li>
+                    </ul>
+                    <p className="mt-4 text-center text-xs sm:text-sm font-semibold bg-green-50 p-2 sm:p-3 rounded-md">
+                      🎯 Goal: Understand basic Japanese sentences.
+                    </p>
+                  </SectionCard>
+                  <SectionCard className="border-l-4 border-yellow-500">
+                    <h3 className="text-lg sm:text-xl font-bold text-yellow-700 mb-4">
+                      🟡 JLPT N4 — Elementary Level
+                    </h3>
+                    <ul className="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-yellow-500" size={20} />{" "}
+                        300 Kanji
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-yellow-500" size={20} />{" "}
+                        1500 vocabulary words
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-yellow-500" size={20} />{" "}
+                        Basic conversations
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-yellow-500" size={20} />{" "}
+                        Simple articles & dialogues
+                      </li>
+                    </ul>
+                    <p className="mt-4 text-center text-xs sm:text-sm font-semibold bg-yellow-50 p-2 sm:p-3 rounded-md">
+                      🎯 Goal: Understand everyday Japanese.
+                    </p>
+                  </SectionCard>
+                </div>
+              </AnimatedSection>
+
+              {/* 5. Step 4: Intermediate */}
+              <AnimatedSection>
+                <SectionHeading
+                  title="⑤ Step 4: Intermediate Japanese"
+                  center
+                  className="mb-8"
+                />
+                <SectionCard className="border-l-4 border-orange-500">
+                  <h3 className="text-lg sm:text-xl font-bold text-orange-700 mb-4">
+                    🟠 JLPT N3 — Intermediate Level
+                  </h3>
+                  <ul className="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="text-orange-500" size={20} />{" "}
+                      Complex grammar
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="text-orange-500" size={20} /> News
+                      & conversations
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="text-orange-500" size={20} /> 600+
+                      Kanji
+                    </li>
+                  </ul>
+                  <p className="mt-4 text-center text-xs sm:text-sm font-semibold bg-orange-50 p-2 sm:p-3 rounded-md">
+                    🎯 Goal: Communicate comfortably in daily life.
+                  </p>
+                </SectionCard>
+              </AnimatedSection>
+
+              {/* 6. Step 5: Advanced */}
+              <AnimatedSection>
+                <SectionHeading
+                  title="⑥ Step 5: Advanced Japanese"
+                  center
+                  className="mb-8"
+                />
+                <div className="space-y-8">
+                  <SectionCard className="border-l-4 border-red-500">
+                    <h3 className="text-lg sm:text-xl font-bold text-red-700 mb-4">
+                      🔴 JLPT N2 — Advanced Level
+                    </h3>
+                    <ul className="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-red-500" size={20} />{" "}
+                        Business Japanese
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-red-500" size={20} />{" "}
+                        Formal conversations
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-red-500" size={20} /> 1000+
+                        Kanji
+                      </li>
+                    </ul>
+                    <p className="mt-4 text-center text-xs sm:text-sm font-semibold bg-red-50 p-2 sm:p-3 rounded-md">
+                      🎯 Goal: Work in Japanese companies.
+                    </p>
+                  </SectionCard>
+                  <SectionCard className="border-l-4 !border-blue-800">
+                    <h3 className="text-lg sm:text-xl font-bold text-blue-800 mb-4">
+                      🔵 JLPT N1 — Master Level
+                    </h3>
+                    <ul className="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-blue-500" size={20} />{" "}
+                        Native-level Japanese
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle className="text-blue-500" size={20} />{" "}
+                        Academic & professional language
+                      </li>
+                    </ul>
+                    <p className="mt-4 text-center text-xs sm:text-sm font-semibold bg-blue-50 p-2 sm:p-3 rounded-md">
+                      🎯 Goal: Fluent Japanese understanding.
+                    </p>
+                  </SectionCard>
+                </div>
+              </AnimatedSection>
+
+              {/* 7. Roadmap */}
+              <AnimatedSection>
+                <SectionHeading
+                  title="⑦ Recommended Learning Path (Simple Roadmap)"
+                  center
+                  className="mb-8"
+                />
+                <SectionCard className="bg-gradient-to-r from-blue-50 to-purple-50">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-4 text-center">
+                    🚀 Beginner Roadmap
+                  </h3>
+                  <ol className="flex flex-col sm:flex-row justify-center items-center sm:space-x-4 space-y-2 sm:space-y-0 text-center">
+                    <li className="font-semibold text-sm sm:text-base">
+                      ① Hiragana + Katakana
+                    </li>
+                    <li className="text-gray-400 hidden sm:block">→</li>
+                    <li className="font-semibold text-sm sm:text-base">
+                      ② Basic grammar + vocab
+                    </li>
+                    <li className="text-gray-400 hidden sm:block">→</li>
+                    <li className="font-semibold text-sm sm:text-base">
+                      ③ Genki / Minna no Nihongo
+                    </li>
+                    <li className="text-gray-400 hidden sm:block">→</li>
+                    <li className="font-semibold text-sm sm:text-base">
+                      ④ JLPT N5 → N4 → N3 → N2 → N1
+                    </li>
+                  </ol>
+                </SectionCard>
+              </AnimatedSection>
+
+              {/* 8. Resources */}
+              <AnimatedSection>
+                <SectionHeading
+                  title="⑧ Books & Resources Section"
+                  center
+                  className="mb-8"
+                />
+                <SectionCard>
+                  <div className="grid md:grid-cols-3 gap-8">
+                    <div className="space-y-2">
+                      <h3 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                        <BookOpen className="text-green-600" /> Best Books
+                      </h3>
+                      <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
+                        <li>
+                          Genki I & II{" "}
+                          <Star size={16} className="inline text-yellow-500" />
+                        </li>
+                        <li>Minna no Nihongo I & II</li>
+                        <li>Try! JLPT Series (N5–N1)</li>
+                        <li>Shin Kanzen Master Series (N3–N1)</li>
+                      </ul>
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                        <Zap className="text-blue-600" /> Apps
+                      </h3>
+                      <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
+                        <li>Busuu</li>
+                        <li>Duolingo</li>
+                        <li>Lingodeer</li>
+                        <li>Anki (flashcards)</li>
+                      </ul>
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                        <Film className="text-red-600" /> Listening
+                      </h3>
+                      <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
+                        <li>JapanesePod101</li>
+                        <li>Anime + Subtitles</li>
+                        <li>NHK News Web Easy</li>
+                        <li>YouTube Japanese lessons</li>
+                      </ul>
+                    </div>
+                  </div>
+                </SectionCard>
+              </AnimatedSection>
+
+              {/* 9. Motivation */}
+              <AnimatedSection>
+                <SectionHeading
+                  title="⑨ Motivation Section"
+                  subtitle="Very Important for Beginners"
+                  center
+                  className="mb-8"
+                />
+                <SectionCard className="bg-purple-100 border-purple-300">
+                  <h3 className="text-base sm:text-lg font-bold text-purple-800 mb-4 text-center">
+                    💡 Why Learn Japanese?
+                  </h3>
+                  <div className="flex flex-wrap justify-center gap-4 text-center">
+                    <p className="bg-white rounded-full px-3 py-1 shadow text-xs">
+                      Career opportunities 💼
+                    </p>
+                    <p className="bg-white rounded-full px-3 py-1 shadow text-xs">
+                      Work in Japan 🇯🇵
+                    </p>
+                    <p className="bg-white rounded-full px-3 py-1 shadow text-xs">
+                      Global tech companies
+                    </p>
+                    <p className="bg-white rounded-full px-3 py-1 shadow text-xs">
+                      Anime & Manga
+                    </p>
+                  </div>
+                </SectionCard>
+              </AnimatedSection>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 select-none">
                 {[
                   {
                     image: "JLPT_N1.jpg",
@@ -254,10 +839,10 @@ const LearnPage = () => {
                   }}
                   className="glass-card p-6 flex flex-col justify-center items-center text-center rounded-xl"
                 >
-                  <h3 className="text-xl font-semibold mb-4">
+                  <h3 className="text-xl font-semibold mb-4 select-none">
                     Official JLPT Information?
                   </h3>
-                  <p className="mb-4">
+                  <p className="mb-4 select-none">
                     Visit the official JLPT website for test dates and sample
                     questions.
                   </p>
@@ -269,10 +854,10 @@ const LearnPage = () => {
                       onClick={() =>
                         handleOpenJlptLinkInModal(
                           "https://www.jlpt.jp/e/index.cgi",
-                          "Official JLPT Site"
+                          "Official JLPT Site",
                         )
                       }
-                      className="button-primary"
+                      className="button-primary select-none"
                     >
                       Visit Official JLPT Site
                     </Button>
@@ -290,16 +875,160 @@ const LearnPage = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="py-16 px-4 bg-gradient-to-b from-white to-gray-50"
+          className="py-8 sm:py-16 px-2 bg-gradient-to-b from-white to-gray-50"
         >
           <div className="max-w-7xl mx-auto">
             <SectionHeading
               title="For Beginners"
               subtitle="Getting started with Japanese language study"
               center
-              underline={false}
+              underline={true}
               className="mb-12"
             />
+
+            {/* Hiragana & Katakana Chart Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+              >
+                <CardComponent
+                  image="/hiragana-chart-pic.jpg"
+                  title="Hiragana Chart"
+                  description="Hiragana chart for beginners."
+                  externalLink="https://drive.google.com/file/d/1dfBKzG3YPln-C3tTdnT7D1PdGRcIOZTS/preview"
+                  imageFit="contain"
+                  imageOnly
+                  imageTitleAlign="left"
+                  imageOnlyTitleClass="text-xs sm:text-sm px-2 py-0.5 sm:px-3 sm:py-1"
+                  onCardClick={handleOpenJlptLinkInModal}
+                  className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                <CardComponent
+                  image="/katakana-chart-pic.jpg"
+                  title="Katakana Chart"
+                  description="Katakana chart for beginners."
+                  externalLink="https://drive.google.com/file/d/1YOlH_NKOHRMJsjQxl6WRKHBO-D-o-bYW/preview"
+                  imageFit="contain"
+                  imageOnly
+                  imageTitleAlign="left"
+                  imageOnlyTitleClass="text-xs sm:text-sm px-2 py-0.5 sm:px-3 sm:py-1"
+                  onCardClick={handleOpenJlptLinkInModal}
+                  className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                />
+              </motion.div>
+            </div>
+
+            {/* Books for Beginners: improved mobile typography */}
+            <div className="mt-2 sm:mt-4">
+              <SectionHeading
+                title="Books for Beginners"
+                subtitle="Open the books and study — recommended order"
+                center
+                underline={true}
+                className="mb-0 sm:mb-4"
+              />
+
+              <p className="mx-auto max-w-2xl px-4 mt-3 text-justify text-sm sm:text-lg leading-7 text-gray-900 select-none">
+                These books are arranged to guide a new learner step-by-step.
+                Read slowly, do the exercises, and review the scripts (Hiragana,
+                Katakana) before moving to grammar sections. Treat each chapter
+                like a short lesson from a beginner's textbook.
+              </p>
+            </div>
+
+            {/* Books for Beginners (mobile-optimized list with captions) */}
+            <div className="mt-6 mb-12 px-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.05 }}
+                >
+                  <div>
+                    <CardComponent
+                      image="/Japanese_from_zero_pic.jpg"
+                      title="Japanese From Zero 1"
+                      imageFit="contain"
+                      imageContainerHeight="h-[18rem] sm:h-[22rem]"
+                      externalLink="https://drive.google.com/file/d/1gWjBFesA0qZPa37tZq6oxvdeEVzhQLQ3/preview"
+                      onCardClick={handleOpenJlptLinkInModal}
+                      className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                    />
+                    <div className="mt-3 px-4 pb-4 text-justify text-sm sm:text-base leading-6 text-gray-800 select-none">
+                      Japanese From Zero! 1 is a beginner-friendly textbook that
+                      introduces Japanese step by step, covering hiragana,
+                      essential grammar, and 800+ core vocabulary words.
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                >
+                  <div>
+                    <CardComponent
+                      image="/Minna_no_Nihongo_Pic.jpg"
+                      title="Minna no Nihongo I"
+                      imageFit="contain"
+                      imageContainerHeight="h-[18rem] sm:h-[22rem]"
+                      externalLink="https://drive.google.com/file/d/1SeFsHhRUl78hp1GzV2_hRtDTHJGjseCm/preview"
+                      onCardClick={handleOpenJlptLinkInModal}
+                      className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                    />
+                    <div className="mt-3 px-4 pb-4 text-justify text-sm sm:text-base leading-6 text-gray-800 select-none">
+                      Minna no Nihongo is a widely used, comprehensive textbook
+                      series for learning Japanese, ideal for structured
+                      classroom learning and disciplined self-study.
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.15 }}
+                >
+                  <div>
+                    <CardComponent
+                      image="/Genki_1_Pic.jpg"
+                      title="Genki I"
+                      imageFit="contain"
+                      imageContainerHeight="h-[18rem] sm:h-[22rem]"
+                      externalLink="https://drive.google.com/file/d/1F3ZgEou6nG44Q8hRRKh1M_N40k_NRbKa/preview"
+                      onCardClick={handleOpenJlptLinkInModal}
+                      className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
+                    />
+                    <div className="mt-3 px-4 pb-4 text-justify text-sm sm:text-base leading-6 text-gray-800 select-none">
+                      Genki 1 is a comprehensive beginner-level Japanese
+                      textbook that combines multiple learning tools to help
+                      learners quickly and effectively build a strong
+                      foundation.
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+
+            <div className="mt-8 mb-16">
+              <SectionHeading
+                title="Below are the beginner friendly courses"
+                center
+                underline={true}
+                className="mb-0"
+                titleClassName="text-base sm:text-lg md:text-xl"
+              />
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
@@ -341,6 +1070,7 @@ const LearnPage = () => {
                 >
                   <CardComponent
                     {...resource}
+                    descriptionClassName="text-sm sm:text-base"
                     onCardClick={handleOpenJlptLinkInModal}
                     className="bg-white shadow-md rounded-xl overflow-hidden transition-shadow hover:shadow-lg"
                   />
@@ -372,10 +1102,10 @@ const LearnPage = () => {
                     transition={{ duration: 0.4, delay: index * 0.1 }}
                     className="flex"
                   >
-                    <span className="text-red-500 font-bold mr-2">
+                    <span className="text-red-500 font-bold mr-2 text-sm sm:text-base">
                       {index + 1}.
                     </span>
-                    <span>{tip}</span>
+                    <span className="text-sm sm:text-base">{tip}</span>
                   </motion.li>
                 ))}
               </ul>
@@ -390,7 +1120,7 @@ const LearnPage = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="py-16 px-4 bg-gradient-to-b from-white to-gray-50"
+          className="py-8 sm:py-16 px-2 bg-gradient-to-b from-white to-gray-50"
         >
           <div className="max-w-7xl mx-auto">
             <Language />
@@ -404,7 +1134,7 @@ const LearnPage = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="py-16 px-4 bg-gradient-to-b from-white to-gray-50"
+          className="py-8 sm:py-16 px-2 bg-gradient-to-b from-white to-gray-50"
         >
           <div className="max-w-7xl mx-auto">
             <SectionHeading
@@ -559,14 +1289,19 @@ const LearnPage = () => {
                             href={item.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-red-500 hover:underline"
+                            className="text-red-500 hover:underline text-sm sm:text-base"
                           >
                             {item.name}
                           </a>
                         ) : (
-                          <span className="font-medium">{item.name}</span>
+                          <span className="font-medium text-sm sm:text-base">
+                            {item.name}
+                          </span>
                         )}
-                        <span> - {item.desc}</span>
+                        <span className="text-sm sm:text-base text-gray-700">
+                          {" "}
+                          - {item.desc}
+                        </span>
                       </motion.li>
                     ))}
                   </ul>
@@ -582,10 +1317,10 @@ const LearnPage = () => {
             >
               <div className="md:flex md:items-center md:justify-between">
                 <div className="mb-6 md:mb-0 md:max-w-md">
-                  <h3 className="text-2xl font-semibold mb-4">
+                  <h3 className="text-xl sm:text-2xl font-semibold mb-4">
                     Looking for a Study Partner?
                   </h3>
-                  <p className="mb-6 md:mb-0">
+                  <p className="text-sm sm:text-base mb-6 md:mb-0">
                     Join our WhatsApp group to connect with other learners and
                     native speakers.
                   </p>

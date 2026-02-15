@@ -469,6 +469,15 @@ const Chatbot = () => {
           name = name.charAt(0).toUpperCase() + name.slice(1);
 
           setUserName(name);
+
+          // If the input also matches a known keyword/regex, prefer that
+          // specific response instead of the generic greeting.
+          const lowerInputForName = text.toLowerCase();
+          const matchedResponseForName =
+            checkSpecificResponses(lowerInputForName);
+
+          if (matchedResponseForName) return matchedResponseForName;
+
           return (
             <span>
               Nice to meet you, {name}. How can I assist you today? (Try
@@ -3809,6 +3818,518 @@ const Chatbot = () => {
         ),
         action: () => setCurrentTopic("travel"),
       },
+      // Famous Places in Kyoto
+      {
+        regex:
+          /(kyoto|famous places in kyoto|kyoto attractions|kyoto sightseeing|what to see in kyoto|best places in kyoto|kyoto tourist spots|kyoto landmarks|things to do in kyoto)/i,
+        response: (
+          <span>
+            <b>Must-visit places in Kyoto:</b>
+            <br />
+            ⛩️ <b>Fushimi Inari Taisha</b> – red torii gates
+            <br />
+            🌸 <b>Kiyomizu-dera Temple</b> – stunning hillside temple
+            <br />
+            🌿 <b>Arashiyama Bamboo Grove</b> – magical forest walk
+            <br />
+            🏯 <b>Kinkaku-ji (Golden Pavilion)</b> – shimmering gold temple
+            <br />
+            🏮 <b>Gion District</b> – geisha culture hub
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== YOKOHAMA ====================
+      {
+        regex:
+          /(yokohama|famous places in yokohama|yokohama attractions|yokohama sightseeing|what to see in yokohama|best places in yokohama)/i,
+        response: (
+          <span>
+            <b>Highlights of Yokohama:</b>
+            <br />
+            🌊 <b>Yamashita Park</b> – scenic waterfront park
+            <br />
+            🎡 <b>Cosmo Clock 21</b> – giant Ferris wheel
+            <br />
+            🏙️ <b>Minato Mirai 21</b> – futuristic harbor district
+            <br />
+            🗼 <b>Yokohama Marine Tower</b> – observation deck views
+            <br />
+            🧧 <b>Yokohama Chinatown</b> – largest Chinatown in Japan
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== KYOTO ====================
+      {
+        regex:
+          /(kyoto|famous places in kyoto|kyoto attractions|kyoto sightseeing|what to see in kyoto|best places in kyoto)/i,
+        response: (
+          <span>
+            <b>Highlights of Kyoto:</b>
+            <br />
+            ⛩️ <b>Fushimi Inari Shrine</b> – thousand torii gates
+            <br />
+            🏯 <b>Kiyomizu-dera Temple</b> – historic wooden temple
+            <br />
+            🏮 <b>Gion District</b> – traditional geisha area
+            <br />
+            🌿 <b>Arashiyama Bamboo Grove</b> – scenic bamboo forest
+            <br />
+            🏯 <b>Kinkaku-ji</b> – Golden Pavilion temple
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== NAGOYA ====================
+      {
+        regex:
+          /(nagoya|famous places in nagoya|nagoya attractions|nagoya sightseeing|what to see in nagoya|best places in nagoya)/i,
+        response: (
+          <span>
+            <b>Highlights of Nagoya:</b>
+            <br />
+            🏯 <b>Nagoya Castle</b> – iconic samurai castle
+            <br />
+            🚗 <b>Toyota Commemorative Museum</b> – automotive history
+            <br />
+            ⛩️ <b>Atsuta Shrine</b> – sacred Shinto shrine
+            <br />
+            🛍️ <b>Osu Shopping District</b> – street culture & markets
+            <br />
+            🏙️ <b>Nagoya TV Tower</b> – city skyline views
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== HOKKAIDO / SAPPORO ====================
+      {
+        regex:
+          /(hokkaido|sapporo|famous places in hokkaido|hokkaido attractions|what to see in hokkaido|best places in hokkaido)/i,
+        response: (
+          <span>
+            <b>Highlights of Hokkaido:</b>
+            <br />
+            ❄️ <b>Sapporo Snow Festival</b> – famous winter event
+            <br />
+            🏞️ <b>Furano</b> – lavender fields
+            <br />
+            🌋 <b>Noboribetsu Onsen</b> – hot springs
+            <br />
+            🏔️ <b>Mount Hakodate</b> – night city views
+            <br />
+            🍺 <b>Sapporo Beer Museum</b> – beer culture
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== HIROSHIMA ====================
+      {
+        regex:
+          /(hiroshima|famous places in hiroshima|hiroshima attractions|hiroshima sightseeing|what to see in hiroshima)/i,
+        response: (
+          <span>
+            <b>Highlights of Hiroshima:</b>
+            <br />
+            🕊️ <b>Peace Memorial Park</b> – historic memorial site
+            <br />
+            🏯 <b>Hiroshima Castle</b> – samurai-era castle
+            <br />
+            ⛩️ <b>Miyajima Island</b> – floating torii gate
+            <br />
+            🦌 <b>Itsukushima Shrine</b> – UNESCO heritage site
+            <br />
+            🌊 <b>Seto Inland Sea</b> – scenic views
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+      // ==================== NAGASAKI - GENERAL INFO ====================
+
+      // ==================== NAGASAKI - TOURIST PLACES ====================
+      // ==================== NAGASAKI ====================
+      {
+        regex:
+          /(famous places in nagasaki|nagasaki attractions|nagasaki sightseeing|what to see in nagasaki|best places in nagasaki)/i,
+        response: (
+          <span>
+            <b>Highlights of Nagasaki:</b>
+            <br />
+            🕊️ <b>Nagasaki Peace Park</b> – atomic bomb memorial site
+            <br />
+            🏛️ <b>Atomic Bomb Museum</b> – historical museum
+            <br />
+            🌃 <b>Mount Inasa</b> – one of Japan’s best night views
+            <br />
+            🏝️ <b>Gunkanjima (Hashima Island)</b> – abandoned island
+            <br />
+            ⛩️ <b>Oura Church</b> – oldest Christian church in Japan
+            <br />
+            🏮 <b>Dejima</b> – historic trading post
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      {
+        regex:
+          /(famous places in nagasaki|nagasaki attractions|what to see in nagasaki|nagasaki sightseeing|tourist spots in nagasaki)/i,
+        response: (
+          <span>
+            <b>Top Tourist Places in Nagasaki:</b>
+            <br />
+            🕊️ <b>Nagasaki Peace Park</b> – peace memorial site
+            <br />
+            🏛️ <b>Atomic Bomb Museum</b> – historical museum
+            <br />
+            🌃 <b>Mount Inasa</b> – famous night views
+            <br />
+            🏝️ <b>Gunkanjima Island</b> – abandoned island
+            <br />
+            ⛩️ <b>Oura Church</b> – historic Christian church
+            <br />
+            🏮 <b>Dejima</b> – old trading post
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== NAGASAKI - FOOD ====================
+      {
+        regex:
+          /(nagasaki food|what to eat in nagasaki|famous food in nagasaki|nagasaki cuisine)/i,
+        response: (
+          <span>
+            <b>Famous Food in Nagasaki:</b>
+            <br />
+            🍜 <b>Nagasaki Champon</b> – noodle soup dish
+            <br />
+            🥟 <b>Sara Udon</b> – crispy noodles with toppings
+            <br />
+            🍰 <b>Castella Cake</b> – Portuguese-style sponge cake
+            <br />
+            🐟 <b>Fresh Seafood</b> – from Nagasaki port
+            <br />
+            🍶 <b>Local Sake</b> – traditional Japanese drinks
+          </span>
+        ),
+        action: () => setCurrentTopic("food"),
+      },
+
+      // ==================== NAGASAKI - HISTORY ====================
+      {
+        regex:
+          /(history of nagasaki|why is nagasaki famous|nagasaki history|atomic bomb nagasaki)/i,
+        response: (
+          <span>
+            <b>History of Nagasaki:</b>
+            <br />
+            🕊️ Nagasaki was one of the cities hit by an atomic bomb in 1945.
+            <br />
+            🌍 It was also a major international trading port with Europe.
+            <br />
+            ⛩️ Nagasaki has a unique mix of Japanese and Western culture.
+          </span>
+        ),
+        action: () => setCurrentTopic("history"),
+      },
+
+      // ==================== NAGASAKI - TRAVEL GUIDE ====================
+      {
+        regex:
+          /(how to travel to nagasaki|how to reach nagasaki|nagasaki travel guide|trip to nagasaki)/i,
+        response: (
+          <span>
+            <b>How to Travel to Nagasaki:</b>
+            <br />
+            ✈️ Fly to Nagasaki Airport from major Japanese cities
+            <br />
+            🚄 Take Shinkansen to Hakata (Fukuoka) and local train to Nagasaki
+            <br />
+            🚌 Buses and ferries are also available
+            <br />
+            🗓️ Best time to visit: Spring (Mar–May) and Autumn (Sep–Nov)
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== NAGASAKI - NIGHT VIEW ====================
+      {
+        regex: /(nagasaki night view|mount inasa|best view in nagasaki)/i,
+        response: (
+          <span>
+            <b>Nagasaki Night View:</b>
+            <br />
+            🌃 Mount Inasa offers one of the top 3 night views in Japan.
+            <br />
+            🚠 You can reach the top by ropeway or bus.
+            <br />
+            📸 It is a perfect place for photos and romantic trips.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== NAGASAKI - CULTURE ====================
+      {
+        regex: /(nagasaki culture|culture in nagasaki|traditions in nagasaki)/i,
+        response: (
+          <span>
+            <b>Culture of Nagasaki:</b>
+            <br />
+            🎎 Nagasaki has a unique mix of Japanese, Chinese, and European
+            culture.
+            <br />
+            🏮 The city is famous for festivals like Nagasaki Lantern Festival.
+            <br />
+            ⛩️ Christianity also influenced Nagasaki’s culture historically.
+          </span>
+        ),
+        action: () => setCurrentTopic("culture"),
+      },
+      {
+        regex:
+          /(nagasaki|about nagasaki|tell me about nagasaki|where is nagasaki)/i,
+        response: (
+          <span>
+            <b>About Nagasaki:</b>
+            <br />
+            🌏 Nagasaki is a historic port city located in Kyushu, southern
+            Japan.
+            <br />
+            ⚓ It has long been a gateway between Japan and the world,
+            especially with Europe and China.
+            <br />
+            🏛️ The city is famous for its unique blend of Japanese and Western
+            culture, beautiful hills, and ocean views.
+            <br />
+            <br />
+            <b>Atomic Bomb History:</b>
+            <br />
+            💣 On August 9, 1945, Nagasaki was hit by the second atomic bomb
+            during World War II.
+            <br />
+            🕊️ Thousands of people lost their lives, and the city was heavily
+            destroyed.
+            <br />
+            🌸 Today, Nagasaki stands as a global symbol of peace and hope.
+            <br />
+            🏞️ Places like <b>Nagasaki Peace Park</b> and the{" "}
+            <b>Atomic Bomb Museum</b> preserve history and promote peace.
+            <br />
+            <br />
+            <b>Modern Nagasaki:</b>
+            <br />
+            🌃 Today, Nagasaki is a vibrant city known for tourism, culture,
+            festivals, and scenic night views from Mount Inasa.
+            <br />
+            🏝️ It is also famous for unique places like Gunkanjima (Hashima
+            Island) and beautiful seaside landscapes.
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== ONSEN / HOT SPRINGS & CULTURE ====================
+      {
+        regex:
+          /(onsen|hot spring|hot springs|japanese hot springs|famous onsen|best onsen in japan|what is onsen|onsen culture|onsen in japan)/i,
+        response: (
+          <span>
+            <b>What is Onsen?</b>
+            <br />
+            ♨️ <b>Onsen</b> are natural hot springs in Japan, heated by volcanic
+            activity. They are used for relaxation, health benefits, and
+            traditional bathing.
+            <br />
+            <br />
+            <b>Onsen Culture in Japan:</b>
+            <br />
+            🧖‍♂️ People wash their body before entering the hot spring
+            <br />
+            👘 Nudity is common (no swimsuits in traditional onsen)
+            <br />
+            🤫 Quiet and respectful behavior is expected
+            <br />
+            🏞️ Many onsen are located in nature, mountains, and seaside towns
+            <br />
+            🏯 Onsen is an important part of Japanese lifestyle and hospitality
+            <br />
+            <br />
+            <b>Famous Onsen in Japan:</b>
+            <br />
+            🌋 <b>Hakone Onsen</b> – near Mount Fuji
+            <br />
+            🏔️ <b>Kusatsu Onsen</b> – one of Japan’s best hot springs
+            <br />
+            🌊 <b>Beppu Onsen</b> – Kyushu’s largest onsen area
+            <br />
+            🏯 <b>Arima Onsen</b> – Kobe’s historic hot springs
+            <br />
+            ❄️ <b>Noboribetsu Onsen</b> – Hokkaido’s volcanic springs
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== KOBE ====================
+      {
+        regex:
+          /(kobe|famous places in kobe|kobe attractions|kobe sightseeing|what to see in kobe)/i,
+        response: (
+          <span>
+            <b>Highlights of Kobe:</b>
+            <br />
+            🌉 <b>Akashi Kaikyo Bridge</b> – longest suspension bridge
+            <br />
+            🏙️ <b>Harborland</b> – waterfront area
+            <br />
+            🗻 <b>Mount Rokko</b> – panoramic views
+            <br />
+            🏮 <b>Nankinmachi</b> – Chinatown
+            <br />
+            🥩 <b>Kobe Beef</b> – famous cuisine
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== FUKUOKA ====================
+      {
+        regex:
+          /(fukuoka|famous places in fukuoka|fukuoka attractions|fukuoka sightseeing|what to see in fukuoka)/i,
+        response: (
+          <span>
+            <b>Highlights of Fukuoka:</b>
+            <br />
+            🏯 <b>Fukuoka Castle Ruins</b> – historic site
+            <br />
+            🌸 <b>Ohori Park</b> – beautiful lakeside park
+            <br />
+            🍜 <b>Hakata Ramen</b> – famous local food
+            <br />
+            🛍️ <b>Canal City Hakata</b> – shopping & entertainment
+            <br />
+            🌊 <b>Momochi Seaside Park</b> – beach area
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== NARA ====================
+      {
+        regex:
+          /(nara|famous places in nara|nara attractions|nara sightseeing|what to see in nara)/i,
+        response: (
+          <span>
+            <b>Highlights of Nara:</b>
+            <br />
+            🦌 <b>Nara Park</b> – friendly deer
+            <br />
+            🏯 <b>Todai-ji Temple</b> – Great Buddha statue
+            <br />
+            ⛩️ <b>Kasuga Taisha</b> – lantern shrine
+            <br />
+            🌳 <b>Isuien Garden</b> – traditional garden
+            <br />
+            🏛️ <b>Nara National Museum</b> – cultural heritage
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== OKINAWA ====================
+      {
+        regex:
+          /(okinawa|famous places in okinawa|okinawa attractions|okinawa sightseeing|what to see in okinawa)/i,
+        response: (
+          <span>
+            <b>Highlights of Okinawa:</b>
+            <br />
+            🏝️ <b>Okinawa Beaches</b> – crystal clear waters
+            <br />
+            🐠 <b>Churaumi Aquarium</b> – marine life
+            <br />
+            🏯 <b>Shurijo Castle</b> – Ryukyu heritage
+            <br />
+            🌊 <b>Kerama Islands</b> – snorkeling & diving
+            <br />
+            🏖️ <b>American Village</b> – entertainment area
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== SENDAI ====================
+      {
+        regex:
+          /(sendai|famous places in sendai|sendai attractions|sendai sightseeing|what to see in sendai)/i,
+        response: (
+          <span>
+            <b>Highlights of Sendai:</b>
+            <br />
+            🏯 <b>Aoba Castle</b> – historic ruins
+            <br />
+            🌳 <b>Jozenji-dori Avenue</b> – tree-lined street
+            <br />
+            🐂 <b>Gyutan</b> – grilled beef tongue specialty
+            <br />
+            🌊 <b>Matsushima Bay</b> – scenic islands
+            <br />
+            🛍️ <b>Sendai Station Area</b> – shopping & food
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== KANAZAWA ====================
+      {
+        regex:
+          /(kanazawa|famous places in kanazawa|kanazawa attractions|kanazawa sightseeing|what to see in kanazawa)/i,
+        response: (
+          <span>
+            <b>Highlights of Kanazawa:</b>
+            <br />
+            🌸 <b>Kenrokuen Garden</b> – one of Japan’s best gardens
+            <br />
+            🏯 <b>Kanazawa Castle</b> – historic castle
+            <br />
+            🏮 <b>Higashi Chaya District</b> – geisha area
+            <br />
+            🐟 <b>Omicho Market</b> – seafood market
+            <br />
+            🏛️ <b>21st Century Museum</b> – modern art
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
+
+      // ==================== YOKOSUKA ====================
+      {
+        regex:
+          /(yokosuka|famous places in yokosuka|yokosuka attractions|yokosuka sightseeing|what to see in yokosuka)/i,
+        response: (
+          <span>
+            <b>Highlights of Yokosuka:</b>
+            <br />⚓ <b>Yokosuka Naval Port</b> – maritime history
+            <br />
+            🌊 <b>Sarushima Island</b> – island getaway
+            <br />
+            🏞️ <b>Verny Park</b> – scenic park
+            <br />
+            🛍️ <b>Dobuita Street</b> – shopping & culture
+            <br />
+            🏯 <b>Miura Peninsula</b> – nature & views
+          </span>
+        ),
+        action: () => setCurrentTopic("travel"),
+      },
       {
         regex:
           /(beginner in japanese|guide|study|guide to learn|what to learn|learn|hiragana|katakana|kanji|what is hiragana|what is katakana|what is kanji|how to learn japanese|how to start|how to learn|learn japanese|japanese|beginner|beginners|japanese for beginners|how to start learning japanese|japanese for beginners|learn japanese step by step|first step to learn japanese|japanese basics|how can i learn japanese|where to start japanese|starting japanese language|japanese language beginner guide|japanese learning tips|start japanese from zero|learn nihongo|basic japanese phrases)/i,
@@ -4422,9 +4943,9 @@ const Chatbot = () => {
             x: showNotification ? 0 : 50,
           }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="absolute bottom-20 right-0 mb-2 w-56 sm:w-64 bg-white px-2 py-1.5 rounded-lg shadow-lg border border-gray-200"
+          className="absolute bottom-20 right-0 mb-2 w-56 sm:w-64 bg-white px-2 py-1.5 rounded-lg shadow-lg border border-gray-200 select-none select-none"
         >
-          <p className="text-[11px] sm:text-sm text-gray-800 leading-normal">
+          <p className="text-[11px] sm:text-sm text-gray-800 leading-normal select-none">
             Ask me anything related to Japan — language, culture, or travel.
           </p>
         </motion.div>
@@ -4441,12 +4962,12 @@ const Chatbot = () => {
             />
           </button>
           {showBadge && (
-            <span className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-red-600 text-white text-[10px] sm:text-xs md:text-sm font-bold rounded-full flex items-center justify-center shadow-lg z-40">
+            <span className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 bg-red-600 text-white text-[10px] sm:text-xs md:text-sm font-bold rounded-full flex items-center justify-center shadow-lg z-40 select-none">
               1
             </span>
           )}
         </div>
-        <span className="text-[10px] md:text-xs font-medium text-white bg-black/60 backdrop-blur-sm border border-white/20 px-1.5 py-0.5 rounded-md shadow-md">
+        <span className="text-[10px] md:text-xs font-medium text-white bg-black/60 backdrop-blur-sm border border-white/20 px-1.5 py-0.5 rounded-md shadow-md select-none">
           Assistant
         </span>
       </div>
@@ -4459,27 +4980,27 @@ const Chatbot = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed bottom-1 right-4 md:bottom-24 md:right-6 w-[calc(100vw-2rem)] max-w-md md:max-w-lg h-[60vh] max-h-[90vh] md:h-[75vh] md:max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans"
+          className="fixed bottom-1 right-4 md:bottom-24 md:right-6 w-[calc(100vw-2rem)] max-w-md md:max-w-lg h-[60vh] max-h-[90vh] md:h-[75vh] md:max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 flex flex-col font-sans select-none"
         >
           {/* Header */}
-          <div className="bg-gradient-to-br from-purple-500 to-pink-400 px-3 py-1 rounded-t-2xl flex justify-between items-center flex-shrink-0 border-b border-gray-200">
+          <div className="bg-gradient-to-br from-purple-500 to-pink-400 px-3 py-1 rounded-t-2xl flex justify-between items-center flex-shrink-0 border-b border-gray-200 select-none">
             <div className="flex items-center gap-3">
               <img src="/Bot.png" alt="Bot" className="w-8 h-8 rounded-full" />
-              <h3 className="text-white font-semibold text-sm">
+              <h3 className="text-white font-semibold text-sm select-none">
                 Nihongo Assistant (FAQ Bot)
               </h3>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 text-white hover:text-gray-800 hover:bg-gray-200 rounded-full transition-colors"
+              className="p-1.5 text-white hover:text-gray-800 hover:bg-gray-200 rounded-full transition-colors select-none"
             >
               <X size={18} />
             </button>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 px-1 py-4 overflow-y-auto">
-            <div className="space-y-2">
+          <div className="flex-1 px-1 py-4 overflow-y-auto select-none">
+            <div className="space-y-2 select-none">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -4491,7 +5012,7 @@ const Chatbot = () => {
                     <img
                       src="/Bot.png"
                       alt="Bot"
-                      className="w-6 h-6 rounded-full self-start"
+                      className="w-6 h-6 rounded-full self-start select-none"
                     />
                   )}
                   <div
@@ -4512,13 +5033,13 @@ const Chatbot = () => {
           </div>
 
           {/* Input Area */}
-          <div className="p-3 bg-gray-100 border-t border-gray-200 flex-shrink-0 rounded-b-2xl">
-            <div className="flex flex-wrap justify-center gap-2 pb-1 mb-1.5">
+          <div className="p-3 bg-gray-100 border-t border-gray-200 flex-shrink-0 rounded-b-2xl select-none">
+            <div className="flex flex-wrap justify-center gap-2 pb-1 mb-1.5 select-none">
               {currentSuggestions.map((suggestion, index) => (
                 <button
                   key={suggestion.label}
                   onClick={() => handleSuggestionClick(suggestion, index)}
-                  className="px-1.5 sm:px-2 text-[10px] sm:text-xs font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm whitespace-nowrap"
+                  className="px-1.5 sm:px-2 text-[10px] sm:text-xs font-medium text-black bg-cyan-200 rounded-full hover:bg-cyan-300 transition-colors shadow-sm whitespace-nowrap select-none"
                 >
                   {suggestion.label}
                 </button>
@@ -4530,12 +5051,12 @@ const Chatbot = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={(e) => e.key === "Enter" && handleSend()}
-                className="w-full p-3 pr-12 rounded-full bg-gray-200 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="w-full p-3 pr-12 rounded-full bg-gray-200 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm select-none"
                 placeholder="Type a message..."
               />
               <button
                 onClick={() => handleSend()}
-                className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 bg-blue-500 text-white rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors disabled:opacity-50"
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 bg-blue-500 text-white rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors disabled:opacity-50 select-none"
                 disabled={!input.trim()}
               >
                 <Send className="w-4 h-4" />

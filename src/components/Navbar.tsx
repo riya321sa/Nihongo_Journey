@@ -138,11 +138,11 @@ const Navbar: React.FC = () => {
     "flex items-center whitespace-nowrap p-3 rounded-lg text-base font-medium text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors";
 
   return (
-    <header className="relative z-50">
-      <nav className="fixed top-0 left-0 z-40 w-full h-14 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-        <div className="w-full max-w-7xl mx-auto px-3">
-          <div className="flex items-center justify-between h-14">
-            <div className="flex-shrink-0 flex items-center mr-12">
+    <header className="relative z-50 select-none">
+      <nav className="fixed top-0 left-0 z-40 w-full h-14 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 select-none">
+        <div className="w-full max-w-7xl mx-auto px-3 select-none">
+          <div className="flex items-center justify-between h-14 select-none">
+            <div className="flex-shrink-0 flex items-center mr-12 select-none">
               <Link
                 to="/"
                 className="flex items-center gap-1"
@@ -151,16 +151,16 @@ const Navbar: React.FC = () => {
                 <img
                   src="/Home_Icon.png"
                   alt="Nihongo Journey Logo"
-                  className="h-14 w-16 sm:h-14 sm:w-14 md:h-12 md:w-12 lg:h-14 lg:w-14 object-contain"
+                  className="h-14 w-16 sm:h-14 sm:w-14 md:h-12 md:w-12 lg:h-14 lg:w-14 object-contain select-none"
                 />
-                <span className="text-base sm:text-lg md:text-lg lg:text-lg font-semibold text-black font-logo">
+                <span className="text-base sm:text-lg md:text-lg lg:text-lg font-semibold text-black font-logo select-none">
                   Nihongo Journey
                 </span>
               </Link>
             </div>
 
-            <div className="hidden md:flex flex-grow items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
+            <div className="hidden md:flex flex-grow items-center justify-between gap-4 select-none">
+              <div className="flex items-center gap-4 select-none">
                 <NavigationMenu>
                   <NavigationMenuList>
                     <NavigationMenuItem>
@@ -171,7 +171,7 @@ const Navbar: React.FC = () => {
                           "rounded-full",
                           normalizedPathname === "/"
                             ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                            : ""
+                            : "",
                         )}
                       >
                         Home
@@ -185,7 +185,7 @@ const Navbar: React.FC = () => {
                           "rounded-full",
                           normalizedPathname === "/learn"
                             ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                            : ""
+                            : "",
                         )}
                       >
                         Learn
@@ -200,7 +200,7 @@ const Navbar: React.FC = () => {
                           "rounded-full",
                           normalizedPathname === "/places"
                             ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                            : ""
+                            : "",
                         )}
                       >
                         Places
@@ -214,7 +214,7 @@ const Navbar: React.FC = () => {
                           "rounded-full",
                           normalizedPathname === "/areas"
                             ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                            : ""
+                            : "",
                         )}
                       >
                         Areas
@@ -228,7 +228,7 @@ const Navbar: React.FC = () => {
                           "rounded-full",
                           normalizedPathname === "/cuisine"
                             ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                            : ""
+                            : "",
                         )}
                       >
                         Cuisine
@@ -242,7 +242,7 @@ const Navbar: React.FC = () => {
                           "rounded-full",
                           normalizedPathname === "/contact"
                             ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                            : ""
+                            : "",
                         )}
                       >
                         Contact
@@ -259,26 +259,26 @@ const Navbar: React.FC = () => {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search..."
-                    className="w-full rounded-full border border-gray-300 bg-slate-100 py-2 pl-10 pr-16 text-gray-800 shadow-sm placeholder:text-gray-400 transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-400"
+                    className="w-full rounded-full border border-gray-300 bg-slate-100 py-2 pl-10 pr-16 text-gray-800 shadow-sm placeholder:text-gray-400 transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-400 select-none"
                   />
-                  <div className="absolute left-3 text-gray-500">
+                  <div className="absolute left-3 text-gray-500 select-none">
                     <Search size={18} />
                   </div>
                   <Button
                     type="submit"
-                    className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:scale-105 hover:shadow-lg"
+                    className="absolute right-1.5 top-1/2 h-8 -translate-y-1/2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:scale-105 hover:shadow-lg select-none"
                   >
                     Go
                   </Button>
                 </form>
               </div>
-              <div className="flex items-center gap-2 ml-auto">
+              <div className="flex items-center gap-2 ml-auto select-none">
                 {user ? (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button
                         variant="ghost"
-                        className="flex items-center gap-2 rounded-full"
+                        className="flex items-center gap-2 rounded-full select-none"
                       >
                         <img
                           src={user.photoURL || "/placeholder.svg"}
@@ -294,7 +294,7 @@ const Navbar: React.FC = () => {
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem
                         onClick={handleLogout}
-                        className="text-black hover:text-black focus:text-black"
+                        className="text-black hover:text-black focus:text-black select-none"
                       >
                         <LogOut className="mr-2 h-4 w-4" />
                         <span>Logout</span>
@@ -324,7 +324,7 @@ const Navbar: React.FC = () => {
             <div className="md:hidden">
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none"
+                className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none select-none"
               >
                 {isOpen ? (
                   <X className="block h-6 w-6" aria-hidden="true" />
@@ -343,7 +343,7 @@ const Navbar: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="md:hidden fixed inset-0 z-30 bg-black/50 backdrop-blur-sm"
+            className="md:hidden fixed inset-0 z-30 bg-black/50 backdrop-blur-sm select-none"
             onClick={closeMenu}
           >
             <motion.div
@@ -354,16 +354,16 @@ const Navbar: React.FC = () => {
                 transition: { ease: "easeIn", duration: 0.25 },
               }}
               transition={{ type: "spring", stiffness: 260, damping: 30 }}
-              className="fixed top-0 right-0 h-full w-full max-w-[250px] bg-white dark:bg-gray-900 shadow-2xl"
+              className="fixed top-0 right-0 h-full w-full max-w-[250px] bg-white dark:bg-gray-900 shadow-2xl select-none"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex justify-between items-center px-3 py-4 border-b dark:border-gray-700">
+              <div className="flex justify-between items-center px-3 py-4 border-b dark:border-gray-700 select-none">
                 <span className="font-bold text-lg">Menu</span>
                 <Button variant="ghost" size="icon" onClick={closeMenu}>
                   <X className="h-6 w-6" />
                 </Button>
               </div>
-              <div className="p-4 overflow-y-auto h-[calc(100vh-64px)]">
+              <div className="p-4 overflow-y-auto h-[calc(100vh-64px)] select-none">
                 <nav className="flex flex-col gap-2">
                   <Link
                     to="/"
@@ -372,7 +372,7 @@ const Navbar: React.FC = () => {
                       mobileNavLinkStyle,
                       normalizedPathname === "/"
                         ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                        : ""
+                        : "",
                     )}
                   >
                     <Home className="mr-3 h-5 w-5 flex-shrink-0" />
@@ -385,7 +385,7 @@ const Navbar: React.FC = () => {
                       mobileNavLinkStyle,
                       normalizedPathname === "/learn"
                         ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                        : ""
+                        : "",
                     )}
                   >
                     <BookOpen className="mr-3 h-5 w-5 flex-shrink-0" />
@@ -398,7 +398,7 @@ const Navbar: React.FC = () => {
                       mobileNavLinkStyle,
                       normalizedPathname === "/travel"
                         ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                        : ""
+                        : "",
                     )}
                   >
                     <Plane className="mr-3 h-5 w-5 flex-shrink-0" />
@@ -411,7 +411,7 @@ const Navbar: React.FC = () => {
                       mobileNavLinkStyle,
                       normalizedPathname === "/places"
                         ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                        : ""
+                        : "",
                     )}
                   >
                     <MapPin className="mr-3 h-5 w-5 flex-shrink-0" />
@@ -424,7 +424,7 @@ const Navbar: React.FC = () => {
                       mobileNavLinkStyle,
                       normalizedPathname === "/areas"
                         ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                        : ""
+                        : "",
                     )}
                   >
                     <Map className="mr-3 h-5 w-5 flex-shrink-0" />
@@ -437,7 +437,7 @@ const Navbar: React.FC = () => {
                       mobileNavLinkStyle,
                       normalizedPathname === "/cuisine"
                         ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                        : ""
+                        : "",
                     )}
                   >
                     <Utensils className="mr-3 h-5 w-5 flex-shrink-0" />
@@ -450,7 +450,7 @@ const Navbar: React.FC = () => {
                       mobileNavLinkStyle,
                       normalizedPathname === "/contact"
                         ? "bg-gray-200 dark:bg-gray-700 text-blue-600 dark:text-blue-400"
-                        : ""
+                        : "",
                     )}
                   >
                     <Mail className="mr-3 h-5 w-5 flex-shrink-0" />

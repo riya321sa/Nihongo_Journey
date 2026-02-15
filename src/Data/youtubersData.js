@@ -50,7 +50,7 @@ export const youtubers = [
         For business collaborations and inquiries, Ajay Pandey can be contacted at ajaypandey.biz@gmail.com.
       `,
       link: "https://www.youtube.com/@ajaypandey",
-      rrjAcademyLink: "https://example.com",
+      rrjAcademyLink: "https://nihongo-journey.netlify.app/learn",
       socialMedia: {
         instagram: "https://instagram.com/ajaypandey.z",
       },
@@ -61,27 +61,28 @@ export const youtubers = [
     },
     {
       id: 3,
-      name: "Taba Yam Ana",
-      slug: "taba-yam-ana",
-      images: ["/Ana_1.jpg", "/Ana_2.jpg", "/Ana_3.jpg", "/Ana_4.jpg"],
-      shortDescription: "Ana is a law graduate turned passionate travel vlogger from Arunachal Pradesh, India. She shares her vibrant journeys across Asia and beyond, inspiring viewers with curated itineraries, cultural experiences, and authentic storytelling. Her mission is to help travelers explore the world not just as tourists, but as true adventurers connecting with diverse cultures.",
+      name: "Anushka Tyagi",
+      slug: "anushka-tyagi",
+      images: ["/Tyagi_1.jpeg", "/Tyagi_2.jpeg", "/Tyagi_3.jpeg", "/Tyagi_4.jpeg"],
+      shortDescription: "Anushka Tyagi is an Indian IT professional in Japan, inspiring Tier-3 students through her journey from Amity Lucknow to securing an international on-campus placement successfully.",
       fullDescription: `
-        Taba Yam Ana, hailing from the beautiful state of Arunachal Pradesh, India, is a dynamic travel vlogger and content creator who shifted from law to storytelling through travel. Ana's passion for exploration has taken her to ten countries, including South Korea, Japan, and the Philippines.
-  
-        Her YouTube channel, Taba Yam Ana, showcases curated itineraries, cultural experiences, and travel tips, inspiring audiences to explore the world as curious adventurers rather than mere tourists. With an eye for authentic experiences and a heart for diverse cultures, Ana is building a community of like-minded travelers.
-  
-        Ana uses her DJI Pocket 3 and iPhone 16 Pro Max to capture crisp, vibrant travel vlogs, supported by high-quality audio from her DJI Mic, and edits her videos using iMovie. Her journeys are not just about travel, but about deeply connecting with people, food, traditions, and landscapes.
-  
-        Always open for collaborations, Ana invites brands and fellow travelers to join her exciting journey across the globe.
+Anushka Tyagi is an Indian content creator and IT professional currently working in Japan. Through her YouTube and social platforms, she documents her journey of moving from India to Japan, sharing honest insights about international placements, freelancing, work culture, and everyday life abroad. Her content focuses on career growth, productivity, work–life balance, and navigating opportunities outside India.
+
+Originally from Lucknow, Uttar Pradesh, Anushka pursued a B.Tech in Computer Science from Amity University, Lucknow, a Tier-3 college. Her academic journey coincided with the COVID-19 pandemic, which resulted in online classes, limited campus exposure, and a highly competitive job market. Despite these challenges and during a period of global recession, she successfully secured an international on-campus placement with a Japanese company.
+
+Alongside academics, Anushka actively built practical skills through freelancing, working in areas such as video editing, audio editing, and digital services. This diverse skill set, combined with her adaptability and willingness to learn, played a crucial role in her selection process. Her story highlights that consistent effort, real-world skills, and resilience can open global opportunities, regardless of college tier or background.
+
+Today, Anushka uses platforms like YouTube and Instagram to guide students and young professionals, especially from Tier-3 colleges, to overcome limitations and self-doubt. By sharing real-life experiences, she promotes skill-building, freelancing, interview preparation, and smart career planning, proving international opportunities are achievable with the right mindset and effort.
       `,
-      link: "https://www.youtube.com/@Tabayamana",
-      rrjAcademyLink: "https://example.com",
+      link: "www.youtube.com/@Anushka_Tyagi",
+      rrjAcademyLink: "https://www.linkedin.com/in/anushka-tyagi-/?originalSubdomain=jp",
       socialMedia: {
-        instagram: "https://www.instagram.com/tabayamana/?hl=en",
+        instagram: "https://www.instagram.com/tyagiji_ki_beti_/?hl=en",
+        linkedin: "https://www.linkedin.com/in/anushka-tyagi-/?originalSubdomain=jp",
       },
       videoUrls: [
-        "https://www.youtube.com/embed/G04wNYc0AvQ",
-        "https://www.youtube.com/embed/bblYTsQOdBo",
+        "https://www.youtube.com/embed/UJq2ByCu8Co",
+        "https://www.youtube.com/embed/-7gORTokwHc",
       ]      
     },
     {
@@ -112,9 +113,34 @@ export const youtubers = [
         "https://www.youtube.com/embed/3YqV0kJVnJ4",
         "https://www.youtube.com/embed/S5jivKKX7tM"
       ],
-    },       
+    },  
     {
       id: 5,
+      name: "Taba Yam Ana",
+      slug: "taba-yam-ana",
+      images: ["/Ana_1.jpg", "/Ana_2.jpg", "/Ana_3.jpg", "/Ana_4.jpg"],
+      shortDescription: "Ana is a law graduate turned passionate travel vlogger from Arunachal Pradesh, India. She shares her vibrant journeys across Asia and beyond, inspiring viewers with curated itineraries, cultural experiences, and authentic storytelling. Her mission is to help travelers explore the world not just as tourists, but as true adventurers connecting with diverse cultures.",
+      fullDescription: `
+        Taba Yam Ana, hailing from the beautiful state of Arunachal Pradesh, India, is a dynamic travel vlogger and content creator who shifted from law to storytelling through travel. Ana's passion for exploration has taken her to ten countries, including South Korea, Japan, and the Philippines.
+  
+        Her YouTube channel, Taba Yam Ana, showcases curated itineraries, cultural experiences, and travel tips, inspiring audiences to explore the world as curious adventurers rather than mere tourists. With an eye for authentic experiences and a heart for diverse cultures, Ana is building a community of like-minded travelers.
+  
+        Ana uses her DJI Pocket 3 and iPhone 16 Pro Max to capture crisp, vibrant travel vlogs, supported by high-quality audio from her DJI Mic, and edits her videos using iMovie. Her journeys are not just about travel, but about deeply connecting with people, food, traditions, and landscapes.
+  
+        Always open for collaborations, Ana invites brands and fellow travelers to join her exciting journey across the globe.
+      `,
+      link: "https://www.youtube.com/@Tabayamana",
+      rrjAcademyLink: "https://nihongo-journey.netlify.app/learn",
+      socialMedia: {
+        instagram: "https://www.instagram.com/tabayamana/?hl=en",
+      },
+      videoUrls: [
+        "https://www.youtube.com/embed/G04wNYc0AvQ",
+        "https://www.youtube.com/embed/bblYTsQOdBo",
+      ]      
+    },     
+    {
+      id: 6,
       name: "Mayo Hitomi",
       slug: "mayo-hitomi",
       images: ["/Mayo_1.jpg", "/Mayo_2.jpg", "/Mayo_3.jpg", "/Mayo_4.jpg"],
@@ -134,7 +160,7 @@ export const youtubers = [
   Her dream is to collaborate with Indian producers in Bollywood or OTT platforms, bridging the gap between Japanese and Indian entertainment. 🎥✨
 `,
       link: "https://www.youtube.com/@mayojapan",
-      rrjAcademyLink: "https://example.com",
+      rrjAcademyLink: "https://nihongo-journey.netlify.app/learn",
       socialMedia: {
         instagram: "https://instagram.com/mayojapan",
         threads: "https://threads.net/mayojapan",
@@ -145,7 +171,7 @@ export const youtubers = [
       ],
     },
     {
-      id: 8,
+      id: 7,
       name: "Chai Sakura Tales",
       slug: "chai-sakura-tales",
       images: [
@@ -171,7 +197,7 @@ The channel features daily life vlogs that showcase their experiences as an inte
       ],
     },
     {
-        id: 6,
+        id: 8,
         name: "MaharaJapan",
         slug: "maharajapan",
         images: ["/MaharaJapan_1.jpg", "/MaharaJapan_2.jpg", "/MaharaJapan_3.jpg", "/MaharaJapan_4.jpg"], 
@@ -206,7 +232,7 @@ The channel features daily life vlogs that showcase their experiences as an inte
         ],
         },             
     {
-        id: 7,
+        id: 9,
         name: "Namaste Kohei",
         slug: "namaste-kohei",
         images: ["/Kohei_1.jpg", "/Kohei_2.jpg", "/Kohei_3.jpg", "/Kohei_4.jpg"], // Placeholder images

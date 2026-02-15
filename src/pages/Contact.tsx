@@ -66,7 +66,7 @@ const ContactPage = () => {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen select-none">
       {/* Hero Section */}
       <section className="relative py-16 px-4 flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
@@ -91,7 +91,7 @@ const ContactPage = () => {
               className="px-4 py-2 text-sm font-medium rounded-lg 
                bg-white/10 backdrop-blur-md border border-white/20 
                text-white shadow-md transition-all duration-300 
-               hover:bg-white/20 hover:scale-105 inline-flex items-center gap-2"
+               hover:bg-white/20 hover:scale-105 inline-flex items-center gap-2 select-none"
             >
               Indians in Japan
               {/* Animated Arrow */}
@@ -283,7 +283,7 @@ const ContactPage = () => {
       </section>
 
       {/* ContactSection */}
-      <section id="contact" className="py-16 px-4 bg-gray-50">
+      <section id="contact" className="py-16 px-4 bg-gray-50 select-none">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
@@ -366,7 +366,7 @@ const ContactPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.8 }}
               viewport={{ once: true }}
-              className="bg-white rounded-xl shadow-lg p-6 w-11/12 mx-auto border border-gray-200"
+              className="bg-white rounded-xl shadow-lg p-6 w-11/12 mx-auto border border-gray-200 select-none"
             >
               <h3 className="text-1xl font-semibold mb-4 text-center">
                 {"Community Groups"}
@@ -424,7 +424,7 @@ const ContactPage = () => {
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 32 32"
                     fill="currentColor"
-                    className="w-6 h-6"
+                    className="w-6 h-6 select-none"
                   >
                     <path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.668 4.646 1.934 6.646L4 29l7.646-1.934A12.96 12.96 0 0016 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.953 0-3.857-.512-5.523-1.482l-.393-.229-4.537 1.147 1.147-4.537-.229-.393A10.96 10.96 0 016 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.507-7.507c-.301-.15-1.779-.877-2.054-.977-.275-.099-.475-.149-.675.15-.199.299-.775.977-.951 1.176-.175.199-.349.224-.649.075-.301-.15-1.271-.469-2.423-1.495-.896-.799-1.504-1.787-1.682-2.088-.175-.299-.019-.46.131-.609.134-.134.299-.349.449-.524.149-.175.199-.299.299-.498.099-.199.05-.374-.025-.524-.075-.149-.675-1.629-.924-2.229-.244-.587-.492-.507-.675-.517l-.575-.012c-.199 0-.524.075-.799.374-.274.299-1.047 1.023-1.047 2.495 0 1.472 1.072 2.897 1.221 3.096.149.199 2.112 3.229 5.117 4.393.716.309 1.274.494 1.71.632.719.229 1.374.197 1.89.119.576-.086 1.779-.726 2.031-1.427.252-.701.252-1.302.176-1.427-.075-.125-.274-.199-.575-.349z" />
                   </svg>
