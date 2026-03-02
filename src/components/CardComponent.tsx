@@ -8,6 +8,7 @@ interface CardComponentProps {
   description?: string;
   link?: string;
   externalLink?: string;
+  linkText?: string;
   className?: string;
   imageFit?: "cover" | "contain";
   imageOnly?: boolean;
@@ -25,6 +26,7 @@ const CardComponent: React.FC<CardComponentProps> = ({
   description,
   link,
   externalLink,
+  linkText,
   className,
   imageFit = "cover",
   imageOnly = false,
@@ -36,7 +38,7 @@ const CardComponent: React.FC<CardComponentProps> = ({
   onCardClick,
 }: CardComponentProps) => {
   const cardContent = (
-    <div className={cn("h-full glass-card select-none", className)}>
+    <div className={cn("h-full glass-card select-none flex flex-col", className)}>
       {imageOnly ? (
         <div
           className={`relative overflow-hidden rounded-xl ${imageOnlyHeight} bg-gray-50 flex items-center justify-center`}
@@ -86,7 +88,7 @@ const CardComponent: React.FC<CardComponentProps> = ({
               />
             </div>
           ) : (
-            <div className="relative overflow-hidden aspect-video rounded-t-xl">
+            <div className="relative overflow-hidden h-56 rounded-t-xl">
               <img
                 src={image}
                 alt={title}
@@ -95,14 +97,14 @@ const CardComponent: React.FC<CardComponentProps> = ({
             </div>
           )}
 
-          <div className="p-4 sm:p-6">
+          <div className="p-4 sm:p-6 flex flex-col flex-grow">
             <h3 className="text-lg sm:text-xl font-semibold mb-2 group-hover:text-indigo-600 transition-colors">
               {title}
             </h3>
             {description && (
               <p
                 className={cn(
-                  "text-muted-foreground line-clamp-2 min-h-0",
+                  "text-muted-foreground min-h-0 flex-grow",
                   descriptionClassName,
                 )}
               >
@@ -111,7 +113,7 @@ const CardComponent: React.FC<CardComponentProps> = ({
             )}
             <div className="mt-4">
               <span className="inline-block text-sm font-medium text-indigo-600 before:content-[''] before:block before:w-12 before:h-1 before:rounded before:bg-indigo-600 before:mb-2 transform before:transition-all before:duration-300 group-hover:before:w-full">
-                {link || externalLink ? "Learn More" : ""}
+                {link || externalLink ? linkText || "Learn More" : ""}
               </span>
             </div>
           </div>

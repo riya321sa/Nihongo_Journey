@@ -194,6 +194,7 @@ export default {
         'text-shimmer': 'text-shimmer 3s infinite linear',
       },
       backgroundImage: {
+        'jlpt-progress': 'linear-gradient(to right, #4ade80, #facc15, #fb923c, #60a5fa, #c084fc)',
         'sakura-pattern': "url('/sakura-pattern.png')",
         'japan-map': "url('/japan-map.svg')",
         'gradient-sakura': 'linear-gradient(to right, #FFB7C5, #FF6B6B)',

@@ -15,6 +15,8 @@ import ScrollDownIndicator from "../components/ScrollDownIndicator";
 import BackToTopButton from "../components/BackToTopButton";
 import { Button } from "../components/ui/button";
 import { foods } from "../Data/foodsData";
+import { CheckCircle } from "lucide-react";
+import { ExternalLink as ExternalIcon } from "lucide-react";
 
 const HomePage = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -99,7 +101,7 @@ const HomePage = () => {
         style: { filter: "brightness(1.1) saturate(1.2)" },
       },
     ],
-    []
+    [],
   );
 
   useEffect(() => {
@@ -124,7 +126,7 @@ const HomePage = () => {
     if (heroImages.length > 0) {
       const interval = setInterval(() => {
         setCurrentImageIndex(
-          (prevIndex) => (prevIndex + 1) % heroImages.length
+          (prevIndex) => (prevIndex + 1) % heroImages.length,
         );
       }, 5000);
       return () => clearInterval(interval);
@@ -308,6 +310,356 @@ const HomePage = () => {
             center
             className="mb-12"
           />
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-4 lg:px-6">
+            {/* Section Header - Mobile Optimized */}
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-8 mb-10 md:mb-12 md:min-h-[88px]">
+              <div className="w-full md:flex-1 min-w-0 text-center md:text-left">
+                <h2 className="text-lg sm:text-[18px] md:text-[22px] lg:text-[26px] xl:text-[32px] 2xl:text-[36px] font-bold bg-clip-text text-transparent bg-gradient-to-r from-rose-600 to-pink-600 whitespace-normal break-words max-w-full leading-tight md:leading-snug">
+                  Learn Japanese with Natsuko Sensei
+                </h2>
+                <div className="mt-3 md:mt-3 space-y-3">
+                  <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed break-words md:max-w-xl">
+                    Master Japanese from a native Tokyo teacher. JLPT
+                    preparation, conversation, and cultural insights.
+                  </p>
+                  {/* Stats as badges */}
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                    <span className="font-semibold text-rose-600 text-xs sm:text-xs bg-rose-50 px-3 py-1 rounded-full shadow-sm">
+                      📚 2 Courses
+                    </span>
+                    <span className="font-semibold text-rose-600 text-xs sm:text-xs bg-rose-50 px-3 py-1 rounded-full shadow-sm">
+                      🌏 1000+ Students
+                    </span>
+                    <span className="font-semibold text-rose-600 text-xs sm:text-xs bg-rose-50 px-3 py-1 rounded-full shadow-sm">
+                      ⭐ 4.8 Rating
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Button */}
+              <motion.div className="w-full md:w-auto mt-2 md:mt-28 flex items-center gap-3 self-start">
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-block"
+                >
+                  <Button
+                    asChild
+                    className="w-full md:w-auto from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white px-4 py-2 rounded-xl shadow-sm text-sm sm:text-base font-semibold"
+                  >
+                    <a
+                      href="https://preply.com/en/tutor/29726"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <span>Book Private Lesson</span>
+                      <ExternalIcon className="w-4 h-4" />
+                    </a>
+                  </Button>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-block"
+                >
+                  <Button
+                    asChild
+                    className="w-full md:w-auto bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white px-5 sm:px-6 md:px-8 py-3 sm:py-3 rounded-xl shadow-lg text-sm sm:text-base font-semibold"
+                  >
+                    <Link
+                      to="/learn/sensei"
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <span>Meet Natsuko Sensei</span>
+                      <span className="text-base sm:text-lg">→</span>
+                    </Link>
+                  </Button>
+                </motion.div>
+              </motion.div>
+            </div>
+
+            {/* Courses Grid - 3 Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {/* Course 1 - Japanese For Beginners */}
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="h-full w-full"
+              >
+                <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl overflow-hidden h-full flex flex-col border border-rose-100 hover:border-rose-200 transition-all mx-0 w-full">
+                  {/* Image Section - Adjusted for mobile */}
+                  <div className="relative w-full aspect-[16/9] sm:h-56 overflow-hidden">
+                    <img
+                      src="/Course_1_Pic.jpg"
+                      alt="Japanese For Beginners"
+                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                    />
+                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-gradient-to-r from-rose-500 to-pink-500 text-white px-2.5 py-1 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold shadow-lg">
+                      📚 Beginner Focus
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity"></div>
+                  </div>
+
+                  {/* Content Section - Full width padding */}
+                  <div className="p-4 sm:p-6 flex-1 flex flex-col w-full">
+                    {/* Rating */}
+                    <div className="flex items-center gap-2 mb-2 sm:mb-3">
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <svg
+                            key={i}
+                            className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-yellow-400 fill-current"
+                            viewBox="0 0 20 20"
+                          >
+                            <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                          </svg>
+                        ))}
+                      </div>
+                      <span className="text-[10px] sm:text-xs text-gray-500">
+                        (4.8)
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-800 mb-2 leading-tight">
+                      Japanese For Absolute Beginners
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-gray-600 text-xs sm:text-sm mb-3 sm:mb-4 flex-1 leading-relaxed">
+                      Learn Hiragana, Katakana, basic grammar, and everyday
+                      conversations. Perfect for starting your Japanese journey
+                      from zero.
+                    </p>
+
+                    {/* Features List - 2 columns on mobile for better space usage */}
+                    <ul className="grid grid-cols-2 gap-2 mb-4 sm:mb-6">
+                      <li className="flex items-start text-[10px] sm:text-sm">
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="leading-tight">70+ Video Lessons</span>
+                      </li>
+                      <li className="flex items-start text-[10px] sm:text-sm">
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="leading-tight">PDF Materials</span>
+                      </li>
+                      <li className="flex items-start text-[10px] sm:text-sm">
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="leading-tight">
+                          Native Pronunciation
+                        </span>
+                      </li>
+                      <li className="flex items-start text-[10px] sm:text-sm">
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="leading-tight">Beginner Friendly</span>
+                      </li>
+                    </ul>
+
+                    {/* Button - Wider on mobile */}
+                    <a
+                      href="https://www.udemy.com/course/learn-japanese-for-beginners-with-natsuko/?referralCode=1C6859C3FC76FC6BB1AC"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-between w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white px-5 sm:px-5 py-3 sm:py-3 rounded-xl font-medium hover:from-rose-600 hover:to-pink-600 transition-all shadow-md hover:shadow-lg text-sm sm:text-base"
+                    >
+                      <span className="text-sm sm:text-sm font-medium">
+                        View on Udemy
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <span className="text-xs sm:text-sm opacity-90 font-medium">
+                          Enroll Now
+                        </span>
+                        <ExternalIcon className="w-4 h-4 sm:w-4 sm:h-4" />
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Course 2 - Practical Travel Japanese 1 */}
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="h-full w-full"
+              >
+                <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl overflow-hidden h-full flex flex-col border border-rose-100 hover:border-rose-200 transition-all mx-0 w-full">
+                  {/* Image Section - Adjusted for mobile */}
+                  <div className="relative w-full aspect-[16/9] sm:h-56 overflow-hidden">
+                    <img
+                      src="/Course_2_Pic.jpg"
+                      alt="Practical Travel Japanese 1"
+                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                    />
+                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-gradient-to-r from-rose-500 to-pink-500 text-white px-2.5 py-1 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold shadow-lg">
+                      🚆 Travel Focus
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity"></div>
+                  </div>
+
+                  {/* Content Section - Full width padding */}
+                  <div className="p-4 sm:p-6 flex-1 flex flex-col w-full">
+                    {/* Rating */}
+                    <div className="flex items-center gap-2 mb-2 sm:mb-3">
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <svg
+                            key={i}
+                            className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-yellow-400 fill-current"
+                            viewBox="0 0 20 20"
+                          >
+                            <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                          </svg>
+                        ))}
+                      </div>
+                      <span className="text-[10px] sm:text-xs text-gray-500">
+                        (4.7)
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-800 mb-2 leading-tight">
+                      Practical Travel Japanese 1
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-gray-600 text-xs sm:text-sm mb-3 sm:mb-4 flex-1 leading-relaxed">
+                      Essential phrases for taxis, trains, buses, and everyday
+                      travel situations. Speak confidently during your Japan
+                      trip.
+                    </p>
+
+                    {/* Features List - 2 columns on mobile for better space usage */}
+                    <ul className="grid grid-cols-2 gap-2 mb-4 sm:mb-6">
+                      <li className="flex items-start text-[10px] sm:text-sm">
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="leading-tight">
+                          Real-life Practice
+                        </span>
+                      </li>
+                      <li className="flex items-start text-[10px] sm:text-sm">
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="leading-tight">
+                          Transport Vocabulary
+                        </span>
+                      </li>
+                      <li className="flex items-start text-[10px] sm:text-sm">
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="leading-tight">Ask Questions</span>
+                      </li>
+                      <li className="flex items-start text-[10px] sm:text-sm">
+                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-1.5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <span className="leading-tight">Travel Ready</span>
+                      </li>
+                    </ul>
+
+                    {/* Button - Wider on mobile */}
+                    <a
+                      href="https://www.udemy.com/course/practical-japanese-conversation-for-travelling-japan-1/?referralCode=E8788C98E4DE8FDFEFBC"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-between w-full bg-gradient-to-r from-rose-500 to-pink-500 text-white px-5 sm:px-5 py-3 sm:py-3 rounded-xl font-medium hover:from-rose-600 hover:to-pink-600 transition-all shadow-md hover:shadow-lg text-sm sm:text-base"
+                    >
+                      <span className="text-sm sm:text-sm font-medium">
+                        View on Udemy
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <span className="text-xs sm:text-sm opacity-90 font-medium">
+                          Enroll Now
+                        </span>
+                        <ExternalIcon className="w-4 h-4 sm:w-4 sm:h-4" />
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Course 3 - Complete Learning Package */}
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="h-full w-full"
+              >
+                <div className="bg-gradient-to-br from-rose-500 to-pink-400 rounded-xl sm:rounded-2xl shadow-xl overflow-hidden h-full flex flex-col text-white mx-0 w-full">
+                  <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col">
+                    {/* Japanese Flag - Hidden on mobile, visible on desktop */}
+                    <div className="hidden md:flex w-14 h-14 md:w-16 md:h-16 bg-white/20 rounded-xl md:rounded-2xl items-center justify-center mb-4 md:mb-6">
+                      <span className="text-2xl md:text-3xl">🎌</span>
+                    </div>
+
+                    {/* Title - Responsive sizing */}
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-2 md:mb-3 leading-tight">
+                      Complete Learning Package
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-white/90 text-xs sm:text-sm md:text-sm mb-4 md:mb-6 flex-1 leading-relaxed">
+                      Get access to all current and future courses, plus
+                      exclusive learning materials and community support.
+                    </p>
+
+                    {/* Features List - 2 columns on mobile for better space usage */}
+                    <ul className="grid grid-cols-2 gap-2 md:space-y-0 md:grid-cols-1 mb-6 md:mb-8">
+                      <li className="flex items-center text-[10px] sm:text-xs md:text-sm">
+                        <CheckCircle className="w-3 h-3 md:w-4 md:h-4 mr-2 text-white flex-shrink-0" />
+                        <span className="leading-tight">
+                          Both Travel Courses + Bonus
+                        </span>
+                      </li>
+                      <li className="flex items-center text-[10px] sm:text-xs md:text-sm">
+                        <CheckCircle className="w-3 h-3 md:w-4 md:h-4 mr-2 text-white flex-shrink-0" />
+                        <span className="leading-tight">
+                          Monthly Live Q&A Sessions
+                        </span>
+                      </li>
+                      <li className="flex items-center text-[10px] sm:text-xs md:text-sm">
+                        <CheckCircle className="w-3 h-3 md:w-4 md:h-4 mr-2 text-white flex-shrink-0" />
+                        <span className="leading-tight">
+                          Private Community Access
+                        </span>
+                      </li>
+                      <li className="flex items-center text-[10px] sm:text-xs md:text-sm">
+                        <CheckCircle className="w-3 h-3 md:w-4 md:h-4 mr-2 text-white flex-shrink-0" />
+                        <span className="leading-tight">
+                          Practice Worksheets
+                        </span>
+                      </li>
+                    </ul>
+
+                    {/* Button - Full width with better mobile sizing */}
+                    <Button
+                      asChild
+                      className="w-full bg-white text-white-600 hover:bg-gray-100 px-4 sm:px-5 py-3 sm:py-3 rounded-xl font-semibold shadow-lg text-sm sm:text-base"
+                    >
+                      <Link to="/learn/sensei#contact">
+                        Contact Natsuko Sensei
+                      </Link>
+                    </Button>
+
+                    {/* Footer note */}
+                    <p className="text-center text-[10px] sm:text-xs text-white/100 mt-3 md:mt-4">
+                      *Practical Travel Japanese 2 launching soon
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
+          <br />
+          <br />
+          <br />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             <motion.div
               initial={{ opacity: 0, y: 50 }}

@@ -29,6 +29,7 @@ const Chatbot = lazy(() => import("./pages/Chatbot"));
 
 // Lazy-loaded Components
 const IndiansInJapan = lazy(() => import("./components/IndiansInJapan"));
+const NatsukoSensei = lazy(() => import("./components/NatsukoSensei"));
 const YouTuberDetails = lazy(() => import("./components/YouTuberDetails"));
 const FoodDetails = lazy(() => import("./components/FoodDetails"));
 const Language = lazy(() => import("./components/Language"));
@@ -54,6 +55,7 @@ const AnimatedRoutes = () => {
 
         {/* New Routes */}
         <Route path="/indians-in-japan" element={<IndiansInJapan />} />
+        <Route path="/learn/sensei" element={<NatsukoSensei />} />
         <Route path="/youtubers/:slug" element={<YouTuberDetails />} />
         <Route path="/food/:id" element={<FoodDetails />} />
         <Route path="/learn/language-course" element={<Language />} />
