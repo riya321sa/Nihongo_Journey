@@ -53,7 +53,7 @@ Nihongo Journey is built using the **MERN Stack** (MongoDB, Express, React, Node
 ## 🌍 **Connect With Us**
 - **Embassy of India in Japan 🇮🇳 🇯🇵**
 - **Join Our India-Japan WhatsApp Groups** ([Group 1](https://chat.whatsapp.com/JZu3yXhmwqMCoFxc9XZvKM) | [Group 2](https://raj-soni-portfolio-site.netlify.app))
-- **[Raj Soni’s Portfolio](https://raj-soni-portfolio-site.netlify.app/)**
+
 
 ---
 
@@ -62,7 +62,7 @@ This project is licensed under the **MIT License**.
 
 ---
 
-## Made with ❤️ in India by Raj Soni
+## Made with ❤️ in India by Riya Saini
 
 **Contributions Welcome!** If you’d like to improve Nihongo Journey, feel free to open an issue or submit a pull request! 🚀
 
